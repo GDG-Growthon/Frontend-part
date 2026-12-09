@@ -1,53 +1,54 @@
-import styled from 'styled-components';
-import logoText from './assets/images/logo/logo-text.png';
+import { Route, Routes } from 'react-router';
+import BasicLayout from './layouts/BasicLayout';
+import TabBarLayout from './layouts/TabBarLayout';
+import SplashPage from './pages/splash/SplashPage';
+import LoginPage from './pages/auth/LoginPage';
+import SignupTermsPage from './pages/auth/SignupTermsPage';
+import SignupPage from './pages/auth/SignupPage';
+import SignupNicknamePage from './pages/auth/SignupNicknamePage';
+import SignupCompletePage from './pages/auth/SignupCompletePage';
+import OAuthCallbackPage from './pages/auth/OAuthCallbackPage';
+import HomePage from './pages/home/HomePage';
+import HistoryPage from './pages/history/HistoryPage';
+import MyPage from './pages/mypage/MyPage';
+import LearningStepPage from './pages/learning/LearningStepPage';
+import LearningFeedbackPage from './pages/learning/LearningFeedbackPage';
+import TestStepPage from './pages/test/TestStepPage';
+import ReportPage from './pages/report/ReportPage';
+import NotificationsPage from './pages/notifications/NotificationsPage';
+import NotFoundPage from './pages/not-found/NotFoundPage';
 
-// 초기 세팅 확인용 임시 화면 (라우팅 작업 때 교체 예정)
 export default function App() {
   return (
-    <Wrapper>
-      <Logo src={logoText} alt="TexTalk" />
-      <Title>폰트와 색상 확인</Title>
-      <Body>Pretendard 글꼴이 적용되었는지 확인해 주세요.</Body>
-      <Swatches>
-        <Swatch $color="blue">Blue</Swatch>
-        <Swatch $color="violet">Violet</Swatch>
-        <Swatch $color="gray">Gray</Swatch>
-      </Swatches>
-    </Wrapper>
+    <Routes>
+      {/* 하단 탭바 없는 화면 */}
+      <Route element={<BasicLayout />}>
+        {/* 로그인 전 */}
+        <Route path="/" element={<SplashPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup/terms" element={<SignupTermsPage />} />
+        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/signup/nickname" element={<SignupNicknamePage />} />
+        <Route path="/signup/complete" element={<SignupCompletePage />} />
+        <Route path="/oauth/callback" element={<OAuthCallbackPage />} />
+
+        {/* 학습, 테스트 등 */}
+        <Route path="/learning/feedback" element={<LearningFeedbackPage />} />
+        <Route path="/learning/:step" element={<LearningStepPage />} />
+        <Route path="/test/:type/:step" element={<TestStepPage />} />
+        <Route path="/report" element={<ReportPage />} />
+        <Route path="/notifications" element={<NotificationsPage />} />
+
+        {/* 없는 주소 */}
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+
+      {/* 하단 탭바 있는 화면 */}
+      <Route element={<TabBarLayout />}>
+        <Route path="/home" element={<HomePage />} />
+        <Route path="/history" element={<HistoryPage />} />
+        <Route path="/mypage" element={<MyPage />} />
+      </Route>
+    </Routes>
   );
 }
-
-const Wrapper = styled.main`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 40px 20px;
-`;
-
-const Logo = styled.img`
-  width: 160px;
-`;
-
-const Title = styled.h1`
-  ${({ theme }) => theme.typography.T2_Head1};
-  color: ${({ theme }) => theme.colors.blue.normal};
-`;
-
-const Body = styled.p`
-  ${({ theme }) => theme.typography.T6_400};
-  color: ${({ theme }) => theme.colors.gray.normal};
-`;
-
-const Swatches = styled.div`
-  display: flex;
-  gap: 8px;
-`;
-
-const Swatch = styled.div<{ $color: 'blue' | 'violet' | 'gray' }>`
-  ${({ theme }) => theme.typography.T8_500};
-  padding: 8px 12px;
-  border-radius: 8px;
-  color: ${({ theme }) => theme.colors.white};
-  background-color: ${({ theme, $color }) => theme.colors[$color].normal};
-`;
