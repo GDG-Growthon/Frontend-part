@@ -1,49 +1,69 @@
 import { NavLink } from 'react-router';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
+import homeIcon from '../../assets/icons/ic-home.svg';
+import homeActiveIcon from '../../assets/icons/ic-home-active.svg';
+import calendarIcon from '../../assets/icons/ic-calendar.svg';
+import calendarActiveIcon from '../../assets/icons/ic-calendar-active.svg';
+import personIcon from '../../assets/icons/ic-person.svg';
+import personActiveIcon from '../../assets/icons/ic-person-active.svg';
 
+// 탭마다 기본 아이콘(선)과 선택됐을 때 아이콘(파랑으로 채워진 것)을 따로 사용
 const TABS = [
-  { to: '/home', label: '홈' },
-  { to: '/history', label: '학습기록' },
-  { to: '/mypage', label: '마이' },
+  { to: '/home', label: '홈', icon: homeIcon, activeIcon: homeActiveIcon },
+  { to: '/history', label: '학습기록', icon: calendarIcon, activeIcon: calendarActiveIcon },
+  { to: '/mypage', label: '마이페이지', icon: personIcon, activeIcon: personActiveIcon },
 ];
 
-// 하단 탭바 (디자인은 공통 컴포넌트 단계에서 피그마 기준으로 교체 예정)
-export default function BottomNav() {
+interface BottomNavProps {
+  fixed?: boolean; // false면 화면 아래 고정 없이 그 자리에 표시 (확인용 페이지에서 사용)
+}
+
+// 하단 탭바 (홈 / 학습기록 / 마이페이지)
+export default function BottomNav({ fixed = true }: BottomNavProps) {
   return (
-    <Nav>
+    <Nav $fixed={fixed}>
       {TABS.map((tab) => (
         <Tab key={tab.to} to={tab.to}>
-          {tab.label}
+          {({ isActive }) => (
+            <>
+              <img src={isActive ? tab.activeIcon : tab.icon} alt="" width={24} height={24} />
+              <Label>{tab.label}</Label>
+            </>
+          )}
         </Tab>
       ))}
     </Nav>
   );
 }
 
-const Nav = styled.nav`
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
+const Nav = styled.nav<{ $fixed: boolean }>`
+  ${({ $fixed }) =>
+    $fixed &&
+    css`
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+    `}
   display: flex;
   width: 100%;
   max-width: ${({ theme }) => theme.layout.maxWidth};
   height: calc(${({ theme }) => theme.layout.bottomNavHeight} + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
   background-color: ${({ theme }) => theme.colors.white};
-  border-top: 1px solid ${({ theme }) => theme.colors.info.line};
 `;
 
 const Tab = styled(NavLink)`
-  ${({ theme }) => theme.typography.T8_500};
   flex: 1;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: ${({ theme }) => theme.colors.gray.lighter};
+  gap: 4px;
+  color: ${({ theme }) => theme.colors.black};
+`;
 
-  /* 현재 보고 있는 탭은 메인 색으로 */
-  &.active {
-    color: ${({ theme }) => theme.colors.blue.normal};
-  }
+const Label = styled.span`
+  ${({ theme }) => theme.typography.T9_500};
 `;

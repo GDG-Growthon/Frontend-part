@@ -5,6 +5,12 @@ export const colors = {
   white: '#FFFFFF',
   black: '#000000',
 
+  // 피그마 White/Normal: 입력창, 말풍선 등 밝은 배경
+  surface: {
+    normal: '#F9FAFB',
+    active: '#EBEEF2',
+  },
+
   blue: {
     light: '#E9EFFD',
     lightHover: '#DEE8FC',
@@ -51,6 +57,7 @@ export const colors = {
 } as const;
 
 // 피그마 design system > Typography 기준 (Pretendard)
+// 디자인 시안에서 쓰인 T6_600, T7_700, T8_600, T9_500 도 함께 추가
 const font = (size: number, lineHeight: number, weight: number) => css`
   font-family: 'Pretendard Variable', Pretendard, sans-serif;
   font-size: ${size}px;
@@ -66,13 +73,17 @@ export const typography = {
   T4_Head3: font(20, 28, 600),
   T5_600: font(17, 25, 600),
   T5_400: font(17, 25, 400),
+  T6_600: font(16, 24, 600),
   T6_500: font(16, 24, 500),
   T6_400: font(16, 24, 400),
+  T7_700: font(15, 22, 700),
   T7_500: font(15, 22, 500),
   T7_400: font(15, 22, 400),
+  T8_600: font(13, 19, 600),
   T8_500: font(13, 19, 500),
   T8_400: font(13, 19, 400),
   T9_600: font(11, 15, 600),
+  T9_500: font(11, 15, 500),
 };
 
 // 화면 크기 (피그마 프레임 390 x 844)

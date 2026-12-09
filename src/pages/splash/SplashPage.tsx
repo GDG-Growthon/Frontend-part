@@ -1,9 +1,10 @@
 import { Link } from 'react-router';
 import styled from 'styled-components';
-import logoText from '../../assets/images/logo/logo-text.png';
+import logo from '../../assets/images/logo/logo.png';
 
 // 개발 중 화면 이동 확인용 링크 (스플래시 디자인 작업 때 삭제)
 const DEV_LINKS = [
+  '/dev/components',
   '/login',
   '/signup/terms',
   '/signup',
@@ -25,7 +26,7 @@ const DEV_LINKS = [
 export default function SplashPage() {
   return (
     <Wrapper>
-      <Logo src={logoText} alt="TexTalk" />
+      <Logo src={logo} alt="TexTalk" />
       <LinkList>
         {DEV_LINKS.map((to) => (
           <li key={to}>

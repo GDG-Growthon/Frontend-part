@@ -17,6 +17,7 @@ import TestStepPage from './pages/test/TestStepPage';
 import ReportPage from './pages/report/ReportPage';
 import NotificationsPage from './pages/notifications/NotificationsPage';
 import NotFoundPage from './pages/not-found/NotFoundPage';
+import ComponentsPage from './pages/dev/ComponentsPage';
 
 export default function App() {
   return (
@@ -38,6 +39,9 @@ export default function App() {
         <Route path="/test/:type/:step" element={<TestStepPage />} />
         <Route path="/report" element={<ReportPage />} />
         <Route path="/notifications" element={<NotificationsPage />} />
+
+        {/* 개발용 공통 컴포넌트 미리보기 */}
+        <Route path="/dev/components" element={<ComponentsPage />} />
 
         {/* 없는 주소 */}
         <Route path="*" element={<NotFoundPage />} />
