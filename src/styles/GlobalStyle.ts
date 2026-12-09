@@ -30,7 +30,7 @@ const GlobalStyle = createGlobalStyle`
     padding: 0;
   }
 
-  html, body, #root {
+  html, body {
     height: 100%;
   }
 
