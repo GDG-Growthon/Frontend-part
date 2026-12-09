@@ -1,0 +1,86 @@
+import { css } from 'styled-components';
+
+// 피그마 design system > Color system 기준
+export const colors = {
+  white: '#FFFFFF',
+  black: '#000000',
+
+  blue: {
+    light: '#E9EFFD',
+    lightHover: '#DEE8FC',
+    lightActive: '#BBCFF9',
+    normal: '#2563EB', // 메인 컬러
+    normalHover: '#2159D4',
+    normalActive: '#1E4FBC',
+    dark: '#1C4AB0',
+    darkHover: '#163B8D',
+    darkActive: '#112D6A',
+    darker: '#0D2352',
+  },
+
+  violet: {
+    light: '#F2EBFD',
+    lightHover: '#EBE1FC',
+    lightActive: '#D6C2F9',
+    normal: '#7C3AED',
+    normalHover: '#7034D5',
+    normalActive: '#632EBE',
+    dark: '#5D2CB2',
+    darkHover: '#4A238E',
+    darkActive: '#381A6B',
+    darker: '#2B1453',
+  },
+
+  gray: {
+    lighter: '#B2BBC6',
+    lightHover: '#A3ADBB',
+    lightActive: '#909DAD',
+    normal: '#546881',
+    normalHover: '#47586E',
+    normalActive: '#3D4C5E',
+    dark: '#1D242D',
+    darkHover: '#151A20',
+    darkActive: '#090B0E',
+  },
+
+  // 상태 색상: text(글자) / background(배경) / line(테두리)
+  error: { text: '#E11D48', background: '#FFF1F2', line: '#FECDD3' },
+  warning: { text: '#D97706', background: '#FFFBEB', line: '#FDE68A' },
+  success: { text: '#059669', background: '#ECFDF5', line: '#A7F3D0' },
+  info: { text: '#475569', background: '#F1F5F9', line: '#E2E8F0' },
+} as const;
+
+// 피그마 design system > Typography 기준 (Pretendard)
+const font = (size: number, lineHeight: number, weight: number) => css`
+  font-family: 'Pretendard Variable', Pretendard, sans-serif;
+  font-size: ${size}px;
+  line-height: ${lineHeight}px;
+  font-weight: ${weight};
+  letter-spacing: 0;
+`;
+
+export const typography = {
+  T1_Hero: font(30, 40, 700),
+  T2_Head1: font(26, 35, 700),
+  T3_Head2: font(22, 31, 700),
+  T4_Head3: font(20, 28, 600),
+  T5_600: font(17, 25, 600),
+  T5_400: font(17, 25, 400),
+  T6_500: font(16, 24, 500),
+  T6_400: font(16, 24, 400),
+  T7_500: font(15, 22, 500),
+  T7_400: font(15, 22, 400),
+  T8_500: font(13, 19, 500),
+  T8_400: font(13, 19, 400),
+  T9_600: font(11, 15, 600),
+};
+
+// 화면 크기 (피그마 프레임 390 x 844)
+export const layout = {
+  maxWidth: '390px',
+  bottomNavHeight: '64px',
+};
+
+export const theme = { colors, typography, layout };
+
+export type AppTheme = typeof theme;
