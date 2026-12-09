@@ -1,7 +1,8 @@
 import { createGlobalStyle } from 'styled-components';
-import { colors } from './theme';
+import { colors, textStyleVars } from './theme';
 
 // 색상을 CSS 변수로도 등록 → CSS Module에서 var(--blue-normal) 처럼 사용 가능
+// 글자 스타일도 CSS 변수로 등록 → CSS Module에서 font: var(--t6-500); 처럼 사용 가능
 const toCssVars = () => {
   const lines: string[] = [];
   Object.entries(colors).forEach(([group, value]) => {
@@ -20,6 +21,7 @@ const toCssVars = () => {
 const GlobalStyle = createGlobalStyle`
   :root {
     ${toCssVars()}
+    ${textStyleVars.join('\n')}
     --max-width: ${({ theme }) => theme.layout.maxWidth};
     --bottom-nav-height: ${({ theme }) => theme.layout.bottomNavHeight};
   }

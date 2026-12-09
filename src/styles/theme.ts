@@ -58,33 +58,54 @@ export const colors = {
 
 // 피그마 design system > Typography 기준 (Pretendard)
 // 디자인 시안에서 쓰인 T6_600, T7_700, T8_600, T9_500 도 함께 추가
+// [글자 크기, 줄 높이, 굵기] → 여기 값 하나만 고치면 styled-components(theme.typography)와
+// CSS Module(var(--t6-500) 등) 양쪽에 함께 반영돼요.
+const textStyles = {
+  T1_Hero: [30, 40, 700],
+  T2_Head1: [26, 35, 700],
+  T3_Head2: [22, 31, 700],
+  T4_Head3: [20, 28, 600],
+  T5_600: [17, 25, 600],
+  T5_400: [17, 25, 400],
+  T6_600: [16, 24, 600],
+  T6_500: [16, 24, 500],
+  T6_400: [16, 24, 400],
+  T7_700: [15, 22, 700],
+  T7_500: [15, 22, 500],
+  T7_400: [15, 22, 400],
+  T8_600: [13, 19, 600],
+  T8_500: [13, 19, 500],
+  T8_400: [13, 19, 400],
+  T9_600: [11, 15, 600],
+  T9_500: [11, 15, 500],
+} as const;
+
+export type TextStyleName = keyof typeof textStyles;
+
+const FONT_FAMILY = "'Pretendard Variable', Pretendard, sans-serif";
+
 const font = (size: number, lineHeight: number, weight: number) => css`
-  font-family: 'Pretendard Variable', Pretendard, sans-serif;
+  font-family: ${FONT_FAMILY};
   font-size: ${size}px;
   line-height: ${lineHeight}px;
   font-weight: ${weight};
   letter-spacing: 0;
 `;
 
-export const typography = {
-  T1_Hero: font(30, 40, 700),
-  T2_Head1: font(26, 35, 700),
-  T3_Head2: font(22, 31, 700),
-  T4_Head3: font(20, 28, 600),
-  T5_600: font(17, 25, 600),
-  T5_400: font(17, 25, 400),
-  T6_600: font(16, 24, 600),
-  T6_500: font(16, 24, 500),
-  T6_400: font(16, 24, 400),
-  T7_700: font(15, 22, 700),
-  T7_500: font(15, 22, 500),
-  T7_400: font(15, 22, 400),
-  T8_600: font(13, 19, 600),
-  T8_500: font(13, 19, 500),
-  T8_400: font(13, 19, 400),
-  T9_600: font(11, 15, 600),
-  T9_500: font(11, 15, 500),
-};
+// styled-components용: ${({ theme }) => theme.typography.T6_500}
+export const typography = Object.fromEntries(
+  Object.entries(textStyles).map(([name, [size, lineHeight, weight]]) => [name, font(size, lineHeight, weight)]),
+) as Record<TextStyleName, ReturnType<typeof font>>;
+
+// CSS Module용 CSS 변수 이름: T6_500 → --t6-500, T1_Hero → --t1-hero
+// CSS에서는 font: var(--t6-500); 처럼 한 줄로 사용
+export const textStyleVarName = (name: TextStyleName) => `--${name.toLowerCase().replace('_', '-')}`;
+
+// CSS 변수에 들어갈 font 축약값 (예: 500 16px/24px 'Pretendard Variable', ...)
+export const textStyleVars = Object.entries(textStyles).map(
+  ([name, [size, lineHeight, weight]]) =>
+    `${textStyleVarName(name as TextStyleName)}: ${weight} ${size}px/${lineHeight}px ${FONT_FAMILY};`,
+);
 
 // 화면 크기 (피그마 프레임 390 x 844)
 export const layout = {

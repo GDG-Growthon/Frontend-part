@@ -1,8 +1,7 @@
 import { useNavigate } from 'react-router';
-import styled from 'styled-components';
-import Icon from '../common/Icon';
 import chevronIcon from '../../assets/icons/ic-chevron-right.svg';
 import fireIcon from '../../assets/icons/ic-fire.svg';
+import * as S from './LearningHeader.styles';
 
 interface LearningHeaderProps {
   streak?: number; // 연속 학습 일수 (없으면 표시 안 함)
@@ -14,44 +13,16 @@ export default function LearningHeader({ streak, onBack }: LearningHeaderProps) 
   const navigate = useNavigate();
 
   return (
-    <Header>
-      <BackButton type="button" aria-label="뒤로가기" onClick={onBack ?? (() => navigate(-1))}>
-        <BackIcon src={chevronIcon} />
-      </BackButton>
+    <S.Header>
+      <S.BackButton type="button" aria-label="뒤로가기" onClick={onBack ?? (() => navigate(-1))}>
+        <S.BackIcon src={chevronIcon} />
+      </S.BackButton>
       {streak !== undefined && (
-        <Streak>
+        <S.Streak>
           <img src={fireIcon} alt="" width={20} height={20} />
           {streak}일 연속
-        </Streak>
+        </S.Streak>
       )}
-    </Header>
+    </S.Header>
   );
 }
-
-const Header = styled.header`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 44px;
-  padding: 0 20px;
-`;
-
-const BackButton = styled.button`
-  display: flex;
-  margin-left: -4px;
-  padding: 4px;
-  color: ${({ theme }) => theme.colors.black};
-`;
-
-const Streak = styled.div`
-  ${({ theme }) => theme.typography.T8_600};
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: ${({ theme }) => theme.colors.black};
-`;
-
-// 피그마처럼 오른쪽 화살표(>)를 좌우 반전해서 뒤로가기(<)로 사용
-const BackIcon = styled(Icon)`
-  transform: scaleX(-1);
-`;

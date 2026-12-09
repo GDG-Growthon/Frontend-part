@@ -1,5 +1,4 @@
 import { useState, type ReactNode } from 'react';
-import styled from 'styled-components';
 import Button from '../../components/common/Button';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import Icon from '../../components/common/Icon';
@@ -10,7 +9,7 @@ import TextArea from '../../components/common/TextArea';
 import TipBox from '../../components/common/TipBox';
 import BottomNav from '../../components/layout/BottomNav';
 import LearningHeader from '../../components/layout/LearningHeader';
-import { colors, typography } from '../../styles/theme';
+import { colors, typography, textStyleVarName, type TextStyleName } from '../../styles/theme';
 import logo from '../../assets/images/logo/logo.png';
 import logoSymbol from '../../assets/images/logo/logo-symbol.png';
 import logoWordmark from '../../assets/images/logo/logo-wordmark.png';
@@ -33,6 +32,7 @@ import textiSad from '../../assets/images/character/texti-sad.png';
 import textiStudy from '../../assets/images/character/texti-study.png';
 import textiTip from '../../assets/images/character/texti-tip.png';
 import textiTipLeft from '../../assets/images/character/texti-tip-left.png';
+import styles from './ComponentsPage.module.css';
 
 // 개발용: 공통 컴포넌트 확인 페이지 (/dev/components)
 // 컴포넌트별로 모든 모양(상태)을 한눈에 확인할 수 있어요.
@@ -42,31 +42,31 @@ export default function ComponentsPage() {
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
-    <Page>
-      <PageTitle>공통 컴포넌트 확인</PageTitle>
+    <div className={styles.page}>
+      <h1 className={styles.pageTitle}>공통 컴포넌트 확인</h1>
 
       <Section title="로고" file="assets/images/logo">
-        <Row>
-          <Label>logo.png</Label>
+        <div className={styles.row}>
+          <span className={styles.label}>logo.png</span>
           <img src={logo} alt="" width={120} />
-        </Row>
-        <Row>
-          <Label>logo-symbol.png / logo-wordmark.png</Label>
-          <Inline>
+        </div>
+        <div className={styles.row}>
+          <span className={styles.label}>logo-symbol.png / logo-wordmark.png</span>
+          <div className={styles.inline}>
             <img src={logoSymbol} alt="" width={48} />
             <img src={logoWordmark} alt="" width={120} />
-          </Inline>
-        </Row>
-        <Row>
-          <Label>어두운 배경</Label>
-          <DarkBox>
+          </div>
+        </div>
+        <div className={styles.row}>
+          <span className={styles.label}>어두운 배경</span>
+          <div className={styles.darkBox}>
             <img src={logo} alt="" width={100} />
-          </DarkBox>
-        </Row>
+          </div>
+        </div>
       </Section>
 
       <Section title="캐릭터 (텍티)" file="assets/images/character">
-        <CharacterGrid>
+        <div className={styles.characterGrid}>
           {[
             ['happy', textiHappy],
             ['sad', textiSad],
@@ -74,29 +74,29 @@ export default function ComponentsPage() {
             ['tip', textiTip],
             ['tip-left', textiTipLeft],
           ].map(([name, src]) => (
-            <Row key={name}>
+            <div className={styles.row} key={name}>
               <img src={src} alt="" width={64} />
-              <Label>{name}</Label>
-            </Row>
+              <span className={styles.label}>{name}</span>
+            </div>
           ))}
-        </CharacterGrid>
+        </div>
       </Section>
 
       <Section title="색상" file="styles/theme.ts">
         {(['blue', 'violet', 'gray'] as const).map((name) => (
-          <Row key={name}>
-            <Label>{name}</Label>
-            <Swatches>
+          <div className={styles.row} key={name}>
+            <span className={styles.label}>{name}</span>
+            <div className={styles.swatches}>
               {Object.entries(colors[name]).map(([key, hex]) => (
-                <Swatch key={key} style={{ backgroundColor: hex }} title={`${key} ${hex}`} />
+                <span className={styles.swatch} key={key} style={{ backgroundColor: hex }} title={`${key} ${hex}`} />
               ))}
-            </Swatches>
-          </Row>
+            </div>
+          </div>
         ))}
         {(['error', 'warning', 'success', 'info'] as const).map((name) => (
-          <Row key={name}>
-            <Label>{name}</Label>
-            <StatusChip
+          <div className={styles.row} key={name}>
+            <span className={styles.label}>{name}</span>
+            <span className={styles.statusChip}
               style={{
                 color: colors[name].text,
                 backgroundColor: colors[name].background,
@@ -104,22 +104,22 @@ export default function ComponentsPage() {
               }}
             >
               {name} 안내 문구
-            </StatusChip>
-          </Row>
+            </span>
+          </div>
         ))}
       </Section>
 
       <Section title="글자 스타일" file="styles/theme.ts">
         {Object.keys(typography).map((key) => (
-          <TypoRow key={key} $typo={key as keyof typeof typography}>
-            <Label>{key}</Label>
+          <div key={key} className={styles.typoRow} style={{ font: `var(${textStyleVarName(key as TextStyleName)})` }}>
+            <span className={styles.label}>{key}</span>
             텍스톡 TexTalk
-          </TypoRow>
+          </div>
         ))}
       </Section>
 
       <Section title="아이콘" file="assets/icons">
-        <IconGrid>
+        <div className={styles.iconGrid}>
           {[
             ['ic-chevron-right', chevronRightIcon],
             ['ic-home', homeIcon],
@@ -135,59 +135,59 @@ export default function ComponentsPage() {
             ['ic-fire', fireIcon],
             ['ic-profile', profileIcon],
           ].map(([name, src]) => (
-            <IconCell key={name}>
+            <div className={styles.iconCell} key={name}>
               <img src={src} alt="" width={24} height={24} />
-              <IconName>{name}</IconName>
-            </IconCell>
+              <span className={styles.iconName}>{name}</span>
+            </div>
           ))}
-          <IconCell>
-            <VoiceBg>
+          <div className={styles.iconCell}>
+            <span className={styles.voiceBg}>
               <img src={voiceIcon} alt="" width={24} height={24} />
-            </VoiceBg>
-            <IconName>ic-voice (흰색)</IconName>
-          </IconCell>
-        </IconGrid>
-        <Label>Icon 컴포넌트로 색 바꾸기 (회색 / 파랑 / 보라)</Label>
-        <Inline>
+            </span>
+            <span className={styles.iconName}>ic-voice (흰색)</span>
+          </div>
+        </div>
+        <span className={styles.label}>Icon 컴포넌트로 색 바꾸기 (회색 / 파랑 / 보라)</span>
+        <div className={styles.inline}>
           <Icon src={bellIcon} color={colors.gray.normal} />
           <Icon src={bellIcon} color={colors.blue.normal} />
           <Icon src={bellIcon} color={colors.violet.normal} />
-        </Inline>
+        </div>
       </Section>
 
       <Section title="Button" file="components/common/Button.tsx">
-        <Label>primary</Label>
+        <span className={styles.label}>primary</span>
         <Button>다음 단계</Button>
-        <Label>primary (disabled)</Label>
+        <span className={styles.label}>primary (disabled)</span>
         <Button disabled>다음 단계</Button>
-        <Label>secondary</Label>
+        <span className={styles.label}>secondary</span>
         <Button variant="secondary">이전 단계</Button>
-        <Label>text</Label>
+        <span className={styles.label}>text</span>
         <Button variant="text">건너뛰기</Button>
       </Section>
 
       <Section title="LearningHeader" file="components/layout/LearningHeader.tsx">
-        <Label>streak 있음 (뒤로가기 누르면 종료 모달)</Label>
-        <Bordered>
+        <span className={styles.label}>streak 있음 (뒤로가기 누르면 종료 모달)</span>
+        <div className={styles.bordered}>
           <LearningHeader streak={3} onBack={() => setModalOpen(true)} />
-        </Bordered>
-        <Label>streak 없음</Label>
-        <Bordered>
+        </div>
+        <span className={styles.label}>streak 없음</span>
+        <div className={styles.bordered}>
           <LearningHeader onBack={() => setModalOpen(true)} />
-        </Bordered>
+        </div>
       </Section>
 
       <Section title="StepProgress" file="components/common/StepProgress.tsx">
         <StepProgress current={step} />
-        <Inline>
+        <div className={styles.inline}>
           <Button variant="secondary" fullWidth={false} onClick={() => setStep((s) => Math.max(s - 1, 1))}>
             이전
           </Button>
           <Button fullWidth={false} onClick={() => setStep((s) => Math.min(s + 1, 5))}>
             다음
           </Button>
-          <Label>현재 {step}단계</Label>
-        </Inline>
+          <span className={styles.label}>현재 {step}단계</span>
+        </div>
       </Section>
 
       <Section title="StepTitle" file="components/common/StepTitle.tsx">
@@ -204,7 +204,7 @@ export default function ComponentsPage() {
           value={text}
           onChange={(e) => setText(e.target.value)}
         />
-        <Label>입력한 글자 수: {text.length}</Label>
+        <span className={styles.label}>입력한 글자 수: {text.length}</span>
       </Section>
 
       <Section title="TipBox" file="components/common/TipBox.tsx">
@@ -218,10 +218,10 @@ export default function ComponentsPage() {
       </Section>
 
       <Section title="BottomNav" file="components/layout/BottomNav.tsx">
-        <Label>실제 화면에서는 맨 아래에 고정돼요. 지금 보고 있는 탭이 파란색으로 바뀌어요. 탭을 누르면 해당 페이지로 이동해요.</Label>
-        <Bordered>
+        <span className={styles.label}>실제 화면에서는 맨 아래에 고정돼요. 지금 보고 있는 탭이 파란색으로 바뀌어요. 탭을 누르면 해당 페이지로 이동해요.</span>
+        <div className={styles.bordered}>
           <BottomNav fixed={false} />
-        </Bordered>
+        </div>
       </Section>
 
       <ConfirmModal
@@ -233,150 +233,18 @@ export default function ComponentsPage() {
         onPrimary={() => setModalOpen(false)}
         onSecondary={() => setModalOpen(false)}
       />
-    </Page>
+    </div>
   );
 }
 
 function Section({ title, file, children }: { title: string; file: string; children: ReactNode }) {
   return (
-    <SectionBox>
-      <SectionHead>
-        <SectionTitle>{title}</SectionTitle>
-        <FilePath>{file}</FilePath>
-      </SectionHead>
+    <section className={styles.sectionBox}>
+      <div className={styles.sectionHead}>
+        <h2 className={styles.sectionTitle}>{title}</h2>
+        <code className={styles.filePath}>{file}</code>
+      </div>
       {children}
-    </SectionBox>
+    </section>
   );
 }
-
-const Page = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 24px 20px 40px;
-  background-color: ${({ theme }) => theme.colors.info.background};
-  min-height: 100dvh;
-`;
-
-const PageTitle = styled.h1`
-  ${({ theme }) => theme.typography.T2_Head1};
-`;
-
-const SectionBox = styled.section`
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 16px;
-  border-radius: 12px;
-  background-color: ${({ theme }) => theme.colors.white};
-`;
-
-const SectionHead = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid ${({ theme }) => theme.colors.info.line};
-`;
-
-const SectionTitle = styled.h2`
-  ${({ theme }) => theme.typography.T4_Head3};
-`;
-
-const FilePath = styled.code`
-  ${({ theme }) => theme.typography.T9_500};
-  color: ${({ theme }) => theme.colors.gray.normal};
-`;
-
-const Label = styled.span`
-  ${({ theme }) => theme.typography.T8_500};
-  color: ${({ theme }) => theme.colors.gray.normal};
-`;
-
-const Row = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-`;
-
-const Inline = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: ${({ theme }) => theme.colors.gray.dark};
-`;
-
-const DarkBox = styled.div`
-  display: flex;
-  justify-content: center;
-  padding: 16px;
-  border-radius: 12px;
-  background-color: ${({ theme }) => theme.colors.gray.dark};
-`;
-
-const Swatches = styled.div`
-  display: flex;
-  gap: 4px;
-`;
-
-const Swatch = styled.span`
-  flex: 1;
-  height: 28px;
-  border-radius: 6px;
-  border: 1px solid rgba(0, 0, 0, 0.05);
-`;
-
-const StatusChip = styled.span`
-  ${({ theme }) => theme.typography.T8_500};
-  padding: 8px 12px;
-  border: 1px solid;
-  border-radius: 8px;
-`;
-
-const TypoRow = styled.div<{ $typo: keyof typeof typography }>`
-  ${({ theme, $typo }) => theme.typography[$typo]};
-  display: flex;
-  flex-direction: column;
-
-  ${Label} {
-    ${({ theme }) => theme.typography.T9_500};
-  }
-`;
-
-const Bordered = styled.div`
-  border: 1px dashed ${({ theme }) => theme.colors.info.line};
-  border-radius: 8px;
-`;
-
-const IconGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px 8px;
-`;
-
-const IconCell = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-`;
-
-const IconName = styled.span`
-  ${({ theme }) => theme.typography.T9_500};
-  color: ${({ theme }) => theme.colors.gray.normal};
-  text-align: center;
-`;
-
-const VoiceBg = styled.span`
-  display: flex;
-  padding: 4px;
-  border-radius: 8px;
-  background-color: ${({ theme }) => theme.colors.blue.normal};
-`;
-
-const CharacterGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  justify-items: center;
-`;

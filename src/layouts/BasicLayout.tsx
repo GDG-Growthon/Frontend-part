@@ -1,15 +1,11 @@
 import { Outlet } from 'react-router';
-import styled from 'styled-components';
+import * as S from './BasicLayout.styles';
 
 // 하단 탭바가 없는 화면 (로그인, 회원가입, 학습, 테스트 등)
 export default function BasicLayout() {
   return (
-    <Main>
+    <S.Main>
       <Outlet />
-    </Main>
+    </S.Main>
   );
 }
-
-const Main = styled.main`
-  min-height: 100dvh;
-`;

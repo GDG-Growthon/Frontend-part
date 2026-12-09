@@ -1,0 +1,132 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 20px 40px;
+  background-color: var(--info-background);
+  min-height: 100dvh;
+}
+
+.pageTitle {
+  font: var(--t2-head1);
+}
+
+.sectionBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: var(--white);
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--info-line);
+}
+
+.sectionTitle {
+  font: var(--t4-head3);
+}
+
+.filePath {
+  font: var(--t9-500);
+  color: var(--gray-normal);
+}
+
+.label {
+  font: var(--t8-500);
+  color: var(--gray-normal);
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gray-dark);
+}
+
+.darkBox {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: var(--gray-dark);
+}
+
+.swatches {
+  display: flex;
+  gap: 4px;
+}
+
+.swatch {
+  flex: 1;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* 글자색·배경색·테두리색은 상태별로 style 속성에서 지정 */
+.statusChip {
+  font: var(--t8-500);
+  padding: 8px 12px;
+  border: 1px solid;
+  border-radius: 8px;
+}
+
+/* 글자 스타일(font)은 항목마다 style 속성에서 지정 */
+.typoRow {
+  display: flex;
+  flex-direction: column;
+}
+
+.typoRow .label {
+  font: var(--t9-500);
+}
+
+.bordered {
+  border: 1px dashed var(--info-line);
+  border-radius: 8px;
+}
+
+.iconGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 8px;
+}
+
+.iconCell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.iconName {
+  font: var(--t9-500);
+  color: var(--gray-normal);
+  text-align: center;
+}
+
+.voiceBg {
+  display: flex;
+  padding: 4px;
+  border-radius: 8px;
+  background-color: var(--blue-normal);
+}
+
+.characterGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  justify-items: center;
+}

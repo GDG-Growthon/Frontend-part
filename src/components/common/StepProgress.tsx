@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import * as S from './StepProgress.styles';
 
 interface StepProgressProps {
   current: number; // 현재 단계 (1부터 시작)
@@ -12,46 +12,17 @@ export default function StepProgress({ current, total = 5 }: StepProgressProps) 
   const positionOf = (step: number) => (step / (total + 1)) * 100;
 
   return (
-    <Track
+    <S.Track
       role="progressbar"
       aria-valuemin={1}
       aria-valuemax={total}
       aria-valuenow={current}
       aria-label={`${total}단계 중 ${current}단계`}
     >
-      <Fill style={{ width: `${positionOf(current)}%` }} />
+      <S.Fill style={{ width: `${positionOf(current)}%` }} />
       {Array.from({ length: total }, (_, i) => i + 1).map((step) => (
-        <Dot key={step} $status={step < current ? 'done' : step === current ? 'current' : 'todo'} style={{ left: `${positionOf(step)}%` }} />
+        <S.Dot key={step} $status={step < current ? 'done' : step === current ? 'current' : 'todo'} style={{ left: `${positionOf(step)}%` }} />
       ))}
-    </Track>
+    </S.Track>
   );
 }
-
-const Track = styled.div`
-  position: relative;
-  width: 100%;
-  height: 10px;
-  border-radius: 999px;
-  background-color: ${({ theme }) => theme.colors.info.line};
-`;
-
-const Fill = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  border-radius: 999px;
-  background-color: ${({ theme }) => theme.colors.blue.lightActive};
-  transition: width 0.3s;
-`;
-
-const Dot = styled.span<{ $status: 'done' | 'current' | 'todo' }>`
-  position: absolute;
-  top: 50%;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  background-color: ${({ theme, $status }) =>
-    $status === 'done' ? theme.colors.white : $status === 'current' ? theme.colors.violet.normal : theme.colors.gray.lighter};
-`;
