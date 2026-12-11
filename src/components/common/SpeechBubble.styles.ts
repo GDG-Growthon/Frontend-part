@@ -1,6 +1,6 @@
 import styled, { css } from 'styled-components';
 
-export type BubbleVariant = 'compact' | 'wide';
+export type BubbleVariant = 'compact' | 'wide' | 'large';
 
 const variantStyles = {
   compact: css`
@@ -12,6 +12,13 @@ const variantStyles = {
   // 피그마 STEP 2 말풍선: 캐릭터 옆 남은 폭(274px)을 다 쓰고 글씨가 진해요
   wide: css`
     ${({ theme }) => theme.typography.T9_600};
+    flex: 1;
+    padding: 8px 14px 10px;
+    color: ${({ theme }) => theme.colors.gray.dark};
+  `,
+  // 피그마 STEP 4 말풍선: wide와 같은 폭에 글씨만 한 단계 커요 (13px)
+  large: css`
+    ${({ theme }) => theme.typography.T8_600};
     flex: 1;
     padding: 8px 14px 10px;
     color: ${({ theme }) => theme.colors.gray.dark};

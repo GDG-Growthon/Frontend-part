@@ -7,4 +7,5 @@ export const INPUT_RULES = {
   step2Question: { min: 10, max: 150 },
   step2Answer: { min: 20, max: 150 },
   step3: { min: 20, max: 200 },
+  step4: { min: 20, max: 200 }, // 핵심 주장·이유·사례 칸마다
 } satisfies Record<string, LengthRule>;

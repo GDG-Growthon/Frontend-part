@@ -1,0 +1,33 @@
+/* STEP 4 생각 구조화하기 (피그마 학습4 353:9075) */
+
+/* 말풍선 + 안내 문구 */
+.guide {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notice {
+  padding: 0 10px;
+  font: var(--t9-500);
+  color: var(--info-text);
+}
+
+.notice strong {
+  font-weight: 700;
+}
+
+/* 핵심 주장·이유·사례 3칸 */
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  font: var(--t7-700);
+  color: var(--gray-dark);
+}

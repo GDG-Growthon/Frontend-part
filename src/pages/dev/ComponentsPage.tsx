@@ -197,6 +197,7 @@ export default function ComponentsPage() {
 
       <Section title="SpeechBubble" file="components/common/SpeechBubble.tsx">
         <SpeechBubble>이 문장을 초등학생도 이해할 수 있도록 자신의 언어로 쉽게 풀어보세요!</SpeechBubble>
+        <SpeechBubble variant="large">{'variant="large": 지금까지 생각한 내용을 상대방이 이해하기 쉽게 정리해 볼까요?'}</SpeechBubble>
         <SpeechBubble variant="wide" characterSide="right" character={textiTipLeft}>
           {'characterSide="right": 캐릭터가 오른쪽에 있는 말풍선이에요.'}
         </SpeechBubble>
