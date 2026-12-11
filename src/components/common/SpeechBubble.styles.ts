@@ -18,9 +18,17 @@ const variantStyles = {
   `,
 };
 
-export const Wrapper = styled.div`
+export const Wrapper = styled.div<{ $isRight: boolean }>`
   display: flex;
   align-items: flex-start;
+
+  /* 캐릭터 오른쪽: 순서를 뒤집고 캐릭터를 말풍선 아래쪽에 맞춰요 (피그마 STEP 3) */
+  ${({ $isRight }) =>
+    $isRight &&
+    `
+    flex-direction: row-reverse;
+    align-items: flex-end;
+  `}
 `;
 
 export const Character = styled.img`
@@ -40,9 +48,16 @@ export const Bubble = styled.div<{ $variant: BubbleVariant }>`
   ${({ $variant }) => variantStyles[$variant]};
 `;
 
-export const Tail = styled.svg`
+export const Tail = styled.svg<{ $isRight: boolean }>`
   position: absolute;
   left: 9px;
+  ${({ $isRight }) =>
+    $isRight &&
+    `
+    left: auto;
+    right: 9px;
+    transform: scaleX(-1); /* 꼬리를 좌우 반전 */
+  `}
   top: calc(100% - 1px); /* 몸통 아래 테두리 선을 살짝 덮어서 이어 붙임 */
 
   path {

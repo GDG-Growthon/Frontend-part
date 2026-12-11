@@ -1,6 +1,8 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
-export const Box = styled.div`
+export type TipBoxVariant = 'tip' | 'think';
+
+export const Box = styled.div<{ $variant: TipBoxVariant }>`
   display: flex;
   align-items: center;
   gap: 10px;
@@ -9,12 +11,19 @@ export const Box = styled.div`
   padding: 11px 14px;
   border-radius: 12px;
   background-color: ${({ theme }) => theme.colors.warning.line};
+
+  ${({ $variant, theme }) =>
+    $variant === 'think' &&
+    css`
+      border: 2px solid ${theme.colors.warning.line};
+      background-color: ${theme.colors.warning.background};
+    `}
 `;
 
-export const Texts = styled.div`
+export const Texts = styled.div<{ $variant: TipBoxVariant }>`
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: ${({ $variant }) => ($variant === 'think' ? 4 : 2)}px;
   color: ${({ theme }) => theme.colors.gray.dark};
 `;
 

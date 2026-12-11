@@ -197,6 +197,9 @@ export default function ComponentsPage() {
 
       <Section title="SpeechBubble" file="components/common/SpeechBubble.tsx">
         <SpeechBubble>이 문장을 초등학생도 이해할 수 있도록 자신의 언어로 쉽게 풀어보세요!</SpeechBubble>
+        <SpeechBubble variant="wide" characterSide="right" character={textiTipLeft}>
+          {'characterSide="right": 캐릭터가 오른쪽에 있는 말풍선이에요.'}
+        </SpeechBubble>
         <SpeechBubble variant="wide">{'variant="wide": 이번엔 자신의 생각에 스스로 질문해보세요.\n질문이 떠오르지 않는다면, 질문 보기에서 선택해 보아요!'}</SpeechBubble>
       </Section>
 
@@ -214,6 +217,9 @@ export default function ComponentsPage() {
 
       <Section title="TipBox" file="components/common/TipBox.tsx">
         <TipBox>{'어려운 단어를 사용하지 않아도 돼요!\n친구에게 말하듯 편하게 써보세요.'}</TipBox>
+        <TipBox variant="think" title="한 번 더 생각해 보기!">
+          {'친구에게 말하듯 설명해 보면,\n내가 아는 것과 모르는 것을 더 잘 알 수 있어요.'}
+        </TipBox>
       </Section>
 
       <Section title="ConfirmModal" file="components/common/ConfirmModal.tsx">

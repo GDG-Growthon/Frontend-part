@@ -6,4 +6,5 @@ export const INPUT_RULES = {
   step1: { min: 20, max: 100 },
   step2Question: { min: 10, max: 150 },
   step2Answer: { min: 20, max: 150 },
+  step3: { min: 20, max: 200 },
 } satisfies Record<string, LengthRule>;

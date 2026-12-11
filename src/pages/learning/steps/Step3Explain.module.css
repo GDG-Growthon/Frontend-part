@@ -1,0 +1,20 @@
+/* STEP 3 직접 설명해보기 (피그마 학습3 258:1173) */
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* AI 질문 말풍선 + 안내 문구 */
+.questionArea {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notice {
+  padding: 0 10px;
+  font: var(--t9-500);
+  color: var(--info-text);
+}
