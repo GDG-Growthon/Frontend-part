@@ -19,9 +19,9 @@ const JAMO_3_IN_A_ROW = /[ㄱ-ㅎㅏ-ㅣ]{3,}/; // ㅋㅋㅋ, ㅏㅓㅗ, ㄱㄴ�
 const SAME_ALPHABET_3_IN_A_ROW = /([a-z])\1\1/i; // aaa, BBB
 
 export function validateInput(value: string, { min }: LengthRule): ValidationResult {
-  // 아무것도 안 썼거나 공백뿐이면 안내 없이 비활성화만
+  // 아무것도 안 썼거나 공백뿐이면 글자 수 부족과 같게 처리 (칸 밖을 누른 뒤에만 안내)
   if (value.trim().length === 0) {
-    return { isValid: false, message: null, isTooShort: false };
+    return { isValid: false, message: `${min}자 이상 입력해 주세요.`, isTooShort: true };
   }
 
   // 글자 없이 숫자·기호만 있는 경우
