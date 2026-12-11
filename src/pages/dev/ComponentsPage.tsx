@@ -192,10 +192,12 @@ export default function ComponentsPage() {
 
       <Section title="StepTitle" file="components/common/StepTitle.tsx">
         <StepTitle step={step} title="주제 이해하기" />
+        <StepTitle step={2} title="스스로 질문하고 답하기" description="description: 내 생각에 질문을 던져 생각을 확장해 보세요." />
       </Section>
 
       <Section title="SpeechBubble" file="components/common/SpeechBubble.tsx">
         <SpeechBubble>이 문장을 초등학생도 이해할 수 있도록 자신의 언어로 쉽게 풀어보세요!</SpeechBubble>
+        <SpeechBubble variant="wide">{'variant="wide": 이번엔 자신의 생각에 스스로 질문해보세요.\n질문이 떠오르지 않는다면, 질문 보기에서 선택해 보아요!'}</SpeechBubble>
       </Section>
 
       <Section title="TextArea" file="components/common/TextArea.tsx">

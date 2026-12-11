@@ -1,4 +1,22 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
+
+export type BubbleVariant = 'compact' | 'wide';
+
+const variantStyles = {
+  compact: css`
+    ${({ theme }) => theme.typography.T9_500};
+    max-width: 219px;
+    padding: 9px 23px 10px;
+    color: ${({ theme }) => theme.colors.info.text};
+  `,
+  // 피그마 STEP 2 말풍선: 캐릭터 옆 남은 폭(274px)을 다 쓰고 글씨가 진해요
+  wide: css`
+    ${({ theme }) => theme.typography.T9_600};
+    flex: 1;
+    padding: 8px 14px 10px;
+    color: ${({ theme }) => theme.colors.gray.dark};
+  `,
+};
 
 export const Wrapper = styled.div`
   display: flex;
@@ -12,16 +30,14 @@ export const Character = styled.img`
   object-fit: contain;
 `;
 
-export const Bubble = styled.div`
-  ${({ theme }) => theme.typography.T9_500};
+export const Bubble = styled.div<{ $variant: BubbleVariant }>`
   position: relative;
-  max-width: 219px;
   margin-bottom: 12px; /* 꼬리 공간 */
-  padding: 9px 23px 10px;
   border: 1px solid ${({ theme }) => theme.colors.violet.lightActive};
   border-radius: 12px;
   background-color: ${({ theme }) => theme.colors.violet.light};
-  color: ${({ theme }) => theme.colors.info.text};
+  white-space: pre-line;
+  ${({ $variant }) => variantStyles[$variant]};
 `;
 
 export const Tail = styled.svg`

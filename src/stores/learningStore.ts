@@ -2,21 +2,32 @@ import { create } from 'zustand';
 
 // 오늘의 문장 학습에서 STEP별로 작성한 답변을 모아두는 곳
 // 마지막 STEP에서 AI 피드백을 요청할 때 한꺼번에 꺼내 써요.
-// 임시저장 기능이 없어서 새로고침하거나 학습을 나가면 사라져요.
-// (STEP 2~5 답변은 해당 STEP을 만들 때 추가해요)
+// 학습을 나가면 비워요. (STEP 3~5 답변은 해당 STEP을 만들 때 추가해요)
+
+export interface Step2Answers {
+  question1: string;
+  isQuestion1Mine: boolean; // true: 직접 만든 질문, false: 시스템 질문을 고름
+  answer1: string;
+  question2: string; // 항상 시스템 질문
+  answer2: string;
+}
 
 interface LearningState {
   step1Thought: string; // STEP 1 나의 생각
+  step2: Step2Answers | null; // STEP 2 질문 2개 + 답변 2개
   setStep1Thought: (thought: string) => void;
+  setStep2: (answers: Step2Answers) => void;
   reset: () => void; // 학습 종료 시 전부 비우기
 }
 
 const initialState = {
   step1Thought: '',
+  step2: null,
 };
 
 export const useLearningStore = create<LearningState>((set) => ({
   ...initialState,
   setStep1Thought: (thought) => set({ step1Thought: thought }),
+  setStep2: (answers) => set({ step2: answers }),
   reset: () => set(initialState),
 }));

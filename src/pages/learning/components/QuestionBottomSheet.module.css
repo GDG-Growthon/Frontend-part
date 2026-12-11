@@ -1,0 +1,79 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background-color: rgba(9, 11, 14, 0.4);
+}
+
+.sheet {
+  position: relative;
+  width: 100%;
+  max-width: var(--max-width);
+  padding: 38px 20px calc(13px + env(safe-area-inset-bottom));
+  border-radius: 15px 15px 0 0;
+  background-color: var(--info-background);
+  animation: slideUp 0.25s ease-out;
+}
+
+/* 위쪽 손잡이 막대 */
+.handle {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  width: 104px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--gray-normal-active);
+  transform: translateX(-50%);
+}
+
+.title {
+  font: var(--t5-600);
+  color: var(--info-text);
+  text-align: center;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 24px;
+}
+
+.item {
+  font: var(--t8-400);
+  width: 100%;
+  padding: 12px 17px;
+  border: 2px solid var(--info-line);
+  border-radius: 12px;
+  background-color: var(--surface-normal);
+  color: var(--info-text);
+  text-align: left;
+}
+
+.item:active,
+.selected {
+  border-color: var(--blue-light-active);
+  background-color: var(--blue-light);
+}
+
+/* 이미 고른 질문 */
+.item:disabled {
+  font: var(--t8-500);
+  border-color: var(--info-line);
+  background-color: var(--info-background);
+  color: var(--gray-lighter);
+  cursor: not-allowed;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}

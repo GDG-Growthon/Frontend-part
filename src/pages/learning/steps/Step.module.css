@@ -23,3 +23,19 @@
   font: var(--t4-head3);
   color: var(--black);
 }
+
+/* 새로 나타나는 말풍선·입력칸 */
+.appear {
+  animation: appear 0.3s ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,48 @@
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* 말풍선 + 제목 + 질문 칸 */
+.questionSection {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* 말풍선 바로 아래 답변 칸 */
+.answerSection {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 고른 질문 (파란 박스, 수정 불가) */
+.pickedQuestion {
+  font: var(--t8-400);
+  width: 100%;
+  padding: 12px 17px;
+  border: 2px solid var(--blue-light-active);
+  border-radius: 12px;
+  background-color: var(--blue-light);
+  color: var(--gray-normal-active);
+  text-align: left;
+}
+
+/* 질문 2를 아직 안 고른 상태 */
+.emptyQuestion {
+  font: var(--t8-400);
+  width: 100%;
+  padding: 12px 17px;
+  border: 2px solid var(--info-line);
+  border-radius: 12px;
+  background-color: var(--surface-normal);
+  color: var(--info-text);
+  text-align: left;
+}
+
+/* 피그마 text button: 높이 40, 진한 파랑 */
+.showQuestionsButton {
+  height: 40px;
+  color: var(--blue-dark);
+}

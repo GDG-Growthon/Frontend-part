@@ -7,7 +7,7 @@ import TextArea from '../../../components/common/TextArea';
 import TipBox from '../../../components/common/TipBox';
 import { mockLearning } from '../../../api/mocks/learning';
 import { useLearningStore } from '../../../stores/learningStore';
-import { validateInput } from '../../../utils/validateInput';
+import { getVisibleMessage, validateInput } from '../../../utils/validateInput';
 import { INPUT_RULES } from '../inputRules';
 import SentenceCard from '../components/SentenceCard';
 import StepFooter from '../components/StepFooter';
@@ -19,6 +19,7 @@ export default function Step1Understand() {
   const savedThought = useLearningStore((state) => state.step1Thought);
   const setStep1Thought = useLearningStore((state) => state.setStep1Thought);
   const [thought, setThought] = useState(savedThought);
+  const [touched, setTouched] = useState(false); // 칸 밖을 한 번이라도 눌렀는지
 
   const validation = validateInput(thought, INPUT_RULES.step1);
 
@@ -45,10 +46,11 @@ export default function Step1Understand() {
             id="step1-thought"
             value={thought}
             onChange={(e) => setThought(e.target.value)}
+            onBlur={() => setTouched(true)}
             placeholder="자유롭게 나의 생각을 적어보아요."
             maxLength={INPUT_RULES.step1.max}
             showCount
-            errorMessage={validation.message}
+            errorMessage={getVisibleMessage(validation, touched)}
           />
         </div>
 

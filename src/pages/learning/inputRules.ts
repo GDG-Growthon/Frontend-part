@@ -4,4 +4,6 @@ import type { LengthRule } from '../../utils/validateInput';
 // 나중에 테스트 화면에서도 같은 기준을 써요.
 export const INPUT_RULES = {
   step1: { min: 20, max: 100 },
+  step2Question: { min: 10, max: 150 },
+  step2Answer: { min: 20, max: 150 },
 } satisfies Record<string, LengthRule>;

@@ -1,7 +1,7 @@
 .footer {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 7px;
   margin-top: auto;
   padding: 58px 0 34px;
 }

@@ -7,10 +7,17 @@ export const Wrapper = styled.div`
   width: 100%;
 `;
 
-export const StyledTextArea = styled.textarea<{ $height: number; $hasError: boolean }>`
+export const StyledTextArea = styled.textarea<{ $height: number; $autoHeight: boolean; $hasError: boolean }>`
   ${({ theme }) => theme.typography.T8_400};
   width: 100%;
   height: ${({ $height }) => $height}px;
+  ${({ $autoHeight, $height }) =>
+    $autoHeight &&
+    `
+    height: auto;
+    min-height: ${$height}px;
+    field-sizing: content; /* 내용 길이에 맞춰 높이 자동 조절 */
+  `}
   padding: 10px 16px;
   border: 2px solid ${({ theme, $hasError }) => ($hasError ? theme.colors.error.line : theme.colors.info.line)};
   border-radius: 12px;

@@ -2,12 +2,13 @@ import type { ReactNode } from 'react';
 import { Navigate, useParams } from 'react-router';
 import PagePlaceholder from '../../components/common/PagePlaceholder';
 import Step1Understand from './steps/Step1Understand';
+import Step2Question from './steps/Step2Question';
 
 // 오늘의 문장 학습 STEP 1~5 (/learning/1 ~ /learning/5)
 // 상단바·진행률·종료 모달은 layouts/LearningLayout 에 있고, 여기서는 STEP별 내용만 골라 보여줘요.
 const STEP_PAGES: Record<string, ReactNode> = {
   '1': <Step1Understand />,
-  '2': <PagePlaceholder title="STEP 2 (준비 중)" path="/learning/2" />,
+  '2': <Step2Question />,
   '3': <PagePlaceholder title="STEP 3 (준비 중)" path="/learning/3" />,
   '4': <PagePlaceholder title="STEP 4 (준비 중)" path="/learning/4" />,
   '5': <PagePlaceholder title="STEP 5 (준비 중)" path="/learning/5" />,

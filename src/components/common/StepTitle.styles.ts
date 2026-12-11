@@ -19,3 +19,14 @@ export const Title = styled.h2`
   ${({ theme }) => theme.typography.T3_Head2};
   color: ${({ theme }) => theme.colors.black};
 `;
+
+export const Texts = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+`;
+
+export const Description = styled.p`
+  ${({ theme }) => theme.typography.T8_500};
+  color: ${({ theme }) => theme.colors.info.text};
+`;
