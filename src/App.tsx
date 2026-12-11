@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router';
 import BasicLayout from './layouts/BasicLayout';
 import TabBarLayout from './layouts/TabBarLayout';
+import LearningLayout from './layouts/LearningLayout';
 import SplashPage from './pages/splash/SplashPage';
 import LoginPage from './pages/auth/LoginPage';
 import SignupTermsPage from './pages/auth/SignupTermsPage';
@@ -35,7 +36,10 @@ export default function App() {
 
         {/* 학습, 테스트 등 */}
         <Route path="/learning/feedback" element={<LearningFeedbackPage />} />
-        <Route path="/learning/:step" element={<LearningStepPage />} />
+        {/* 학습 STEP 1~5: 상단바·진행률·종료 모달을 LearningLayout이 감싸요 */}
+        <Route element={<LearningLayout />}>
+          <Route path="/learning/:step" element={<LearningStepPage />} />
+        </Route>
         <Route path="/test/:type/:step" element={<TestStepPage />} />
         <Route path="/report" element={<ReportPage />} />
         <Route path="/notifications" element={<NotificationsPage />} />

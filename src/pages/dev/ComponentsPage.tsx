@@ -203,8 +203,11 @@ export default function ComponentsPage() {
           placeholder="자유롭게 나의 생각을 적어보아요."
           value={text}
           onChange={(e) => setText(e.target.value)}
+          maxLength={100}
+          showCount
+          errorMessage={text.length > 0 && text.length < 20 ? '20자 이상 입력해 주세요.' : null}
         />
-        <span className={styles.label}>입력한 글자 수: {text.length}</span>
+        <span className={styles.label}>maxLength + showCount: 아래 글자 수 표시, errorMessage: 빨간 안내 문구 (20자 미만일 때 예시)</span>
       </Section>
 
       <Section title="TipBox" file="components/common/TipBox.tsx">

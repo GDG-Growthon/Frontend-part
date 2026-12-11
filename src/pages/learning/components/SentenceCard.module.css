@@ -1,0 +1,23 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  min-height: 123px;
+  padding: 24px 16px 20px;
+  border: 1.4px solid var(--blue-light-active);
+  border-radius: 15px;
+  background-color: var(--blue-light);
+  text-align: center;
+}
+
+.label {
+  font: var(--t6-600);
+  color: var(--gray-normal-active);
+}
+
+.sentence {
+  font: var(--t3-head2);
+  color: var(--gray-dark);
+}

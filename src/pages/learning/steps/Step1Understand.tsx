@@ -1,0 +1,65 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router';
+import Button from '../../../components/common/Button';
+import SpeechBubble from '../../../components/common/SpeechBubble';
+import StepTitle from '../../../components/common/StepTitle';
+import TextArea from '../../../components/common/TextArea';
+import TipBox from '../../../components/common/TipBox';
+import { mockLearning } from '../../../api/mocks/learning';
+import { useLearningStore } from '../../../stores/learningStore';
+import { validateInput } from '../../../utils/validateInput';
+import { INPUT_RULES } from '../inputRules';
+import SentenceCard from '../components/SentenceCard';
+import StepFooter from '../components/StepFooter';
+import styles from './Step.module.css';
+
+// STEP 1 주제 이해하기: 오늘의 문장을 내 말로 풀어 쓰기
+export default function Step1Understand() {
+  const navigate = useNavigate();
+  const savedThought = useLearningStore((state) => state.step1Thought);
+  const setStep1Thought = useLearningStore((state) => state.setStep1Thought);
+  const [thought, setThought] = useState(savedThought);
+
+  const validation = validateInput(thought, INPUT_RULES.step1);
+
+  const handleNext = () => {
+    setStep1Thought(thought.trim());
+    navigate('/learning/2');
+  };
+
+  return (
+    <>
+      <div className={styles.content}>
+        <StepTitle step={1} title="주제 이해하기" />
+
+        <div className={styles.sentenceArea}>
+          <SentenceCard sentence={mockLearning.sentence} />
+          <SpeechBubble>이 문장을 초등학생도 이해할 수 있도록 자신의 언어로 쉽게 풀어보세요!</SpeechBubble>
+        </div>
+
+        <div className={styles.field}>
+          <label htmlFor="step1-thought" className={styles.fieldLabel}>
+            나의 생각
+          </label>
+          <TextArea
+            id="step1-thought"
+            value={thought}
+            onChange={(e) => setThought(e.target.value)}
+            placeholder="자유롭게 나의 생각을 적어보아요."
+            maxLength={INPUT_RULES.step1.max}
+            showCount
+            errorMessage={validation.message}
+          />
+        </div>
+
+        <TipBox>{'어려운 단어를 사용하지 않아도 돼요!\n친구에게 말하듯 편하게 써보세요.'}</TipBox>
+      </div>
+
+      <StepFooter>
+        <Button disabled={!validation.isValid} onClick={handleNext}>
+          다음 단계
+        </Button>
+      </StepFooter>
+    </>
+  );
+}

@@ -1,0 +1,7 @@
+import type { LengthRule } from '../../utils/validateInput';
+
+// 학습 STEP별 입력칸 글자 수 (기능명세서 기준, 공백 포함)
+// 나중에 테스트 화면에서도 같은 기준을 써요.
+export const INPUT_RULES = {
+  step1: { min: 20, max: 100 },
+} satisfies Record<string, LengthRule>;
