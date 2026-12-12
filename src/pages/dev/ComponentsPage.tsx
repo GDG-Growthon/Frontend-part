@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import Button from '../../components/common/Button';
 import ConfirmModal from '../../components/common/ConfirmModal';
+import NoticeModal from '../../components/common/NoticeModal';
 import Icon from '../../components/common/Icon';
 import SpeechBubble from '../../components/common/SpeechBubble';
 import StepProgress from '../../components/common/StepProgress';
@@ -40,6 +41,7 @@ export default function ComponentsPage() {
   const [step, setStep] = useState(1);
   const [text, setText] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
+  const [noticeOpen, setNoticeOpen] = useState(false);
 
   return (
     <div className={styles.page}>
@@ -214,6 +216,12 @@ export default function ComponentsPage() {
           errorMessage={text.length > 0 && text.length < 20 ? '20자 이상 입력해 주세요.' : null}
         />
         <span className={styles.label}>maxLength + showCount: 아래 글자 수 표시, errorMessage: 빨간 안내 문구 (20자 미만일 때 예시)</span>
+        <TextArea
+          height={60}
+          autoHeight
+          header={<span className={styles.label}>header: 테두리 안 글자 위에 들어가는 안내 (STEP 5 말하기 결과)</span>}
+          defaultValue="header가 있으면 테두리 상자 안에 안내와 입력칸이 함께 들어가요."
+        />
       </Section>
 
       <Section title="TipBox" file="components/common/TipBox.tsx">
@@ -229,12 +237,21 @@ export default function ComponentsPage() {
         </Button>
       </Section>
 
+      <Section title="NoticeModal" file="components/common/NoticeModal.tsx">
+        <Button variant="secondary" onClick={() => setNoticeOpen(true)}>
+          안내 모달 열기
+        </Button>
+        <span className={styles.label}>버튼 없는 모달. onClose를 주면 화면 아무 곳이나 눌러 닫아요.</span>
+      </Section>
+
       <Section title="BottomNav" file="components/layout/BottomNav.tsx">
         <span className={styles.label}>실제 화면에서는 맨 아래에 고정돼요. 지금 보고 있는 탭이 파란색으로 바뀌어요. 탭을 누르면 해당 페이지로 이동해요.</span>
         <div className={styles.bordered}>
           <BottomNav fixed={false} />
         </div>
       </Section>
+
+      <NoticeModal open={noticeOpen} title={'오류가 발생했어요!\n다시 녹음해주세요.'} onClose={() => setNoticeOpen(false)} />
 
       <ConfirmModal
         open={modalOpen}

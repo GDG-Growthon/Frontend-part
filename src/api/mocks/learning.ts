@@ -22,3 +22,22 @@ export const SYSTEM_QUESTIONS: SystemQuestion[] = [
 // STEP 3 AI 역질문 (원래는 STEP 2에서 '다음 단계'를 누를 때 AI가 만들어요. 문구는 피그마 디자인 예시)
 export const MOCK_STEP3_QUESTION =
   '"나는 \'실패를 돌아봐야 성장한다\'는 말이 아직 잘 와닿지 않아. 단순히 운이 나빠서 실패한 경우도 있지 않을까? 네가 나에게 이해하기 쉽게 설명해 줄 수 있어?"';
+
+// STEP 5 오늘의 발표 상황 (실제로는 LLM이 발표 상황을 가정해서 만들어 주는 한 덩어리 문장. 지금은 임시 예시)
+// TODO(API 연동): 서버에서 받은 문장으로 바꿔요.
+export const MOCK_STEP5_SITUATION =
+  '친구가 시험에서 실패하고 "실패는 성공의 어머니니까 괜찮아"라고 말했어요. 친구에게 자신의 생각을 1분 동안 설명해 보세요.';
+
+// STEP 5 말하기 가짜 STT (음성 → 글자)
+// TODO(API 연동): POST /api/learning/transcribe 로 녹음 파일을 보내고 받은 글자로 바꿔요.
+// 오류 화면을 보고 싶으면 MOCK_STT_FAIL_TIMES 를 1(재시도 모달) 또는 2(재녹음 모달)로 바꿔 보세요.
+export const MOCK_STT_FAIL_TIMES = 0;
+
+const MOCK_STT_TEXT =
+  '실패는 성공의 어머니라는 말이 있잖아. 근데 실패했다고 무조건 성장하는 건 아닌 것 같아. 예를 들어 시험을 망쳤는데 왜 틀렸는지 확인하지 않으면 다음에도 같은 문제를 틀릴 수 있잖아. 그래서 나는 실패한 뒤에 그 원인을 돌아보고 행동을 바꾸는 게 중요하다고 생각해.';
+
+export async function mockTranscribe(_audio: Blob, attempt: number): Promise<string> {
+  await new Promise((resolve) => setTimeout(resolve, 1200));
+  if (attempt <= MOCK_STT_FAIL_TIMES) throw new Error('STT 실패 (가짜)');
+  return MOCK_STT_TEXT;
+}

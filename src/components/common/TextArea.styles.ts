@@ -7,7 +7,18 @@ export const Wrapper = styled.div`
   width: 100%;
 `;
 
-export const StyledTextArea = styled.textarea<{ $height: number; $autoHeight: boolean; $hasError: boolean }>`
+// header가 있을 때 바깥 테두리 상자
+export const Box = styled.div<{ $hasError: boolean }>`
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border: 2px solid ${({ theme, $hasError }) => ($hasError ? theme.colors.error.line : theme.colors.info.line)};
+  border-radius: 12px;
+  background-color: ${({ theme }) => theme.colors.surface.normal};
+`;
+
+export const StyledTextArea = styled.textarea<{ $height: number; $autoHeight: boolean; $hasError: boolean; $boxed?: boolean }>`
   ${({ theme }) => theme.typography.T8_400};
   width: 100%;
   height: ${({ $height }) => $height}px;
@@ -32,6 +43,16 @@ export const StyledTextArea = styled.textarea<{ $height: number; $autoHeight: bo
   &:read-only {
     cursor: default;
   }
+
+  /* 상자 안에 들어갈 때는 테두리·여백 없이 글자만 */
+  ${({ $boxed }) =>
+    $boxed &&
+    `
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+  `}
 `;
 
 // 입력칸 아래 줄: 왼쪽 안내 문구, 오른쪽 글자 수

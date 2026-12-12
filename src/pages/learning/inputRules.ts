@@ -8,4 +8,5 @@ export const INPUT_RULES = {
   step2Answer: { min: 20, max: 150 },
   step3: { min: 20, max: 200 },
   step4: { min: 20, max: 200 }, // 핵심 주장·이유·사례 칸마다
+  step5: { min: 70, max: 500 }, // 작문, 또는 말하기 글자를 고쳤을 때
 } satisfies Record<string, LengthRule>;

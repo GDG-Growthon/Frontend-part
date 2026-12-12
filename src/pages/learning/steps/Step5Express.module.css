@@ -1,0 +1,40 @@
+/* STEP 5 내 생각 표현하기 (피그마 학습5 353:9119, 358:9834, 358:9954, 366:10156) */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* 오늘의 발표 상황 */
+.situation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.situationLabel {
+  padding: 0 10px;
+  font: var(--t8-600);
+  color: var(--info-text);
+}
+
+.recorderArea {
+  margin-top: 5px; /* 발표 상황과 녹음 영역 사이 30px */
+}
+
+/* 말하기 결과 칸 위쪽 안내 */
+.sttHeader {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--blue-normal);
+}
+
+.sttHeader strong {
+  font: var(--t8-600);
+}
+
+.sttHeader span {
+  font: var(--t9-500);
+}

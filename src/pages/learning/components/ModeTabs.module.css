@@ -1,0 +1,33 @@
+/* STEP 5 말하기/글쓰기 탭 (피그마 Component 5) */
+
+.tabs {
+  display: flex;
+  justify-content: space-between;
+  align-self: center;
+  width: 340px;
+  max-width: 100%;
+  height: 42px;
+  padding: 4px;
+  border: 1px solid var(--violet-light-active);
+  border-radius: 9999px;
+  background-color: var(--violet-light);
+}
+
+.tab {
+  width: 155px;
+  height: 32px;
+  border-radius: 9999px;
+  font: var(--t9-500);
+  color: var(--violet-dark-hover);
+  transition: background-color 0.2s;
+}
+
+.tab:disabled {
+  cursor: default;
+}
+
+.selected {
+  /* 피그마 색 #BB9EED (색상 토큰에 없는 색이라 직접 적었어요) */
+  background-color: #bb9eed;
+  color: var(--violet-darker);
+}

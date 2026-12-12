@@ -1,0 +1,98 @@
+/* STEP 5 녹음 영역 (피그마 음성인식 358:9943 / 녹음 중 358:9934) */
+
+.idle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.micButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 162px;
+  height: 162px;
+  border: 3px solid var(--blue-normal);
+  border-radius: 50%;
+  background-color: var(--blue-light-active);
+}
+
+.hint {
+  font: var(--t8-500);
+  color: var(--gray-normal-active);
+}
+
+.recording {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+/* 막대 5개 */
+.wave {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 280px;
+  height: 136px;
+}
+
+.wave:disabled {
+  cursor: default;
+}
+
+.wave span {
+  width: 36px;
+  border-radius: 84px;
+}
+
+.bar1 {
+  height: 40px;
+  background-color: var(--violet-light-hover);
+}
+.bar2 {
+  height: 72px;
+  background-color: var(--blue-light-hover);
+}
+.bar3 {
+  width: 54px !important;
+  height: 136px;
+  background-color: var(--blue-light-active);
+}
+.bar4 {
+  height: 72px;
+  background-color: var(--violet-light-active);
+}
+.bar5 {
+  height: 40px;
+  background-color: var(--blue-light);
+}
+
+/* 녹음 중에는 막대가 위아래로 움직여요 */
+.moving span {
+  animation: pulse 1s ease-in-out infinite;
+}
+.moving .bar2,
+.moving .bar4 {
+  animation-delay: 0.2s;
+}
+.moving .bar3 {
+  animation-delay: 0.4s;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.6);
+  }
+}
+
+.time {
+  font: var(--t3-head2);
+  color: var(--gray-normal-active);
+}
