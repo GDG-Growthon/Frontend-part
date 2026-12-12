@@ -5,10 +5,9 @@ export const Nav = styled.nav<{ $fixed: boolean }>`
   ${({ $fixed }) =>
     $fixed &&
     css`
-      position: fixed;
+      /* 본문이 길면 스크롤해도 화면 아래에 붙어 있고, 짧으면 문서 맨 끝(화면 아래)에 있어요 */
+      position: sticky;
       bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
       z-index: 10;
     `}
   display: flex;
