@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import Button from '../../components/common/Button';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import NoticeModal from '../../components/common/NoticeModal';
+import TextField from '../../components/common/TextField';
 import Icon from '../../components/common/Icon';
 import SpeechBubble from '../../components/common/SpeechBubble';
 import StepProgress from '../../components/common/StepProgress';
@@ -258,6 +259,12 @@ export default function ComponentsPage() {
           header={<span className={styles.label}>header: 테두리 안 글자 위에 들어가는 안내 (STEP 5 말하기 결과)</span>}
           defaultValue="header가 있으면 테두리 상자 안에 안내와 입력칸이 함께 들어가요."
         />
+      </Section>
+
+      <Section title="TextField" file="components/common/TextField.tsx">
+        <TextField label="사용자명" defaultValue="전진혁" />
+        <TextField label="errorMessage 있을 때" defaultValue="전 진혁" errorMessage="한글, 영문, 숫자만 쓸 수 있어요. (띄어쓰기 불가)" />
+        <span className={styles.label}>한 줄 입력칸 (회원가입 닉네임). 여러 줄은 TextArea를 써요.</span>
       </Section>
 
       <Section title="TipBox" file="components/common/TipBox.tsx">

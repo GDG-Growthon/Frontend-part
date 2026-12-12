@@ -13,10 +13,11 @@ interface AuthState {
   isLoggedIn: boolean;
   nickname: string;
   signupDraft: SignupDraft | null; // 회원가입 진행 중일 때만 값이 있어요
-  login: (nickname: string) => void;
+  login: (nickname: string) => void; // 회원가입 중이던 값(signupDraft)은 지우지 않아요 (가입 완료 화면으로 넘어가는 동안 닉네임 화면이 튕기지 않게)
   logout: () => void;
   startSignup: (googleName: string) => void;
   setMarketingAgreed: (agreed: boolean) => void;
+  clearSignup: () => void; // 회원가입을 다 마쳤을 때
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -25,11 +26,12 @@ export const useAuthStore = create<AuthState>()(
       isLoggedIn: false,
       nickname: '',
       signupDraft: null,
-      login: (nickname) => set({ isLoggedIn: true, nickname, signupDraft: null }),
+      login: (nickname) => set({ isLoggedIn: true, nickname }),
       logout: () => set({ isLoggedIn: false, nickname: '', signupDraft: null }),
       startSignup: (googleName) => set({ signupDraft: { googleName, marketingAgreed: false } }),
       setMarketingAgreed: (agreed) =>
         set((state) => (state.signupDraft ? { signupDraft: { ...state.signupDraft, marketingAgreed: agreed } } : {})),
+      clearSignup: () => set({ signupDraft: null }),
     }),
     { name: 'textalk-auth' },
   ),
