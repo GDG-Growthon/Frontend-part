@@ -17,6 +17,9 @@ import styles from './Step2Question.module.css';
 // 1: 질문 1  →  2: 답변 1  →  3: 질문 2(고르기)  →  4: 답변 2
 type Section = 1 | 2 | 3 | 4;
 
+// 질문 2 고르기 말풍선이 나타난 뒤 바텀시트를 자동으로 띄우기까지 기다리는 시간 (말풍선 읽을 시간)
+const AUTO_OPEN_SHEET_DELAY_MS = 1000;
+
 /**
  * STEP 2 스스로 질문하고 답하기
  * - 질문 1: 직접 쓰거나 "질문 보기"에서 고름 (고르면 수정 불가)
@@ -39,6 +42,7 @@ export default function Step2Question() {
   const markTouched = (field: keyof typeof touched) => setTouched((prev) => ({ ...prev, [field]: true }));
 
   const latestSectionRef = useRef<HTMLDivElement>(null); // 가장 최근에 나타난 구역
+  const sheetEverOpenedRef = useRef(false); // 질문 2 구역에서 바텀시트가 한 번이라도 열렸는지
 
   const isQuestion1Picked = pickedQuestion1 !== null;
   const myQuestionCheck = validateInput(myQuestion, INPUT_RULES.step2Question);
@@ -53,6 +57,19 @@ export default function Step2Question() {
     if (shownUntil === 1) return;
     latestSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, [shownUntil]);
+
+  // 질문 2 구역이 나타나면 잠시 뒤 바텀시트를 자동으로 띄워요 (처음 한 번만)
+  // '질문 보기'를 눌러서 이미 열렸거나, 한 번 열었다 닫았으면 다시 띄우지 않아요.
+  useEffect(() => {
+    if (shownUntil !== 3) return;
+    if (sheetOpen) {
+      sheetEverOpenedRef.current = true;
+      return;
+    }
+    if (sheetEverOpenedRef.current) return;
+    const timerId = window.setTimeout(() => setSheetOpen(true), AUTO_OPEN_SHEET_DELAY_MS);
+    return () => window.clearTimeout(timerId);
+  }, [shownUntil, sheetOpen]);
 
   // 다음 구역 보여주기 (이미 보이면 그대로)
   const showSection = (section: Section) => setShownUntil((prev) => (section > prev ? section : prev));
