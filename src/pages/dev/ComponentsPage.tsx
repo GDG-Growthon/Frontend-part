@@ -10,6 +10,7 @@ import TextArea from '../../components/common/TextArea';
 import TipBox from '../../components/common/TipBox';
 import BottomNav from '../../components/layout/BottomNav';
 import LearningHeader from '../../components/layout/LearningHeader';
+import AuthHeader from '../../components/layout/AuthHeader';
 import { colors, typography, textStyleVarName, type TextStyleName } from '../../styles/theme';
 import logo from '../../assets/images/logo/logo.png';
 import logoSymbol from '../../assets/images/logo/logo-symbol.png';
@@ -28,7 +29,14 @@ import lightBulbIcon from '../../assets/icons/ic-light-bulb.svg';
 import bookStarIcon from '../../assets/icons/ic-book-star.svg';
 import fireIcon from '../../assets/icons/ic-fire.svg';
 import profileIcon from '../../assets/icons/ic-profile.svg';
+import infoIcon from '../../assets/icons/ic-info.svg';
+import doubleChevronDownIcon from '../../assets/icons/ic-double-chevron-down.svg';
+import googleIcon from '../../assets/icons/ic-google.svg';
+import checkIcon from '../../assets/icons/ic-check.svg';
+import educationIcon from '../../assets/icons/ic-education.svg';
+import arrowRightIcon from '../../assets/icons/ic-arrow-right.svg';
 import textiHappy from '../../assets/images/character/texti-happy.png';
+import textiCheer from '../../assets/images/character/texti-cheer.png';
 import textiSad from '../../assets/images/character/texti-sad.png';
 import textiStudy from '../../assets/images/character/texti-study.png';
 import textiTip from '../../assets/images/character/texti-tip.png';
@@ -42,6 +50,8 @@ export default function ComponentsPage() {
   const [text, setText] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
   const [noticeOpen, setNoticeOpen] = useState(false);
+  const [autoNoticeOpen, setAutoNoticeOpen] = useState(false);
+  const [actionNoticeOpen, setActionNoticeOpen] = useState(false);
 
   return (
     <div className={styles.page}>
@@ -71,6 +81,7 @@ export default function ComponentsPage() {
         <div className={styles.characterGrid}>
           {[
             ['happy', textiHappy],
+            ['cheer', textiCheer],
             ['sad', textiSad],
             ['study', textiStudy],
             ['tip', textiTip],
@@ -136,6 +147,11 @@ export default function ComponentsPage() {
             ['ic-book-star', bookStarIcon],
             ['ic-fire', fireIcon],
             ['ic-profile', profileIcon],
+            ['ic-info', infoIcon],
+            ['ic-double-chevron-down', doubleChevronDownIcon],
+            ['ic-google', googleIcon],
+            ['ic-check', checkIcon],
+            ['ic-education', educationIcon],
           ].map(([name, src]) => (
             <div className={styles.iconCell} key={name}>
               <img src={src} alt="" width={24} height={24} />
@@ -147,6 +163,12 @@ export default function ComponentsPage() {
               <img src={voiceIcon} alt="" width={24} height={24} />
             </span>
             <span className={styles.iconName}>ic-voice (흰색)</span>
+          </div>
+          <div className={styles.iconCell}>
+            <span className={styles.voiceBg}>
+              <img src={arrowRightIcon} alt="" width={24} height={24} />
+            </span>
+            <span className={styles.iconName}>ic-arrow-right (흰색)</span>
           </div>
         </div>
         <span className={styles.label}>Icon 컴포넌트로 색 바꾸기 (회색 / 파랑 / 보라)</span>
@@ -176,6 +198,20 @@ export default function ComponentsPage() {
         <span className={styles.label}>streak 없음</span>
         <div className={styles.bordered}>
           <LearningHeader onBack={() => setModalOpen(true)} />
+        </div>
+      </Section>
+
+      <Section title="AuthHeader" file="components/layout/AuthHeader.tsx">
+        <span className={styles.label}>로그인·회원가입 상단바. signupStep(1~3)을 주면 회원가입 단계 게이지가 나와요.</span>
+        <div className={styles.bordered}>
+          <AuthHeader onBack={() => {}} />
+        </div>
+        <div className={styles.bordered}>
+          <AuthHeader onBack={() => {}} signupStep={2} />
+        </div>
+        <span className={styles.label}>onBack 없음 (가입 완료 화면)</span>
+        <div className={styles.bordered}>
+          <AuthHeader />
         </div>
       </Section>
 
@@ -241,7 +277,13 @@ export default function ComponentsPage() {
         <Button variant="secondary" onClick={() => setNoticeOpen(true)}>
           안내 모달 열기
         </Button>
-        <span className={styles.label}>버튼 없는 모달. onClose를 주면 화면 아무 곳이나 눌러 닫아요.</span>
+        <span className={styles.label}>버튼 없는 모달. onClose를 주면 화면 아무 곳이나 눌러 닫아요. autoCloseMs를 주면 그 시간 뒤 저절로 닫혀요.</span>
+        <Button variant="secondary" onClick={() => setAutoNoticeOpen(true)}>
+          2초 뒤 저절로 닫히는 모달 열기
+        </Button>
+        <Button variant="secondary" onClick={() => setActionNoticeOpen(true)}>
+          아래 버튼 있는 모달 열기 (actionText)
+        </Button>
       </Section>
 
       <Section title="BottomNav" file="components/layout/BottomNav.tsx">
@@ -252,6 +294,18 @@ export default function ComponentsPage() {
       </Section>
 
       <NoticeModal open={noticeOpen} title={'오류가 발생했어요!\n다시 녹음해주세요.'} onClose={() => setNoticeOpen(false)} />
+      <NoticeModal
+        open={autoNoticeOpen}
+        title={'오류가 발생했어요!\n다시 시도해주세요.'}
+        onClose={() => setAutoNoticeOpen(false)}
+        autoCloseMs={2000}
+      />
+      <NoticeModal
+        open={actionNoticeOpen}
+        title="AI 피드백을 불러오지 못했어요."
+        actionText="닫기"
+        onAction={() => setActionNoticeOpen(false)}
+      />
 
       <ConfirmModal
         open={modalOpen}

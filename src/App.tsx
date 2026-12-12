@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router';
 import BasicLayout from './layouts/BasicLayout';
 import TabBarLayout from './layouts/TabBarLayout';
 import LearningLayout from './layouts/LearningLayout';
+import AuthLayout from './layouts/AuthLayout';
 import SplashPage from './pages/splash/SplashPage';
 import LoginPage from './pages/auth/LoginPage';
 import SignupTermsPage from './pages/auth/SignupTermsPage';
@@ -25,13 +26,16 @@ export default function App() {
     <Routes>
       {/* 하단 탭바 없는 화면 */}
       <Route element={<BasicLayout />}>
-        {/* 로그인 전 */}
-        <Route path="/" element={<SplashPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/signup/terms" element={<SignupTermsPage />} />
-        <Route path="/signup" element={<SignupPage />} />
-        <Route path="/signup/nickname" element={<SignupNicknamePage />} />
-        <Route path="/signup/complete" element={<SignupCompletePage />} />
+        {/* 로그인 전: 진입 화면 배경(반투명 원)을 AuthLayout이 깔아줘요 */}
+        {/* 회원가입 순서: 구글 로그인 → 약관 동의 → 닉네임 → 완료 */}
+        <Route element={<AuthLayout />}>
+          <Route path="/" element={<SplashPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
+          <Route path="/signup/terms" element={<SignupTermsPage />} />
+          <Route path="/signup/nickname" element={<SignupNicknamePage />} />
+          <Route path="/signup/complete" element={<SignupCompletePage />} />
+        </Route>
         <Route path="/oauth/callback" element={<OAuthCallbackPage />} />
 
         {/* 학습, 테스트 등 */}

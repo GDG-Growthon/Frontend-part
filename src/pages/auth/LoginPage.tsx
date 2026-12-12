@@ -1,5 +1,6 @@
-import PagePlaceholder from '../../components/common/PagePlaceholder';
+import GoogleAuthScreen from './components/GoogleAuthScreen';
 
+// 기존 회원 로그인
 export default function LoginPage() {
-  return <PagePlaceholder title="로그인" path="/login" />;
+  return <GoogleAuthScreen title={'돌아오셨군요!\n다시 만나 반가워요 :)'} />;
 }

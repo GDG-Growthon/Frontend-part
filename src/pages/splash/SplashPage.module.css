@@ -1,21 +1,47 @@
+/* 피그마 landingpg (421:7523) */
+
 .wrapper {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 32px;
-  min-height: 100dvh;
-  padding: 20px;
+  padding: 332px 20px 81px;
 }
 
 .logo {
-  width: 160px;
+  width: 146px;
 }
 
-.devLink {
-  font: var(--t6-500);
-  padding: 12px 20px;
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.signupButton,
+.loginButton {
+  height: 48px;
   border-radius: 12px;
+  font: var(--t5-600);
+  transition: background-color 0.15s;
+}
+
+.signupButton {
   background-color: var(--blue-light);
   color: var(--blue-normal);
+}
+
+.signupButton:active {
+  background-color: var(--blue-light-hover);
+}
+
+.loginButton {
+  background-color: var(--blue-light-active);
+  color: var(--blue-normal-hover);
+}
+
+.loginButton:active {
+  background-color: var(--blue-light-hover);
 }

@@ -1,0 +1,57 @@
+/* 피그마 기존 회원 로그인(421:7542) / 신규 회원가입(421:7821) */
+
+/* 캐릭터 + 인사 + 버튼 묶음을 화면 가운데(피그마 기준 살짝 아래)에 */
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 44px;
+  padding: 0 20px 25px;
+}
+
+.withGauge {
+  padding-bottom: 64px; /* 게이지 높이만큼 빼서 로그인 화면과 같은 높이에 오도록 */
+}
+
+.greeting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.character {
+  width: 190px;
+  height: 244px;
+  object-fit: contain;
+}
+
+.title {
+  font: var(--t4-head3);
+  color: var(--gray-normal-active);
+  text-align: center;
+  white-space: pre-line;
+}
+
+.googleButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  border: 1px solid var(--info-line);
+  border-radius: 12px;
+  background-color: var(--white);
+  font: var(--t5-600);
+  color: var(--gray-normal-active);
+  transition: background-color 0.15s;
+}
+
+.googleButton:active {
+  background-color: var(--surface-normal);
+}
+
+.googleButton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
