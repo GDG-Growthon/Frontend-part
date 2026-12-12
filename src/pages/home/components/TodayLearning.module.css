@@ -1,0 +1,126 @@
+/* 피그마 홈 '오늘의 학습' + 학습 진척도(421:8513) + 테스트 안내 팝업(421:8902, 421:8962) */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 25px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 6px;
+}
+
+.title {
+  font: var(--t5-600);
+  color: var(--black);
+}
+
+/* 단계 미리보기 카드 */
+.stepsCard {
+  position: relative;
+  height: 95px;
+  border: 1px solid #f0f3f6; /* 피그마 White/Light :active */
+  border-radius: 18px;
+  background-color: var(--white);
+}
+
+/* 동그라미들을 잇는 선 */
+.line {
+  position: absolute;
+  top: 32px;
+  left: 41px;
+  right: 41px;
+  height: 3px;
+  background-color: var(--blue-light);
+}
+
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 18px 6px 0;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background-color: var(--blue-light);
+  font: var(--t9-600);
+  color: var(--blue-normal);
+}
+
+.circleDone {
+  background-color: var(--blue-normal);
+  color: var(--blue-light);
+}
+
+.label {
+  font: var(--t9-500);
+  color: var(--gray-normal);
+  text-align: center;
+  white-space: pre-line;
+}
+
+.startButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: var(--blue-normal);
+  font: var(--t7-700);
+  letter-spacing: 0.6px;
+  color: var(--white);
+  transition: background-color 0.15s;
+}
+
+.startButton:active {
+  background-color: var(--blue-normal-active);
+}
+
+/* 테스트 안내 ⓘ + 말풍선 */
+.infoWrapper {
+  position: relative;
+  display: flex;
+}
+
+.infoButton {
+  display: flex;
+}
+
+.tooltip {
+  position: absolute;
+  top: calc(100% + 0.5px);
+  left: 0;
+  z-index: 5;
+  width: 162px;
+  padding: 8px 7px;
+  border: 1px solid var(--info-line);
+  border-radius: 15px;
+  background-color: var(--surface-normal);
+  box-shadow: 0 0 8px 2px rgba(0, 0, 0, 0.04);
+  font: 500 10px/15px 'Pretendard Variable', Pretendard, sans-serif; /* 피그마 10px Medium (테마에 없는 크기) */
+  color: var(--info-text);
+  word-break: keep-all;
+}
+
+.highlight {
+  font-style: normal;
+  color: var(--warning-text);
+}

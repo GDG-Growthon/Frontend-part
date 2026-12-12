@@ -3,6 +3,7 @@ import Button from '../../components/common/Button';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import NoticeModal from '../../components/common/NoticeModal';
 import TextField from '../../components/common/TextField';
+import Skeleton from '../../components/common/Skeleton';
 import Icon from '../../components/common/Icon';
 import SpeechBubble from '../../components/common/SpeechBubble';
 import StepProgress from '../../components/common/StepProgress';
@@ -265,6 +266,15 @@ export default function ComponentsPage() {
         <TextField label="사용자명" defaultValue="전진혁" />
         <TextField label="errorMessage 있을 때" defaultValue="전 진혁" errorMessage="한글, 영문, 숫자만 쓸 수 있어요. (띄어쓰기 불가)" />
         <span className={styles.label}>한 줄 입력칸 (회원가입 닉네임). 여러 줄은 TextArea를 써요.</span>
+      </Section>
+
+      <Section title="Skeleton" file="components/common/Skeleton.tsx">
+        <span className={styles.label}>불러오는 동안 내용 자리에 보여주는 깜빡이는 사각형 (width, height, radius)</span>
+        <Skeleton height={40} radius={18} />
+        <div className={styles.inline}>
+          <Skeleton width={29} height={29} radius={15} />
+          <Skeleton width={120} height={20} />
+        </div>
       </Section>
 
       <Section title="TipBox" file="components/common/TipBox.tsx">

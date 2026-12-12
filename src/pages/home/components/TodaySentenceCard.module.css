@@ -1,0 +1,56 @@
+/* 피그마 image 7 (350 x 102)을 보고 비슷하게 만든 카드 */
+
+.card {
+  position: relative;
+  min-height: 102px;
+  padding: 10px 60px 12px 13px;
+  overflow: hidden;
+  border-radius: 20px;
+  /* 왼쪽 진한 파랑 → 오른쪽 연한 파랑 + 오른쪽 위 밝은 빛 */
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.35) 0, rgba(255, 255, 255, 0) 90px),
+    radial-gradient(ellipse 180px 120px at 85% 120%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0)),
+    linear-gradient(100deg, #5b8ffc 0%, #6a9bfd 55%, #7ea6fc 100%);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 29px;
+  padding: 0 12px 0 9px;
+  border-radius: 15px;
+  background-color: #417dfd;
+  font: var(--t8-600);
+  color: var(--white);
+}
+
+.sentence {
+  margin-top: 6px;
+  font: var(--t4-head3);
+  color: var(--white);
+  word-break: keep-all;
+}
+
+.guide {
+  font: var(--t8-500);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.startButton {
+  position: absolute;
+  top: 54px;
+  right: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--white);
+  transition: transform 0.15s;
+}
+
+.startButton:active {
+  transform: scale(0.92);
+}

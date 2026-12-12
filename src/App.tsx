@@ -3,6 +3,7 @@ import BasicLayout from './layouts/BasicLayout';
 import TabBarLayout from './layouts/TabBarLayout';
 import LearningLayout from './layouts/LearningLayout';
 import AuthLayout from './layouts/AuthLayout';
+import RequireAuth from './layouts/RequireAuth';
 import SplashPage from './pages/splash/SplashPage';
 import LoginPage from './pages/auth/LoginPage';
 import SignupTermsPage from './pages/auth/SignupTermsPage';
@@ -38,15 +39,17 @@ export default function App() {
         </Route>
         <Route path="/oauth/callback" element={<OAuthCallbackPage />} />
 
-        {/* 학습, 테스트 등 */}
-        {/* 학습 STEP 1~5와 피드백 화면: 상단바·진행률·종료 모달을 LearningLayout이 감싸요 */}
-        <Route element={<LearningLayout />}>
-          <Route path="/learning/feedback" element={<LearningFeedbackPage />} />
-          <Route path="/learning/:step" element={<LearningStepPage />} />
+        {/* 학습, 테스트 등 (로그인해야 들어갈 수 있어요) */}
+        <Route element={<RequireAuth />}>
+          {/* 학습 STEP 1~5와 피드백 화면: 상단바·진행률·종료 모달을 LearningLayout이 감싸요 */}
+          <Route element={<LearningLayout />}>
+            <Route path="/learning/feedback" element={<LearningFeedbackPage />} />
+            <Route path="/learning/:step" element={<LearningStepPage />} />
+          </Route>
+          <Route path="/test/:type/:step" element={<TestStepPage />} />
+          <Route path="/report" element={<ReportPage />} />
+          <Route path="/notifications" element={<NotificationsPage />} />
         </Route>
-        <Route path="/test/:type/:step" element={<TestStepPage />} />
-        <Route path="/report" element={<ReportPage />} />
-        <Route path="/notifications" element={<NotificationsPage />} />
 
         {/* 개발용 공통 컴포넌트 미리보기 */}
         <Route path="/dev/components" element={<ComponentsPage />} />
@@ -55,11 +58,13 @@ export default function App() {
         <Route path="*" element={<NotFoundPage />} />
       </Route>
 
-      {/* 하단 탭바 있는 화면 */}
-      <Route element={<TabBarLayout />}>
-        <Route path="/home" element={<HomePage />} />
-        <Route path="/history" element={<HistoryPage />} />
-        <Route path="/mypage" element={<MyPage />} />
+      {/* 하단 탭바 있는 화면 (로그인해야 들어갈 수 있어요) */}
+      <Route element={<RequireAuth />}>
+        <Route element={<TabBarLayout />}>
+          <Route path="/home" element={<HomePage />} />
+          <Route path="/history" element={<HistoryPage />} />
+          <Route path="/mypage" element={<MyPage />} />
+        </Route>
       </Route>
     </Routes>
   );

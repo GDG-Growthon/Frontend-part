@@ -1,0 +1,97 @@
+/* 피그마 홈 '학습 현황' */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 40px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+.titleLeft {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.title {
+  font: var(--t5-600);
+  color: var(--black);
+}
+
+.more {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font: var(--t8-400);
+  color: var(--blue-normal);
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 23px 32px;
+  border: 1px solid #f0f3f6; /* 피그마 White/Light :active */
+  border-radius: 18px;
+  background-color: var(--white);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 88px;
+}
+
+.wordChip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 32px;
+  overflow: hidden;
+  border-radius: 13px;
+  background-color: var(--blue-light);
+  font: var(--t5-600);
+  color: var(--violet-darker);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.value {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  font: var(--t4-head3);
+  color: var(--gray-dark);
+}
+
+.unit {
+  font: var(--t8-600);
+  color: var(--violet-normal);
+}
+
+.label {
+  font: var(--t9-500);
+  color: var(--gray-normal);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.divider {
+  width: 1px;
+  height: 38px;
+  background-color: var(--info-line);
+}
+
+.dividerShort {
+  height: 34px;
+}
