@@ -109,8 +109,9 @@ export const textStyleVars = Object.entries(textStyles).map(
 );
 
 // 화면 크기 (피그마 프레임 390 x 844)
+// 폰에서는 화면 폭을 꽉 채우고, 큰 폰(430px)보다 넓은 화면(PC)에서만 가운데 정렬
 export const layout = {
-  maxWidth: '390px',
+  maxWidth: '430px',
   bottomNavHeight: '64px',
   // 상단바 위 여백 (화면 높이 비례, 16~44px) - Header 공통 컴포넌트에서 사용
   headerTopSpace: 'clamp(16px, 5.2dvh, 44px)',

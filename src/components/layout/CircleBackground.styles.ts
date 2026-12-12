@@ -1,13 +1,13 @@
 import styled, { css } from 'styled-components';
 
 // 화면에 고정해 두어서 본문이 짧든 길든(스크롤해도) 배경이 중간에 끊기지 않아요.
-// 390px 화면 폭 안에서만 보이도록 가운데 정렬
+// 앱 화면 폭(theme.layout.maxWidth) 안에서만 보이도록 가운데 정렬
 export const Background = styled.div`
   position: fixed;
   top: 0;
   bottom: 0;
   left: 50%;
-  width: min(100%, 390px);
+  width: min(100%, ${({ theme }) => theme.layout.maxWidth});
   overflow: hidden;
   pointer-events: none;
   transform: translateX(-50%);
