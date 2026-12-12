@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding-top: 277px; /* 피그마: 문구가 화면 가운데쯤 (top 413) */
+  padding-top: clamp(80px, 33dvh, 277px); /* 피그마 277px ÷ 844px ≈ 33%: 보이는 화면 높이에 비례 */
   text-align: center;
 }
 

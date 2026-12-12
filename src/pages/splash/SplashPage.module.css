@@ -5,11 +5,13 @@
   flex: 1;
   flex-direction: column;
   align-items: center;
-  padding: 332px 20px 81px;
+  padding: 0 20px var(--footer-bottom-space);
 }
 
 .logo {
   width: 146px;
+  /* 로고 위치는 보이는 화면 높이에 비례 (피그마 332px ÷ 844px ≈ 39%), 화면이 작아도 최소 80px */
+  margin-top: clamp(80px, 37dvh, 332px);
 }
 
 .buttons {
