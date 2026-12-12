@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent } from 'react';
 import { createPortal } from 'react-dom';
+import { useLockScroll } from '../../hooks/useLockScroll';
 import textiSad from '../../assets/images/character/texti-sad.png';
 import * as S from './NoticeModal.styles';
 
@@ -24,14 +25,7 @@ export default function NoticeModal({
   autoCloseMs,
 }: NoticeModalProps) {
   // 모달이 열려 있는 동안 뒤 화면 스크롤 막기
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [open]);
+  useLockScroll(open);
 
   // autoCloseMs가 있으면 열린 뒤 그 시간이 지나면 닫기
   // (onClose가 화면이 다시 그려질 때마다 새로 만들어져도 타이머가 처음부터 다시 시작되지 않게 useEffectEvent 사용)

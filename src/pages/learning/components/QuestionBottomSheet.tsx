@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { useLockScroll } from '../../../hooks/useLockScroll';
 import type { SystemQuestion } from '../../../api/mocks/learning';
 import styles from './QuestionBottomSheet.module.css';
 
@@ -22,16 +23,12 @@ export default function QuestionBottomSheet({
   onClose,
 }: QuestionBottomSheetProps) {
   // 열려 있는 동안 뒤 화면 스크롤 막고, ESC로 닫기
+  useLockScroll(open);
   useEffect(() => {
     if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     const handleKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', handleKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener('keydown', handleKey);
-    };
+    return () => window.removeEventListener('keydown', handleKey);
   }, [open, onClose]);
 
   if (!open) return null;

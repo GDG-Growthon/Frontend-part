@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { useLockScroll } from '../../hooks/useLockScroll';
 import textiSad from '../../assets/images/character/texti-sad.png';
 import * as S from './ConfirmModal.styles';
 
@@ -26,14 +26,7 @@ export default function ConfirmModal({
   character = textiSad,
 }: ConfirmModalProps) {
   // 모달이 열려 있는 동안 뒤 화면 스크롤 막기
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [open]);
+  useLockScroll(open);
 
   if (!open) return null;
 
