@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import bellIcon from '../../assets/icons/ic-bell.svg';
 import bellDotIcon from '../../assets/icons/ic-bell-dot.svg';
-import wordmark from '../../assets/images/logo/logo-wordmark.png';
 import textiStudy from '../../assets/images/character/texti-study.png';
 import { mockFetchHome } from '../../api/mocks/home';
 import NoticeModal from '../../components/common/NoticeModal';
 import CircleBackground from '../../components/layout/CircleBackground';
+import Header, { HeaderWordmark } from '../../components/layout/Header';
 import { useAuthStore } from '../../stores/authStore';
 import { useLearningStore } from '../../stores/learningStore';
 import type { HomeData } from '../../types/home';
@@ -64,13 +64,16 @@ export default function HomePage() {
     <div className={styles.page}>
       <CircleBackground tone="strong" />
 
-      <div className={styles.content}>
-        <header className={styles.header}>
-          <img className={styles.wordmark} src={wordmark} alt="textalk" />
+      <Header
+        left={<HeaderWordmark />}
+        right={
           <Link to="/notifications" aria-label="알림">
             <img src={data?.hasUnreadNotification ? bellDotIcon : bellIcon} alt="" width={24} height={24} />
           </Link>
-        </header>
+        }
+      />
+
+      <div className={styles.content}>
 
         {status !== 'success' || !data ? (
           <HomeSkeleton />

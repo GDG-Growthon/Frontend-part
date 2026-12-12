@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router';
-import chevronIcon from '../../assets/icons/ic-chevron-right.svg';
 import fireIcon from '../../assets/icons/ic-fire.svg';
+import Header, { HeaderBackButton } from './Header';
 import * as S from './LearningHeader.styles';
 
 interface LearningHeaderProps {
@@ -13,16 +13,16 @@ export default function LearningHeader({ streak, onBack }: LearningHeaderProps) 
   const navigate = useNavigate();
 
   return (
-    <S.Header>
-      <S.BackButton type="button" aria-label="뒤로가기" onClick={onBack ?? (() => navigate(-1))}>
-        <S.BackIcon src={chevronIcon} />
-      </S.BackButton>
-      {streak !== undefined && (
-        <S.Streak>
-          <img src={fireIcon} alt="" width={20} height={20} />
-          {streak}일 연속
-        </S.Streak>
-      )}
-    </S.Header>
+    <Header
+      left={<HeaderBackButton onClick={onBack ?? (() => navigate(-1))} />}
+      right={
+        streak !== undefined && (
+          <S.Streak>
+            <img src={fireIcon} alt="" width={20} height={20} />
+            {streak}일 연속
+          </S.Streak>
+        )
+      }
+    />
   );
 }

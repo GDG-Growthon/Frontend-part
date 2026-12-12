@@ -1,0 +1,53 @@
+import styled from 'styled-components';
+import Icon from '../common/Icon';
+
+// 모든 화면 공통 상단바
+// 위 여백: 웹에는 폰 상태바가 없어서 화면 높이에 비례해 띄워요
+// (피그마 상태바 44px ÷ 화면 844px ≈ 5.2%, 너무 작거나 크지 않게 16~44px)
+export const Header = styled.header`
+  position: relative;
+  padding: ${({ theme }) => theme.layout.headerTopSpace} 20px 0;
+`;
+
+// 상단바 한 줄 (높이 44px)
+export const Bar = styled.div`
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* 가운데 칸이 항상 화면 정가운데 */
+  align-items: center;
+  height: 44px;
+`;
+
+export const Left = styled.div`
+  display: flex;
+  align-items: center;
+  justify-self: start;
+`;
+
+export const Center = styled.div`
+  display: flex;
+  align-items: center;
+`;
+
+export const Right = styled.div`
+  display: flex;
+  align-items: center;
+  justify-self: end;
+`;
+
+export const BackButton = styled.button`
+  display: flex;
+  margin-left: -4px; /* 누르는 영역은 넓히고 아이콘 위치는 그대로 */
+  padding: 4px;
+  color: ${({ theme }) => theme.colors.black};
+`;
+
+// 피그마처럼 오른쪽 화살표(>)를 좌우 반전해서 뒤로가기(<)로 사용
+export const BackIcon = styled(Icon)`
+  transform: scaleX(-1);
+`;
+
+export const Wordmark = styled.img`
+  width: 82.5px;
+  height: 20px;
+  object-fit: contain;
+`;

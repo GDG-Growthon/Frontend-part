@@ -13,6 +13,7 @@ import TipBox from '../../components/common/TipBox';
 import BottomNav from '../../components/layout/BottomNav';
 import LearningHeader from '../../components/layout/LearningHeader';
 import AuthHeader from '../../components/layout/AuthHeader';
+import Header, { HeaderBackButton, HeaderWordmark } from '../../components/layout/Header';
 import { colors, typography, textStyleVarName, type TextStyleName } from '../../styles/theme';
 import logo from '../../assets/images/logo/logo.png';
 import logoSymbol from '../../assets/images/logo/logo-symbol.png';
@@ -190,6 +191,22 @@ export default function ComponentsPage() {
         <Button variant="secondary">이전 단계</Button>
         <span className={styles.label}>text</span>
         <Button variant="text">건너뛰기</Button>
+      </Section>
+
+      <Section title="Header (모든 화면 공통 상단바)" file="components/layout/Header.tsx">
+        <span className={styles.label}>left·center·right 칸에 내용을 끼워요. 위 여백은 theme.layout.headerTopSpace</span>
+        <div className={styles.bordered}>
+          <Header left={<HeaderWordmark />} right={<span>오른쪽</span>} />
+        </div>
+        <div className={styles.bordered}>
+          <Header left={<HeaderBackButton onClick={() => {}} />} center={<HeaderWordmark />} />
+        </div>
+      </Section>
+
+      <Section title="CircleBackground" file="components/layout/CircleBackground.tsx">
+        <span className={styles.label}>
+          화면에 고정되는 반투명 원 배경이라 여기선 미리보기 없이 홈(tone=&quot;strong&quot;)·학습 화면(tone=&quot;light&quot;)에서 확인해요.
+        </span>
       </Section>
 
       <Section title="LearningHeader" file="components/layout/LearningHeader.tsx">

@@ -1,5 +1,4 @@
-import chevronIcon from '../../assets/icons/ic-chevron-right.svg';
-import wordmark from '../../assets/images/logo/logo-wordmark.png';
+import Header, { HeaderBackButton, HeaderWordmark } from './Header';
 import * as S from './AuthHeader.styles';
 
 interface AuthHeaderProps {
@@ -13,17 +12,7 @@ const SIGNUP_TOTAL_STEPS = 3;
 export default function AuthHeader({ onBack, signupStep }: AuthHeaderProps) {
   return (
     <>
-      <S.Header>
-        {onBack ? (
-          <S.BackButton type="button" aria-label="뒤로가기" onClick={onBack}>
-            <S.BackIcon src={chevronIcon} />
-          </S.BackButton>
-        ) : (
-          <S.Spacer />
-        )}
-        <S.Wordmark src={wordmark} alt="textalk" />
-        <S.Spacer />
-      </S.Header>
+      <Header left={onBack && <HeaderBackButton onClick={onBack} />} center={<HeaderWordmark />} />
       {signupStep && (
         <S.Gauge role="progressbar" aria-valuemin={1} aria-valuemax={SIGNUP_TOTAL_STEPS} aria-valuenow={signupStep}>
           <S.GaugeFill style={{ width: `${(signupStep / SIGNUP_TOTAL_STEPS) * 100}%` }} />

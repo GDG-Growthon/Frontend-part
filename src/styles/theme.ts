@@ -112,6 +112,8 @@ export const textStyleVars = Object.entries(textStyles).map(
 export const layout = {
   maxWidth: '390px',
   bottomNavHeight: '64px',
+  // 상단바 위 여백 (화면 높이 비례, 16~44px) - Header 공통 컴포넌트에서 사용
+  headerTopSpace: 'clamp(16px, 5.2dvh, 44px)',
 };
 
 export const theme = { colors, typography, layout };

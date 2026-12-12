@@ -6,22 +6,8 @@
 
 .content {
   position: relative;
-  /* 위 여백은 화면 높이에 비례 (피그마 상태바 44px ÷ 화면 844px ≈ 5.2%), 너무 작거나 크지 않게 16~44px */
-  padding: clamp(16px, 5.2dvh, 44px) 20px 24px;
-}
-
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 24px;
-  margin-bottom: 39px;
-}
-
-.wordmark {
-  width: 82.5px;
-  height: 20px;
-  object-fit: contain;
+  /* 로고 아래 여백: 피그마에서 로고 아래 ~ 배너까지 맞춤 */
+  padding: 22px 20px 24px;
 }
 
 /* 문구 + 텍티 + 오늘의 문장 카드 (텍티 아래쪽이 카드 뒤로 살짝 숨어요) */
