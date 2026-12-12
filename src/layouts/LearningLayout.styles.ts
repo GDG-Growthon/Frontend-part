@@ -3,7 +3,7 @@ import styled from 'styled-components';
 export const Wrapper = styled.div`
   position: relative;
   min-height: 100dvh;
-  overflow: hidden;
+  overflow: clip; /* 배경 원이 밖으로 삐져나가 스크롤이 생기지 않게. hidden이면 상단바 고정(sticky)이 안 돼서 clip 사용 */
   background-color: ${({ theme }) => theme.colors.white};
 `;
 

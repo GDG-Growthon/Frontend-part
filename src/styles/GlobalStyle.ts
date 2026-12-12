@@ -24,6 +24,7 @@ const GlobalStyle = createGlobalStyle`
     ${textStyleVars.join('\n')}
     --max-width: ${({ theme }) => theme.layout.maxWidth};
     --bottom-nav-height: ${({ theme }) => theme.layout.bottomNavHeight};
+    --header-top-space: ${({ theme }) => theme.layout.headerTopSpace};
     --footer-bottom-space: ${({ theme }) => theme.layout.footerBottomSpace};
   }
 
