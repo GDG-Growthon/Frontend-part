@@ -59,6 +59,9 @@ const GlobalStyle = createGlobalStyle`
     background-color: ${({ theme }) => theme.colors.white};
     height: 100%;
     overflow-y: auto;
+    /* 안의 레이아웃이 flex: 1로 화면 높이를 꽉 채울 수 있게 */
+    display: flex;
+    flex-direction: column;
   }
 
   button {

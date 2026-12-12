@@ -4,7 +4,8 @@ import styled from 'styled-components';
 export const Wrapper = styled.div`
   display: flex;
   flex-direction: column;
-  height: 100%; /* 화면(#root) 높이를 꽉 채워요 */
+  flex: 1; /* 화면(#root) 높이를 꽉 채워요 */
+  min-height: 0; /* 내용이 길어도 화면 높이를 넘지 않고 본문만 스크롤 */
 `;
 
 export const Main = styled.main`
