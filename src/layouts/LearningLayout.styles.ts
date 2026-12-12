@@ -14,11 +14,11 @@ export const Content = styled.div`
   min-height: 100dvh;
 `;
 
-// 진행률 바 + STEP 내용
+// STEP 내용 (진행률 바는 상단바와 함께 고정돼요)
 export const Body = styled.div`
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: 22px;
-  padding: 16px 20px 0;
+  padding: 10px 20px 0;
 `;

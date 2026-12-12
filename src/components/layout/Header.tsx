@@ -8,11 +8,12 @@ interface HeaderProps {
   left?: ReactNode;
   center?: ReactNode;
   right?: ReactNode;
+  below?: ReactNode; // 상단바 아래에 함께 고정할 내용 (학습 진행률, 회원가입 단계 게이지 등)
 }
 
 // 모든 화면 공통 상단바: 왼쪽·가운데·오른쪽 칸에 화면마다 다른 내용을 끼워요. 스크롤해도 위에 고정돼요.
 // 높이와 위 여백은 여기 한 곳에서만 정해요.
-export default function Header({ left, center, right }: HeaderProps) {
+export default function Header({ left, center, right, below }: HeaderProps) {
   const scrolled = useScrolled();
   return (
     <S.Header $scrolled={scrolled}>
@@ -21,6 +22,7 @@ export default function Header({ left, center, right }: HeaderProps) {
         <S.Center>{center}</S.Center>
         <S.Right>{right}</S.Right>
       </S.Bar>
+      {below}
     </S.Header>
   );
 }

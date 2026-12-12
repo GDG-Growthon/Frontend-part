@@ -39,9 +39,12 @@ export default function LearningLayout() {
       <CircleBackground tone="light" />
 
       <S.Content>
-        <LearningHeader streak={mockLearning.streak} onBack={handleBack} />
+        <LearningHeader
+          streak={mockLearning.streak}
+          onBack={handleBack}
+          progress={<StepProgress current={Number(step)} total={LEARNING_TOTAL_STEPS} finished={isFinished} />}
+        />
         <S.Body>
-          <StepProgress current={Number(step)} total={LEARNING_TOTAL_STEPS} finished={isFinished} />
           <Outlet />
         </S.Body>
       </S.Content>

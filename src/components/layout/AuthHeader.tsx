@@ -11,13 +11,16 @@ const SIGNUP_TOTAL_STEPS = 3;
 // 로그인·회원가입 상단바: 뒤로가기 + 가운데 textalk 로고 (+ 회원가입 단계 게이지)
 export default function AuthHeader({ onBack, signupStep }: AuthHeaderProps) {
   return (
-    <>
-      <Header left={onBack && <HeaderBackButton onClick={onBack} />} center={<HeaderWordmark />} />
-      {signupStep && (
-        <S.Gauge role="progressbar" aria-valuemin={1} aria-valuemax={SIGNUP_TOTAL_STEPS} aria-valuenow={signupStep}>
-          <S.GaugeFill style={{ width: `${(signupStep / SIGNUP_TOTAL_STEPS) * 100}%` }} />
-        </S.Gauge>
-      )}
-    </>
+    <Header
+      left={onBack && <HeaderBackButton onClick={onBack} />}
+      center={<HeaderWordmark />}
+      below={
+        signupStep && (
+          <S.Gauge role="progressbar" aria-valuemin={1} aria-valuemax={SIGNUP_TOTAL_STEPS} aria-valuenow={signupStep}>
+            <S.GaugeFill style={{ width: `${(signupStep / SIGNUP_TOTAL_STEPS) * 100}%` }} />
+          </S.Gauge>
+        )
+      }
+    />
   );
 }
