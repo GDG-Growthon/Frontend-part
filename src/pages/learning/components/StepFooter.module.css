@@ -3,5 +3,5 @@
   flex-direction: column;
   gap: 7px;
   margin-top: auto;
-  padding: 58px 0 34px;
+  padding: 58px 0 var(--footer-bottom-space); /* 아래 여백은 모든 화면 공통 값 */
 }

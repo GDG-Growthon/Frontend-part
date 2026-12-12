@@ -114,6 +114,8 @@ export const layout = {
   bottomNavHeight: '64px',
   // 상단바 위 여백 (화면 높이 비례, 16~44px) - Header 공통 컴포넌트에서 사용
   headerTopSpace: 'clamp(16px, 5.2dvh, 44px)',
+  // 화면 맨 아래 버튼 밑 여백 (위 여백과 같은 비율 + 아이폰 홈 바 영역)
+  footerBottomSpace: 'calc(clamp(24px, 5.2dvh, 44px) + env(safe-area-inset-bottom))',
 };
 
 export const theme = { colors, typography, layout };

@@ -84,7 +84,7 @@
   align-items: center;
   gap: 16px;
   margin: auto -20px 0;
-  padding: 86px 20px 35px;
+  padding: 86px 20px var(--footer-bottom-space); /* 아래 여백은 모든 화면 공통 값 */
 }
 
 /* 타원 윗부분이 완료 문구보다 10px 위에서 시작하고, 아래는 화면 밖으로 잘려요 */

@@ -26,5 +26,5 @@
 }
 
 .footer {
-  padding: 24px 20px 52px;
+  padding: 24px 20px var(--footer-bottom-space); /* 아래 여백은 모든 화면 공통 값 */
 }
