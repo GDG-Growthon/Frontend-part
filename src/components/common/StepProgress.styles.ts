@@ -8,13 +8,16 @@ export const Track = styled.div`
   background-color: ${({ theme }) => theme.colors.info.line};
 `;
 
-export const Fill = styled.div`
+export const Fill = styled.div<{ $finished: boolean }>`
   position: absolute;
   top: 0;
   left: 0;
   height: 100%;
   border-radius: 999px;
-  background-color: ${({ theme }) => theme.colors.blue.lightActive};
+  background: ${({ theme, $finished }) =>
+    $finished
+      ? `linear-gradient(90deg, ${theme.colors.blue.normal} 96%, ${theme.colors.violet.normal})` /* 피그마 finish: 파랑, 끝만 보라 */
+      : theme.colors.blue.lightActive};
   transition: width 0.3s;
 `;
 

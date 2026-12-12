@@ -1,3 +1,5 @@
+import type { StepFeedback } from '../../types/learning';
+
 // 오늘의 문장 학습 임시 데이터
 // TODO(API 연동): 백엔드 API 명세가 나오면 api/ 아래 요청 함수로 교체해요.
 // 아래 구조는 임시로 정한 것이라 실제 응답 구조와 다를 수 있어요.
@@ -40,4 +42,41 @@ export async function mockTranscribe(_audio: Blob, attempt: number): Promise<str
   await new Promise((resolve) => setTimeout(resolve, 1200));
   if (attempt <= MOCK_STT_FAIL_TIMES) throw new Error('STT 실패 (가짜)');
   return MOCK_STT_TEXT;
+}
+
+// AI 피드백 (STEP 2~5)
+// TODO(API 연동): STEP 2~5 답변을 보내고 받은 피드백으로 바꿔요.
+// 오류 화면을 보고 싶으면 MOCK_FEEDBACK_FAIL_TIMES 를 1(오류 화면 → 재시도 성공) 또는 2(재시도도 실패 → 홈 이동 모달)로 바꿔 보세요.
+export const MOCK_FEEDBACK_FAIL_TIMES = 0;
+
+const MOCK_FEEDBACK: StepFeedback[] = [
+  {
+    step: 2,
+    status: 'GOOD',
+    comment: "스스로 던진 질문에 대해 '타인과 비교 심리'라는 핵심 원인을 정확히 짚어 논리적으로 연결했어요.",
+  },
+  {
+    step: 3,
+    status: 'NEEDS_IMPROVEMENT',
+    comment:
+      '오프라인 만남이 어려운 학생들에게는 SNS가 위로가 된다는 역질문에 대해, 왜 결국 고립감으로 이어지는지 인과관계를 보완해 보세요.',
+  },
+  {
+    step: 4,
+    status: 'GOOD',
+    comment:
+      'SNS 사용 시간 조절이라는 핵심 주장과 이유, 시험 기간 공부 인증 게시물을 보고 위축됐던 구체적 사례가 모순 없이 이어졌어요.',
+  },
+  {
+    step: 5,
+    status: 'NEEDS_IMPROVEMENT',
+    comment:
+      '현재는 사례만 제시하고 글이 바로 끝나서 여운이 약해요. 마지막 문장에서 맨 앞의 핵심 주장을 다시 한번 강조하며 결론을 닫아주세요. 주장과 사례 사이에 둘을 이어 주는 문장을 한 줄 더 넣으면 듣는 사람이 흐름을 더 쉽게 따라갈 수 있어요.',
+  },
+];
+
+export async function mockRequestFeedback(attempt: number): Promise<StepFeedback[]> {
+  await new Promise((resolve) => setTimeout(resolve, 3000));
+  if (attempt <= MOCK_FEEDBACK_FAIL_TIMES) throw new Error('AI 피드백 실패 (가짜)');
+  return MOCK_FEEDBACK;
 }

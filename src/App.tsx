@@ -35,9 +35,9 @@ export default function App() {
         <Route path="/oauth/callback" element={<OAuthCallbackPage />} />
 
         {/* 학습, 테스트 등 */}
-        <Route path="/learning/feedback" element={<LearningFeedbackPage />} />
-        {/* 학습 STEP 1~5: 상단바·진행률·종료 모달을 LearningLayout이 감싸요 */}
+        {/* 학습 STEP 1~5와 피드백 화면: 상단바·진행률·종료 모달을 LearningLayout이 감싸요 */}
         <Route element={<LearningLayout />}>
+          <Route path="/learning/feedback" element={<LearningFeedbackPage />} />
           <Route path="/learning/:step" element={<LearningStepPage />} />
         </Route>
         <Route path="/test/:type/:step" element={<TestStepPage />} />

@@ -1,0 +1,56 @@
+/* 잘한 점·개선할 점 기준 모달 (피그마 414:3064, 댓글: 배경 #000 45%, 바깥 누르면 닫힘) */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 280px;
+  padding: 12px 20px 14px;
+  border: 1px solid var(--info-line);
+  border-radius: 19px;
+  background-color: #f0f3f6; /* 피그마 White/Light:active (색상 토큰에 없음) */
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font: 500 10px/15px 'Pretendard Variable', Pretendard, sans-serif; /* 10px는 글자 스타일 토큰에 없음 */
+  color: var(--gray-light-active);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding-top: 4px;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.item dt {
+  white-space: nowrap;
+  flex-shrink: 0;
+  width: 42px;
+  font: var(--t9-600);
+  color: var(--gray-normal-active);
+}
+
+.item dd {
+  font: 400 10px/15px 'Pretendard Variable', Pretendard, sans-serif;
+  color: var(--gray-normal-hover);
+}

@@ -1,0 +1,20 @@
+/* AI 피드백 오류 화면 */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 277px; /* 피그마: 문구가 화면 가운데쯤 (top 413) */
+  text-align: center;
+}
+
+.title {
+  font: var(--t5-600);
+  color: var(--gray-normal-active);
+}
+
+.description {
+  font: var(--t9-600);
+  color: var(--gray-light-active);
+  white-space: pre-line;
+}

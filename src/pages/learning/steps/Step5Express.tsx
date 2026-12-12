@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 import Button from '../../../components/common/Button';
 import NoticeModal from '../../../components/common/NoticeModal';
 import SpeechBubble from '../../../components/common/SpeechBubble';
@@ -41,6 +42,7 @@ const highlightQuotes = (text: string, className: string) =>
  * - 말하기 글자를 그대로 두면 글자 수 검사 없이 통과, 고치면 글쓰기와 같은 기준으로 검사
  */
 export default function Step5Express() {
+  const navigate = useNavigate();
   const setStep5 = useLearningStore((state) => state.setStep5);
 
   const [mode, setMode] = useState<ExpressMode>('SPEAKING');
@@ -101,7 +103,7 @@ export default function Step5Express() {
 
   const handleSubmit = () => {
     setStep5({ mode, text: (mode === 'WRITING' ? writing : speech).trim() });
-    // TODO(AI 피드백): 피드백 결과 화면 디자인이 나오면 여기서 피드백 요청 후 결과 화면으로 이동해요.
+    navigate('/learning/feedback'); // 피드백 요청은 피드백 화면에서 해요 (로딩 화면을 보여주려고)
   };
 
   return (

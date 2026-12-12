@@ -9,7 +9,7 @@ import * as S from './LearningLayout.styles';
 
 const LEARNING_TOTAL_STEPS = 5;
 
-// 오늘의 문장 학습 STEP 1~5 공통 틀
+// 오늘의 문장 학습 STEP 1~5 + 피드백(학습 완료) 화면 공통 틀
 // 상단바(뒤로가기 + 연속 학습일) + 진행률 + 학습 종료 모달
 // 각 STEP 내용은 <Outlet /> 자리에 들어가요.
 export default function LearningLayout() {
@@ -17,6 +17,7 @@ export default function LearningLayout() {
   const navigate = useNavigate();
   const resetLearning = useLearningStore((state) => state.reset);
   const [exitModalOpen, setExitModalOpen] = useState(false);
+  const isFinished = step === undefined; // /learning/feedback 처럼 STEP 번호가 없으면 학습을 마친 화면
 
   // STEP이 바뀌면 화면 맨 위부터 보여주기
   useEffect(() => {
@@ -29,18 +30,22 @@ export default function LearningLayout() {
     navigate('/home', { replace: true });
   };
 
+  // 학습 중에는 종료 모달, 학습을 마친 뒤에는 바로 홈으로
+  const handleBack = () => (isFinished ? handleExit() : setExitModalOpen(true));
+
   return (
     <S.Wrapper>
       <S.Background aria-hidden>
+        {/* 피그마 레이어 순서대로: 가운데 원이 맨 위 */}
         <S.CircleTop />
-        <S.CircleMiddle />
         <S.CircleBottom />
+        <S.CircleMiddle />
       </S.Background>
 
       <S.Content>
-        <LearningHeader streak={mockLearning.streak} onBack={() => setExitModalOpen(true)} />
+        <LearningHeader streak={mockLearning.streak} onBack={handleBack} />
         <S.Body>
-          <StepProgress current={Number(step)} total={LEARNING_TOTAL_STEPS} />
+          <StepProgress current={Number(step)} total={LEARNING_TOTAL_STEPS} finished={isFinished} />
           <Outlet />
         </S.Body>
       </S.Content>

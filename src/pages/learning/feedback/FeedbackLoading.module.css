@@ -1,0 +1,108 @@
+/* AI 피드백 로딩 화면 (디자인 없음) */
+
+.wrapper {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 80px;
+  text-align: center;
+}
+
+.characterArea {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.character {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  animation: bounce 1.2s ease-in-out infinite;
+}
+
+/* 캐릭터 아래 그림자: 캐릭터가 올라가면 작아져요 */
+.shadow {
+  width: 70px;
+  height: 10px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background-color: var(--blue-light-hover);
+  animation: shadow 1.2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleX(0.7);
+    opacity: 0.6;
+  }
+}
+
+.title {
+  font: var(--t5-600);
+  color: var(--gray-normal-active);
+}
+
+.dots span {
+  animation: blink 1.4s infinite;
+}
+.dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.message {
+  margin-top: 10px;
+  font: var(--t8-600);
+  color: var(--blue-normal);
+  animation: fadeUp 0.4s ease-out;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hint {
+  margin-top: 6px;
+  font: var(--t9-500);
+  color: var(--gray-light-active);
+}

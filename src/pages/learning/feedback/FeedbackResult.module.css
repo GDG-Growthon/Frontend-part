@@ -1,0 +1,122 @@
+/* 학습 완료 화면 (피그마 학습완료 366:10250) */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 20px;
+}
+
+/* 텍티 + 말풍선 (말풍선은 오른쪽 위, 텍티는 왼쪽 아래로 겹쳐요) */
+.hero {
+  position: relative;
+  height: 215px;
+}
+
+.bubble {
+  position: absolute;
+  top: 0;
+  left: 89px;
+  width: 256px;
+  min-height: 60px;
+  padding: 11px 9px 12px;
+  border: 1px solid var(--blue-light-active);
+  border-radius: 12px;
+  background-color: var(--blue-light);
+  font: var(--t9-500);
+  color: var(--gray-dark);
+}
+
+.strong {
+  font-weight: 600;
+  color: var(--blue-dark);
+}
+
+.tail {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 9px;
+}
+
+.tail path {
+  fill: var(--blue-light);
+  stroke: var(--blue-light-active);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.character {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  width: 125px;
+  height: 175px;
+  object-fit: contain;
+}
+
+.feedbackArea {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.criteriaButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  font: var(--t9-500);
+  color: var(--gray-light-active);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 아래 완료 문구: 피그마 Ellipse 5 (483x283, 위→아래 그라데이션, 21% 투명) 위에 */
+.footer {
+  position: relative;
+  isolation: isolate; /* ::before 배경이 레이아웃 배경 뒤로 숨지 않게 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin: auto -20px 0;
+  padding: 86px 20px 35px;
+}
+
+/* 타원 윗부분이 완료 문구보다 10px 위에서 시작하고, 아래는 화면 밖으로 잘려요 */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 76px;
+  left: calc(50% - 241.5px);
+  z-index: -1;
+  width: 483px;
+  height: 283px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(219, 223, 248, 0.21) 0%, rgba(108, 154, 250, 0.21) 24%);
+}
+
+.footerTexts {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  text-align: center;
+}
+
+.doneTitle {
+  font: var(--t7-700);
+  color: var(--gray-dark);
+}
+
+.doneDescription {
+  font: var(--t8-600);
+  color: var(--gray-normal);
+}
+
+.homeButton {
+  height: 48px;
+}
