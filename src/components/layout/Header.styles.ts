@@ -4,13 +4,12 @@ import Icon from '../common/Icon';
 // 모든 화면 공통 상단바
 // 위 여백: 웹에는 폰 상태바가 없어서 화면 높이에 비례해 띄워요
 // (피그마 상태바 44px ÷ 화면 844px ≈ 5.2%, 너무 작거나 크지 않게 16~44px)
-// 스크롤해도 위에 고정(sticky). 스크롤되면 뒤 내용이 비치지 않게 반투명 흰 배경을 깔아요.
+// 스크롤해도 위에 고정(sticky). 맨 위에선 배경이 투명(피그마처럼 배경 원이 보임), 스크롤되면 흰 배경을 깔아요.
 export const Header = styled.header<{ $scrolled: boolean }>`
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: ${({ $scrolled }) => ($scrolled ? 'rgba(255, 255, 255, 0.85)' : 'transparent')};
-  backdrop-filter: ${({ $scrolled }) => ($scrolled ? 'blur(8px)' : 'none')};
+  background-color: ${({ $scrolled, theme }) => ($scrolled ? theme.colors.white : 'transparent')};
   transition: background-color 0.2s;
   padding: ${({ theme }) => theme.layout.headerTopSpace} 20px 0;
 `;
