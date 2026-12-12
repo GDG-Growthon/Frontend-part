@@ -4,7 +4,7 @@
   gap: 16px;
   padding: 24px 20px 40px;
   background-color: var(--info-background);
-  min-height: 100dvh;
+  min-height: 100%;
 }
 
 .pageTitle {

@@ -1,5 +1,5 @@
 import styled from 'styled-components';
 
 export const Main = styled.main`
-  min-height: 100dvh;
+  min-height: 100%;
 `;

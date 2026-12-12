@@ -6,6 +6,7 @@ import CircleBackground from '../components/layout/CircleBackground';
 import LearningHeader from '../components/layout/LearningHeader';
 import { mockLearning } from '../api/mocks/learning';
 import { useLearningStore } from '../stores/learningStore';
+import { scrollAppToTop } from '../utils/scroll';
 import * as S from './LearningLayout.styles';
 
 const LEARNING_TOTAL_STEPS = 5;
@@ -22,7 +23,7 @@ export default function LearningLayout() {
 
   // STEP이 바뀌면 화면 맨 위부터 보여주기
   useEffect(() => {
-    window.scrollTo(0, 0);
+    scrollAppToTop();
   }, [step]);
 
   // 임시저장이 없어서 나가면 작성한 내용을 비우고 홈으로 이동

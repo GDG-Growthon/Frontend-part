@@ -34,8 +34,12 @@ const GlobalStyle = createGlobalStyle`
     padding: 0;
   }
 
+  /* 앱처럼: 문서 전체는 스크롤되지 않고 #root 안에서만 스크롤돼요.
+     아이폰 Safari가 새로고침·툴바 접힘 때 화면 높이를 다르게 계산해도
+     화면이 밀리거나 아래로 바깥 배경이 드러나지 않아요. */
   html, body {
     height: 100%;
+    overflow: hidden;
   }
 
   body {
@@ -53,7 +57,8 @@ const GlobalStyle = createGlobalStyle`
     max-width: var(--max-width);
     margin: 0 auto;
     background-color: ${({ theme }) => theme.colors.white};
-    min-height: 100dvh;
+    height: 100%;
+    overflow-y: auto;
   }
 
   button {
