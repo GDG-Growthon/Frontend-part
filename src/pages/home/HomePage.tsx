@@ -6,6 +6,7 @@ import wordmark from '../../assets/images/logo/logo-wordmark.png';
 import textiStudy from '../../assets/images/character/texti-study.png';
 import { mockFetchHome } from '../../api/mocks/home';
 import NoticeModal from '../../components/common/NoticeModal';
+import CircleBackground from '../../components/layout/CircleBackground';
 import { useAuthStore } from '../../stores/authStore';
 import { useLearningStore } from '../../stores/learningStore';
 import type { HomeData } from '../../types/home';
@@ -61,11 +62,7 @@ export default function HomePage() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.background} aria-hidden>
-        <span className={styles.circleTop} />
-        <span className={styles.circleBottom} />
-        <span className={styles.circleMiddle} />
-      </div>
+      <CircleBackground tone="strong" />
 
       <div className={styles.content}>
         <header className={styles.header}>

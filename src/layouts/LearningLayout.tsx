@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Outlet, useNavigate, useParams } from 'react-router';
 import ConfirmModal from '../components/common/ConfirmModal';
 import StepProgress from '../components/common/StepProgress';
+import CircleBackground from '../components/layout/CircleBackground';
 import LearningHeader from '../components/layout/LearningHeader';
 import { mockLearning } from '../api/mocks/learning';
 import { useLearningStore } from '../stores/learningStore';
@@ -35,12 +36,7 @@ export default function LearningLayout() {
 
   return (
     <S.Wrapper>
-      <S.Background aria-hidden>
-        {/* 피그마 레이어 순서대로: 가운데 원이 맨 위 */}
-        <S.CircleTop />
-        <S.CircleBottom />
-        <S.CircleMiddle />
-      </S.Background>
+      <CircleBackground tone="light" />
 
       <S.Content>
         <LearningHeader streak={mockLearning.streak} onBack={handleBack} />

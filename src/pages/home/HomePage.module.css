@@ -4,50 +4,6 @@
   position: relative;
 }
 
-/* 배경의 반투명 원 3개 (홈은 학습 화면보다 조금 더 진해요: 피그마 55%, 57%)
-   화면에 고정해 두어서 본문이 짧든 길든(스크롤해도) 배경이 중간에 끊기지 않아요 */
-.background {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: min(100%, 390px);
-  transform: translateX(-50%);
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.circleTop,
-.circleBottom,
-.circleMiddle {
-  position: absolute;
-  border-radius: 50%;
-}
-
-.circleTop {
-  top: -40px;
-  left: 65px;
-  width: 418px;
-  height: 366px;
-  background-color: rgba(242, 235, 253, 0.55); /* violet.light 55% */
-}
-
-.circleBottom {
-  bottom: 32px; /* 화면 아래쪽 기준 (피그마 844px 화면에서 아래 32px 위) */
-  left: 0;
-  width: 483px;
-  height: 366px;
-  background-color: rgba(242, 235, 253, 0.55);
-}
-
-.circleMiddle {
-  top: 247px;
-  left: -103px;
-  width: 418px;
-  height: 366px;
-  background-color: rgba(233, 239, 253, 0.57); /* blue.light 57% */
-}
-
 .content {
   position: relative;
   /* 위 여백은 화면 높이에 비례 (피그마 상태바 44px ÷ 화면 844px ≈ 5.2%), 너무 작거나 크지 않게 16~44px */
