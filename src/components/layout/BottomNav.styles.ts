@@ -1,15 +1,11 @@
 import { NavLink } from 'react-router';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 
-export const Nav = styled.nav<{ $fixed: boolean }>`
-  ${({ $fixed }) =>
-    $fixed &&
-    css`
-      /* 본문이 길면 스크롤해도 화면 아래에 붙어 있고, 짧으면 문서 맨 끝(화면 아래)에 있어요 */
-      position: sticky;
-      bottom: 0;
-      z-index: 10;
-    `}
+// 탭바 레이아웃(TabBarLayout) 맨 아래 칸에 놓여요. 본문만 스크롤되고 탭바는 움직이지 않아요.
+export const Nav = styled.nav`
+  position: relative;
+  z-index: 10; /* 화면에 고정된 배경 원보다 위에 그려서 탭바가 항상 흰색으로 보이게 */
+  flex-shrink: 0;
   display: flex;
   width: 100%;
   max-width: ${({ theme }) => theme.layout.maxWidth};

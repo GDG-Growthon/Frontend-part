@@ -323,7 +323,7 @@ export default function ComponentsPage() {
       <Section title="BottomNav" file="components/layout/BottomNav.tsx">
         <span className={styles.label}>실제 화면에서는 맨 아래에 고정돼요. 지금 보고 있는 탭이 파란색으로 바뀌어요. 탭을 누르면 해당 페이지로 이동해요.</span>
         <div className={styles.bordered}>
-          <BottomNav fixed={false} />
+          <BottomNav />
         </div>
       </Section>
 

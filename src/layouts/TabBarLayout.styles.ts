@@ -1,16 +1,17 @@
 import styled from 'styled-components';
 
-// 본문 + 하단 탭바를 세로로 쌓아요.
-// 탭바를 화면에 띄워 고정(fixed)하지 않고 문서 맨 끝에 두기 때문에,
-// 본문이 짧아도 탭바 아래로 빈 공간(바깥 회색 배경)이 드러나지 않아요.
-// 높이는 브라우저 주소창·툴바가 접혔을 때의 가장 큰 화면 높이(lvh)를 채워요.
+// 앱처럼: 화면 높이를 꽉 채운 틀 안에서 본문(Main)만 스크롤되고, 탭바는 항상 맨 아래 칸에 있어요.
+// 문서 전체는 스크롤되지 않아서, 아이폰 Safari가 새로고침·툴바 접힘 때 높이를 다르게 계산해도
+// 탭바가 떠 보이거나 아래로 바깥 배경이 드러나지 않아요.
 export const Wrapper = styled.div`
   display: flex;
   flex-direction: column;
-  min-height: 100vh; /* lvh를 모르는 옛 브라우저용 */
-  min-height: 100lvh;
+  height: 100vh; /* dvh를 모르는 옛 브라우저용 */
+  height: 100dvh;
 `;
 
 export const Main = styled.main`
   flex: 1;
+  min-height: 0; /* flex 안에서 스크롤이 생기려면 필요 */
+  overflow-y: auto;
 `;

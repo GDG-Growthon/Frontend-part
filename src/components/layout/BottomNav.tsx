@@ -13,14 +13,10 @@ const TABS = [
   { to: '/mypage', label: '마이페이지', icon: personIcon, activeIcon: personActiveIcon },
 ];
 
-interface BottomNavProps {
-  fixed?: boolean; // false면 화면 아래 고정 없이 그 자리에 표시 (확인용 페이지에서 사용)
-}
-
 // 하단 탭바 (홈 / 학습기록 / 마이페이지)
-export default function BottomNav({ fixed = true }: BottomNavProps) {
+export default function BottomNav() {
   return (
-    <S.Nav $fixed={fixed}>
+    <S.Nav>
       {TABS.map((tab) => (
         <S.Tab key={tab.to} to={tab.to}>
           {({ isActive }) => (
