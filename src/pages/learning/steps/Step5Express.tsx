@@ -22,6 +22,19 @@ type ErrorModal = 'retry' | 'rerecord' | null;
 
 const STT_MAX_ATTEMPTS = 2; // 기능명세서: STT 오류 시 재시도, 2번 실패하면 재녹음
 
+// 발표 상황 문장에서 큰따옴표로 감싼 부분("...")만 색을 바꿔요 (피그마 디자인)
+// TODO(API 연동): 서버가 강조할 부분을 알려주는 방식이 정해지면 그 방식에 맞게 바꿔요.
+const highlightQuotes = (text: string, className: string) =>
+  text.split(/("[^"]*")/).map((part, i) =>
+    part.startsWith('"') && part.endsWith('"') && part.length > 1 ? (
+      <span key={i} className={className}>
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+
 /**
  * STEP 5 내 생각 표현하기
  * - 말하기(최대 60초 녹음 → 글자로 바꿔서 보여주고 고칠 수 있음) 또는 글쓰기(70~500자) 중 하나
@@ -105,8 +118,7 @@ export default function Step5Express() {
 
           <div className={styles.situation}>
             <p className={styles.situationLabel}>오늘의 발표 상황</p>
-            {/* LLM이 만든 문장을 그대로 보여줘요 */}
-            <SpeechBubble variant="large">{MOCK_STEP5_SITUATION}</SpeechBubble>
+            <SpeechBubble variant="large">{highlightQuotes(MOCK_STEP5_SITUATION, styles.quote)}</SpeechBubble>
           </div>
 
           {mode === 'WRITING' && (

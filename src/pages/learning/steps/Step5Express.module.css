@@ -19,6 +19,10 @@
   color: var(--info-text);
 }
 
+.quote {
+  color: var(--violet-dark-active);
+}
+
 .recorderArea {
   margin-top: 5px; /* 발표 상황과 녹음 영역 사이 30px */
 }
