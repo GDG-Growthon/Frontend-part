@@ -14,7 +14,7 @@
 }
 
 .tab {
-  width: 155px;
+  flex: 1; /* 두 탭이 반씩 나눠 가져요 */
   height: 32px;
   border-radius: 9999px;
   font: var(--t9-500);

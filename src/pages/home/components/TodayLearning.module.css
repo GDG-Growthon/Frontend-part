@@ -32,8 +32,9 @@
 .line {
   position: absolute;
   top: 32px;
-  left: 41px;
-  right: 41px;
+  /* 첫·마지막 동그라미 가운데 사이 (5칸 중 반 칸 = 10%, 좌우 안쪽 여백 6px) */
+  left: calc(6px + (100% - 12px) / 10);
+  right: calc(6px + (100% - 12px) / 10);
   height: 3px;
   background-color: var(--blue-light);
 }

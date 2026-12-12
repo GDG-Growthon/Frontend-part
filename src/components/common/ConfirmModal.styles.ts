@@ -15,6 +15,7 @@ export const Box = styled.div`
   flex-direction: column;
   align-items: center;
   width: 280px;
+  max-width: calc(100% - 40px); /* 아주 작은 폰에서도 양옆 여백 유지 */
   padding: 12px 21px 17px;
   border: 1px solid ${({ theme }) => theme.colors.info.line};
   border-radius: 27px;

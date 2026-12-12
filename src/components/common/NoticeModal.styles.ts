@@ -17,6 +17,7 @@ export const Box = styled.div<{ $hasAction: boolean }>`
   flex-direction: column;
   align-items: center;
   width: 280px;
+  max-width: calc(100% - 40px); /* 아주 작은 폰에서도 양옆 여백 유지 */
   min-height: 152px;
   padding: ${({ $hasAction }) => ($hasAction ? '12px 0 0' : '12px 21px 20px')};
   overflow: hidden;

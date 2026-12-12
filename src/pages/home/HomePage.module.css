@@ -22,6 +22,7 @@
   left: 7px;
   display: flex;
   flex-direction: column;
+  z-index: 2; /* 작은 폰에서 텍티와 겹쳐도 문구가 위에 보이게 */
   gap: 4px;
   width: 198px;
 }
@@ -42,9 +43,9 @@
   position: absolute;
   z-index: 1; /* 피그마처럼 텍티가 카드 위에 겹쳐 보여요 */
   top: 0;
-  left: 216px;
-  width: 150px;
-  height: 150px;
+  right: -16px; /* 오른쪽 기준이라 화면 폭이 달라도 카드 오른쪽 위에 붙어요 */
+  width: min(150px, 38vw); /* 작은 폰(360px 등)에서는 조금 작아져서 문구를 덜 가려요 */
+  height: min(150px, 38vw);
   object-fit: cover;
   pointer-events: none; /* 겹친 부분도 카드 → 버튼이 눌리게 */
 }
