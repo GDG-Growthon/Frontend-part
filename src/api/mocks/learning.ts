@@ -49,7 +49,7 @@ export async function mockTranscribe(_audio: Blob, attempt: number): Promise<str
 // 오류 화면을 보고 싶으면 MOCK_FEEDBACK_FAIL_TIMES 를 1(오류 화면 → 재시도 성공) 또는 2(재시도도 실패 → 홈 이동 모달)로 바꿔 보세요.
 export const MOCK_FEEDBACK_FAIL_TIMES = 0;
 
-const MOCK_FEEDBACK: StepFeedback[] = [
+export const MOCK_FEEDBACK: StepFeedback[] = [
   {
     step: 2,
     status: 'GOOD',

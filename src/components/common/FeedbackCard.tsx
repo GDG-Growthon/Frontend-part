@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import Icon from '../../../components/common/Icon';
-import doubleChevronIcon from '../../../assets/icons/ic-double-chevron-down.svg';
-import type { FeedbackStatus, StepFeedback } from '../../../types/learning';
-import styles from './FeedbackCard.module.css';
+import doubleChevronIcon from '../../assets/icons/ic-double-chevron-down.svg';
+import type { FeedbackStatus, StepFeedback } from '../../types/learning';
+import * as S from './FeedbackCard.styles';
 
 // 카드 제목 (실제 STEP 화면 제목과 같게)
-const STEP_TITLES: Record<StepFeedback['step'], string> = {
+const FEEDBACK_STEP_TITLES: Record<StepFeedback['step'], string> = {
   2: '스스로 질문하고 답하기',
   3: '직접 설명해보기',
   4: '생각 구조화하기',
@@ -24,7 +23,8 @@ interface FeedbackCardProps {
   feedback: StepFeedback;
 }
 
-// STEP별 피드백 카드: 제목 + 배지 + 코멘트 (길면 접기/펼치기)
+// STEP별 AI 피드백 카드: 제목 + 배지 + 코멘트 (길면 접기/펼치기)
+// 학습 완료 화면, 학습·테스트 기록 상세에서 같이 써요.
 export default function FeedbackCard({ feedback }: FeedbackCardProps) {
   const [isLong, setIsLong] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -37,32 +37,29 @@ export default function FeedbackCard({ feedback }: FeedbackCardProps) {
   const collapsed = isLong && !expanded;
 
   return (
-    <div className={styles.card}>
-      <p className={styles.title}>
-        STEP {feedback.step} {STEP_TITLES[feedback.step]}
-      </p>
-      <div className={styles.row}>
-        <span className={`${styles.badge} ${feedback.status === 'GOOD' ? styles.good : styles.improve}`}>
-          {STATUS_LABELS[feedback.status]}
-        </span>
-        <div className={styles.commentArea}>
-          <p className={`${styles.comment} ${collapsed ? styles.oneLine : ''}`}>{feedback.comment}</p>
-          <p ref={measure} className={`${styles.comment} ${styles.measure}`} aria-hidden>
+    <S.Card>
+      <S.Title>
+        STEP {feedback.step} {FEEDBACK_STEP_TITLES[feedback.step]}
+      </S.Title>
+      <S.Row>
+        <S.Badge $status={feedback.status}>{STATUS_LABELS[feedback.status]}</S.Badge>
+        <S.CommentArea>
+          <S.Comment $oneLine={collapsed}>{feedback.comment}</S.Comment>
+          <S.Measure ref={measure} aria-hidden>
             {feedback.comment}
-          </p>
-        </div>
-      </div>
+          </S.Measure>
+        </S.CommentArea>
+      </S.Row>
       {isLong && (
-        <button
+        <S.Toggle
           type="button"
-          className={styles.toggle}
           onClick={() => setExpanded((prev) => !prev)}
           aria-label={expanded ? '피드백 접기' : '피드백 펼치기'}
           aria-expanded={expanded}
         >
-          <Icon src={doubleChevronIcon} size={24} className={expanded ? styles.flipped : undefined} />
-        </button>
+          <S.ToggleIcon src={doubleChevronIcon} size={24} $flipped={expanded} />
+        </S.Toggle>
       )}
-    </div>
+    </S.Card>
   );
 }

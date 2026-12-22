@@ -16,6 +16,9 @@ import AuthHeader from '../../components/layout/AuthHeader';
 import Header, { HeaderBackButton, HeaderTitle, HeaderWordmark } from '../../components/layout/Header';
 import ProfileImage from '../../components/common/ProfileImage';
 import StartButton from '../../components/common/StartButton';
+import FeedbackList from '../../components/common/FeedbackList';
+import TextiBubble, { TextiBubbleLines } from '../../components/common/TextiBubble';
+import { MOCK_FEEDBACK } from '../../api/mocks/learning';
 import { colors, typography, textStyleVarName, type TextStyleName } from '../../styles/theme';
 import logo from '../../assets/images/logo/logo.png';
 import logoSymbol from '../../assets/images/logo/logo-symbol.png';
@@ -325,6 +328,21 @@ export default function ComponentsPage() {
         <TipBox variant="think" title="한 번 더 생각해 보기!">
           {'친구에게 말하듯 설명해 보면,\n내가 아는 것과 모르는 것을 더 잘 알 수 있어요.'}
         </TipBox>
+      </Section>
+
+      <Section title="TextiBubble (텍티 + 말풍선)" file="components/common/TextiBubble.tsx">
+        <TextiBubble>
+          <TextiBubbleLines
+            lines={[
+              [{ text: '보완이 필요했던 ' }, { text: 'STEP 3, 5', strong: true }, { text: '를 잘 해냈어요!' }],
+              [{ text: 'STEP 2, 4', strong: true }, { text: '도 유지하는데 성공했어요.' }],
+            ]}
+          />
+        </TextiBubble>
+      </Section>
+
+      <Section title="FeedbackList (기준 안내 + FeedbackCard)" file="components/common/FeedbackList.tsx">
+        <FeedbackList feedbacks={MOCK_FEEDBACK} />
       </Section>
 
       <Section title="ConfirmModal" file="components/common/ConfirmModal.tsx">
