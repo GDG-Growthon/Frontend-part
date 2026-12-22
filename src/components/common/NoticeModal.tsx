@@ -4,6 +4,9 @@ import { useLockScroll } from '../../hooks/useLockScroll';
 import textiSad from '../../assets/images/character/texti-sad.png';
 import * as S from './NoticeModal.styles';
 
+// 오류 안내 모달이 저절로 닫히기까지 걸리는 시간 (진입 화면, 회원가입, 마이페이지 등 공통)
+export const NOTICE_AUTO_CLOSE_MS = 2000;
+
 interface NoticeModalProps {
   open: boolean;
   title: string; // 줄바꿈은 \n

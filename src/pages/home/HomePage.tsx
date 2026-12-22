@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import bellIcon from '../../assets/icons/ic-bell.svg';
 import bellDotIcon from '../../assets/icons/ic-bell-dot.svg';
 import textiStudy from '../../assets/images/character/texti-study.png';
@@ -7,9 +6,9 @@ import { mockFetchHome } from '../../api/mocks/home';
 import NoticeModal from '../../components/common/NoticeModal';
 import CircleBackground from '../../components/layout/CircleBackground';
 import Header, { HeaderWordmark } from '../../components/layout/Header';
+import { useAsyncData } from '../../hooks/useAsyncData';
+import { useStartToday } from '../../hooks/useStartToday';
 import { useAuthStore } from '../../stores/authStore';
-import { useLearningStore } from '../../stores/learningStore';
-import type { HomeData } from '../../types/home';
 import HomeSkeleton from './components/HomeSkeleton';
 import LearningStats from './components/LearningStats';
 import StreakBanner from './components/StreakBanner';
@@ -17,48 +16,11 @@ import TodayLearning from './components/TodayLearning';
 import TodaySentenceCard from './components/TodaySentenceCard';
 import styles from './HomePage.module.css';
 
-type Status = 'loading' | 'success' | 'error';
-
 // 홈 (피그마 진입, 홈 화면 > 홈 421:8099 외 테스트 날·정보 없을 때 화면)
 export default function HomePage() {
-  const navigate = useNavigate();
   const nickname = useAuthStore((state) => state.nickname);
-  const resetLearning = useLearningStore((state) => state.reset);
-  const [status, setStatus] = useState<Status>('loading');
-  const [data, setData] = useState<HomeData | null>(null);
-  const [attempt, setAttempt] = useState(0); // 다시 시도할 때마다 +1 → 다시 불러오기
-
-  useEffect(() => {
-    let ignore = false;
-    mockFetchHome()
-      .then((result) => {
-        if (ignore) return;
-        setData(result);
-        setStatus('success');
-      })
-      .catch(() => {
-        if (!ignore) setStatus('error');
-      });
-    return () => {
-      ignore = true;
-    };
-  }, [attempt]);
-
-  const handleRetry = () => {
-    setStatus('loading');
-    setAttempt((prev) => prev + 1);
-  };
-
-  // 오늘의 문장 학습 시작 (임시저장이 없어서 항상 처음부터)
-  const startLearning = () => {
-    resetLearning();
-    navigate('/learning/1');
-  };
-
-  const startTest = () => {
-    if (!data?.testType) return;
-    navigate(`/test/${data.testType === 'WEEKLY' ? 'weekly' : 'monthly'}/1`);
-  };
+  const { startLearning, start } = useStartToday();
+  const { status, data, retry } = useAsyncData(mockFetchHome);
 
   return (
     <div className={styles.page}>
@@ -93,8 +55,7 @@ export default function HomePage() {
             <TodayLearning
               testType={data.testType}
               completed={data.todayCompleted}
-              onStartLearning={startLearning}
-              onStartTest={startTest}
+              onStart={() => start(data.testType)}
             />
 
             <LearningStats
@@ -111,7 +72,7 @@ export default function HomePage() {
         open={status === 'error'}
         title={'오류가 발생했어요!\n다시 시도해주세요.'}
         actionText="다시 시도"
-        onAction={handleRetry}
+        onAction={retry}
       />
     </div>
   );

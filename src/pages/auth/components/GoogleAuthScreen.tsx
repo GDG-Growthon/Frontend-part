@@ -2,13 +2,11 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import googleIcon from '../../../assets/icons/ic-google.svg';
 import textiCheer from '../../../assets/images/character/texti-cheer.png'; // 주먹 쥐고 웃는 텍티
-import NoticeModal from '../../../components/common/NoticeModal';
+import NoticeModal, { NOTICE_AUTO_CLOSE_MS } from '../../../components/common/NoticeModal';
 import AuthHeader from '../../../components/layout/AuthHeader';
 import { mockGoogleLogin } from '../../../api/mocks/auth';
 import { useAuthStore } from '../../../stores/authStore';
 import styles from './GoogleAuthScreen.module.css';
-
-const ERROR_MODAL_AUTO_CLOSE_MS = 2000;
 
 interface GoogleAuthScreenProps {
   title: string; // 줄바꿈은 \n
@@ -63,7 +61,7 @@ export default function GoogleAuthScreen({ title, signupStep }: GoogleAuthScreen
         open={errorOpen}
         title={'오류가 발생했어요!\n다시 시도해주세요.'}
         onClose={() => setErrorOpen(false)}
-        autoCloseMs={ERROR_MODAL_AUTO_CLOSE_MS}
+        autoCloseMs={NOTICE_AUTO_CLOSE_MS}
       />
     </>
   );

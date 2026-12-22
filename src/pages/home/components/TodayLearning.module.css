@@ -77,24 +77,6 @@
   white-space: pre-line;
 }
 
-.startButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 40px;
-  border-radius: 12px;
-  background-color: var(--blue-normal);
-  font: var(--t7-700);
-  letter-spacing: 0.6px;
-  color: var(--white);
-  transition: background-color 0.15s;
-}
-
-.startButton:active {
-  background-color: var(--blue-normal-active);
-}
-
 /* 테스트 안내 ⓘ + 말풍선 */
 .infoWrapper {
   position: relative;
