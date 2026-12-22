@@ -10,6 +10,7 @@ export const colors = {
     light: '#FCFDFD', // 피그마 White/Light: 마이페이지 메뉴 줄, 내 정보 관리 입력칸
     normal: '#F9FAFB',
     active: '#EBEEF2',
+    whiteActive: '#F5F7F9', // 피그마 White/White :active: 기록 상세 STEP 묶음 배경
   },
 
   blue: {

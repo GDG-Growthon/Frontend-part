@@ -50,8 +50,6 @@ export default function App() {
           </Route>
           <Route path="/test/:type/:step" element={<TestStepPage />} />
           <Route path="/report" element={<ReportPage />} />
-          {/* 학습기록 캘린더에서 기록 줄을 누르면 가는 상세 (type: learning | weekly | monthly) */}
-          <Route path="/history/:type/:recordId" element={<RecordDetailPage />} />
           <Route path="/notifications" element={<NotificationsPage />} />
         </Route>
 
@@ -67,6 +65,8 @@ export default function App() {
         <Route element={<TabBarLayout />}>
           <Route path="/home" element={<HomePage />} />
           <Route path="/history" element={<HistoryPage />} />
+          {/* 학습기록 캘린더에서 기록 줄을 누르면 가는 상세 (type: learning | weekly | monthly) */}
+          <Route path="/history/:type/:recordId" element={<RecordDetailPage />} />
           <Route path="/mypage" element={<MyPage />} />
           <Route path="/mypage/profile" element={<ProfileEditPage />} />
         </Route>

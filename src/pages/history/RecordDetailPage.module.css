@@ -1,0 +1,79 @@
+/* 피그마 학습, 테스트 기록 (464:8760) */
+
+.page {
+  position: relative;
+}
+
+/* 상단바 제목: 보라 Learning(Test) + 파랑 History */
+.title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.titleKind {
+  font: var(--t4-head3);
+  color: var(--violet-normal);
+}
+
+.titleHistory {
+  font: var(--t3-head2);
+  color: var(--blue-normal);
+}
+
+/* 상단바 아래 고정되는 탭: 상단바 ~ 탭은 피그마 107px - 상단바(88px)
+   아래 10px은 스크롤할 때 탭 밑까지 흰 배경이 깔리게 하는 여백 */
+.tabsArea {
+  padding: 19px 0 10px;
+}
+
+.content {
+  position: relative;
+  padding: 0 20px 24px;
+}
+
+/* 탭 아래 내용: 탭 ~ 텍티 28px (학습 AI 피드백, 탭 영역 아래 여백 10px 빼고) */
+.tabBody {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 18px;
+}
+
+/* 문장 카드로 시작하면 탭 ~ 카드 20px, 카드 ~ 텍티 30px */
+.withCard {
+  margin-top: 10px;
+}
+
+/* 내가 작성한 내용: 카드 ~ STEP 묶음 40px */
+.answersBody {
+  gap: 40px;
+}
+
+.feedbackArea {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 학습 기록 말풍선: '학습한 문장은 "실패는 성공의 어머니다." 였어요.' */
+.sentenceIntro {
+  padding: 0 4px;
+}
+
+.sentenceLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  column-gap: 4px;
+}
+
+.quotedSentence {
+  font: var(--t7-500);
+  color: var(--violet-dark-hover);
+}
+
+.quotedSentence strong {
+  font-weight: 600;
+}

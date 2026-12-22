@@ -1,0 +1,84 @@
+/* 피그마 기록 상세 '내가 작성한 내용' (482:14038) */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* STEP 묶음: 연회색 상자 */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--info-line);
+  border-radius: 12px;
+  background-color: var(--surface-white-active);
+}
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.stepBadge {
+  flex-shrink: 0;
+  width: 60px;
+  padding: 3px 0;
+  border-radius: 100px;
+  background-color: var(--blue-light-hover);
+  font: var(--t8-600);
+  color: var(--blue-normal);
+  text-align: center;
+}
+
+.groupTitle {
+  font: var(--t7-600);
+  color: var(--gray-normal-active);
+}
+
+/* STEP 5 말하기/글쓰기 칩 (오른쪽 끝) */
+.modeChip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 20px;
+  margin-left: auto;
+  border: 1px solid var(--success-line);
+  border-radius: 50px;
+  background-color: var(--success-background);
+  font: var(--t9-500);
+  color: var(--success-text);
+}
+
+.label {
+  font: var(--t8-600);
+  color: var(--info-text);
+}
+
+.question {
+  color: var(--blue-normal);
+}
+
+.answer {
+  color: var(--violet-normal);
+}
+
+.greenLabel {
+  color: var(--success-text);
+}
+
+/* 답 상자: 흰 배경 */
+.answerBox {
+  padding: 10px 14px;
+  border: 1px solid var(--info-line);
+  border-radius: 12px;
+  background-color: var(--white);
+  font: var(--t8-400);
+  color: var(--gray-dark);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

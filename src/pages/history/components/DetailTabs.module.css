@@ -1,0 +1,20 @@
+/* 피그마 기록 상세 탭 (482:13950) */
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.tab {
+  padding: 4px 10px;
+  border-radius: 100px;
+  background-color: var(--blue-light);
+  font: var(--t7-600);
+  color: var(--blue-normal);
+}
+
+.selected {
+  background-color: var(--blue-normal);
+  color: var(--white);
+}
