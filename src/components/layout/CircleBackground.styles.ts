@@ -2,7 +2,7 @@ import styled, { css } from 'styled-components';
 
 // 화면에 고정해 두어서 본문이 짧든 길든(스크롤해도) 배경이 중간에 끊기지 않아요.
 // 앱 화면 폭(theme.layout.maxWidth) 안에서만 보이도록 가운데 정렬
-export const Background = styled.div`
+export const Background = styled.div<{ $gradient: boolean }>`
   position: fixed;
   top: 0;
   bottom: 0;
@@ -11,6 +11,13 @@ export const Background = styled.div`
   overflow: hidden;
   pointer-events: none;
   transform: translateX(-50%);
+
+  /* 마이페이지: 피그마 배경 그라데이션 (맨 위 연한 파랑 → 흰색 → 연보라 → 흰색) */
+  ${({ $gradient }) =>
+    $gradient &&
+    css`
+      background-image: linear-gradient(188deg, #acc7ff -12%, #ffffff 17.5%, #f4f1f8 68%, #ffffff 103%);
+    `}
 `;
 
 const Circle = styled.div<{ $alpha: number }>`

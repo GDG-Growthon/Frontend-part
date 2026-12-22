@@ -1,0 +1,72 @@
+/* 피그마 알림 / 종류별 (479:13627) */
+
+.item {
+  position: relative;
+  list-style: none;
+}
+
+/* 카드 뒤에 숨어 있다가 카드를 밀면 보이는 빨간 삭제 버튼 */
+.deleteButton {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  border-radius: 18px;
+  background-color: var(--error-text);
+  color: var(--white);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-bottom: 1px solid var(--info-line);
+  border-radius: 16px;
+  background-color: var(--white);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.04);
+  touch-action: pan-y; /* 위아래 스크롤은 그대로, 옆으로 밀기만 카드가 받아요 */
+  user-select: none;
+  cursor: grab;
+}
+
+/* 손을 뗐을 때만 부드럽게 제자리로 (미는 중에는 손가락을 바로 따라가게) */
+.animated {
+  transition: transform 0.2s ease;
+}
+
+/* 종류 글자 색: 학습 파랑, 테스트 보라, 레포트 초록 */
+.type {
+  padding: 0 4px;
+  font: var(--t4-head3);
+}
+
+.learning {
+  color: var(--blue-normal);
+}
+
+.test {
+  color: var(--violet-normal);
+}
+
+.report {
+  color: var(--success-text);
+}
+
+.message {
+  font: var(--t7-500);
+  color: var(--info-text);
+}
+
+.time {
+  position: absolute;
+  top: 14px;
+  right: 15px;
+  font: var(--t9-500);
+  color: var(--black);
+}

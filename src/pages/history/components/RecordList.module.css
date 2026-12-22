@@ -1,0 +1,66 @@
+/* 피그마 캘린더/특정날짜 선택 > 기록 목록 (475:11848) */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 5px;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 40px;
+  border-bottom: 1.4px solid var(--info-background);
+}
+
+.title {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  font: 600 14px/19px 'Pretendard Variable', Pretendard, sans-serif; /* 피그마 14px SemiBold (테마에 없는 크기) */
+  color: var(--gray-dark);
+}
+
+/* 학습은 파란 점, 테스트는 보라 점 (캘린더 점과 같은 색) */
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.learningDot {
+  background-color: var(--blue-light-active);
+}
+
+.testDot {
+  background-color: var(--violet-light-active);
+}
+
+/* 오른쪽 '문장 | 실패는 성공의 어머니다' */
+.sentence {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font: var(--t9-500);
+  color: var(--gray-dark);
+}
+
+.divider {
+  flex-shrink: 0;
+  width: 1.2px;
+  height: 12px;
+  background-color: var(--gray-dark);
+}
+
+/* 문장이 길면 말줄임(…) */
+.sentenceText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

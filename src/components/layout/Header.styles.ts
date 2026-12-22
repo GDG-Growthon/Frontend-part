@@ -56,3 +56,9 @@ export const Wordmark = styled.img`
   height: 20px;
   object-fit: contain;
 `;
+
+// 피그마 알림 화면 상단 제목 (T3_Head2, 진한 회색)
+export const Title = styled.h1`
+  ${({ theme }) => theme.typography.T3_Head2};
+  color: ${({ theme }) => theme.colors.gray.normalActive};
+`;

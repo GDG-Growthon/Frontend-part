@@ -1,6 +1,10 @@
 import styled, { css } from 'styled-components';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'text';
+export type ButtonSize = 'large' | 'medium';
+
+// large: 학습 STEP 하단 버튼 (52px), medium: 마이페이지 내 정보 관리 '변경하기' (40px)
+const HEIGHT: Record<ButtonSize, string> = { large: '52px', medium: '40px' };
 
 const variantStyles = {
   primary: css`
@@ -35,14 +39,14 @@ const variantStyles = {
   `,
 };
 
-export const StyledButton = styled.button<{ $variant: ButtonVariant; $fullWidth: boolean }>`
+export const StyledButton = styled.button<{ $variant: ButtonVariant; $size: ButtonSize; $fullWidth: boolean }>`
   ${({ theme }) => theme.typography.T5_600};
   display: flex;
   align-items: center;
   justify-content: center;
   width: ${({ $fullWidth }) => ($fullWidth ? '100%' : 'auto')};
-  height: 52px;
-  padding: 12px 20px;
+  height: ${({ $size }) => HEIGHT[$size]};
+  padding: 0 20px;
   border-radius: 12px;
   transition: background-color 0.15s;
 

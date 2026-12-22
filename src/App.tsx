@@ -13,7 +13,9 @@ import SignupCompletePage from './pages/auth/SignupCompletePage';
 import OAuthCallbackPage from './pages/auth/OAuthCallbackPage';
 import HomePage from './pages/home/HomePage';
 import HistoryPage from './pages/history/HistoryPage';
+import RecordDetailPage from './pages/history/RecordDetailPage';
 import MyPage from './pages/mypage/MyPage';
+import ProfileEditPage from './pages/mypage/ProfileEditPage';
 import LearningStepPage from './pages/learning/LearningStepPage';
 import LearningFeedbackPage from './pages/learning/LearningFeedbackPage';
 import TestStepPage from './pages/test/TestStepPage';
@@ -48,6 +50,8 @@ export default function App() {
           </Route>
           <Route path="/test/:type/:step" element={<TestStepPage />} />
           <Route path="/report" element={<ReportPage />} />
+          {/* 학습기록 캘린더에서 기록 줄을 누르면 가는 상세 (type: learning | weekly | monthly) */}
+          <Route path="/history/:type/:recordId" element={<RecordDetailPage />} />
           <Route path="/notifications" element={<NotificationsPage />} />
         </Route>
 
@@ -64,6 +68,7 @@ export default function App() {
           <Route path="/home" element={<HomePage />} />
           <Route path="/history" element={<HistoryPage />} />
           <Route path="/mypage" element={<MyPage />} />
+          <Route path="/mypage/profile" element={<ProfileEditPage />} />
         </Route>
       </Route>
     </Routes>

@@ -1,10 +1,10 @@
 import type { HomeData } from '../../types/home';
 import { mockLearning } from './learning';
+import { delay } from './delay';
+import { mockHasUnreadNotification } from './notifications';
 
 // 홈 화면 가짜 데이터
 // TODO(API 연동): 백엔드 홈 API가 생기면 교체
-
-const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // 확인용: 아래 값을 바꾸면 홈 화면 모양이 바뀌어요.
 // 'DEFAULT'   기본 (연속 7일, 학습 기록 있음)
@@ -42,5 +42,7 @@ export async function mockFetchHome(): Promise<HomeData> {
   if (homeAttempts <= MOCK_HOME_FAIL_TIMES) {
     throw new Error('홈 불러오기 실패 (가짜)');
   }
-  return SCENARIOS[MOCK_HOME_SCENARIO];
+  const data = SCENARIOS[MOCK_HOME_SCENARIO];
+  // 알림 화면에서 알림을 확인했으면 빨간 점 없애기
+  return { ...data, hasUnreadNotification: data.hasUnreadNotification && mockHasUnreadNotification() };
 }

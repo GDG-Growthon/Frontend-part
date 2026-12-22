@@ -1,0 +1,26 @@
+/* 피그마 캘린더 (464:8758) */
+
+.page {
+  position: relative;
+}
+
+.content {
+  /* 상단바 아래 ~ 캘린더 위: 피그마 112px - 상단바(88px) */
+  padding: 24px 20px 24px;
+}
+
+/* 캘린더 아래 영역 (기록 목록 또는 '학습 기록이 없어요.') */
+.dayDetail {
+  margin-top: 23px;
+}
+
+.empty {
+  margin-top: 58px; /* 피그마: 캘린더 아래 ~ 문구 81px */
+  font: var(--t6-600);
+  color: var(--gray-dark);
+  text-align: center;
+}
+
+.startButton {
+  margin-top: 99px; /* 피그마: 문구 아래 ~ 버튼 */
+}

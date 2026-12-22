@@ -1,0 +1,18 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 40px;
+  padding: 0 15px;
+  border-radius: 10px;
+  background-color: var(--surface-light);
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.04));
+  font: var(--t7-500);
+  color: var(--black);
+  text-align: left;
+}
+
+.row:active {
+  background-color: var(--surface-normal);
+}

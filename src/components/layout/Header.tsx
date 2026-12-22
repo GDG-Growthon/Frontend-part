@@ -39,3 +39,8 @@ export function HeaderBackButton({ onClick }: { onClick: () => void }) {
 export function HeaderWordmark() {
   return <S.Wordmark src={wordmark} alt="textalk" />;
 }
+
+// 가운데 글자 제목 (예: 알림)
+export function HeaderTitle({ children }: { children: ReactNode }) {
+  return <S.Title>{children}</S.Title>;
+}

@@ -7,6 +7,7 @@ export const colors = {
 
   // 피그마 White/Normal: 입력창, 말풍선 등 밝은 배경
   surface: {
+    light: '#FCFDFD', // 피그마 White/Light: 마이페이지 메뉴 줄, 내 정보 관리 입력칸
     normal: '#F9FAFB',
     active: '#EBEEF2',
   },

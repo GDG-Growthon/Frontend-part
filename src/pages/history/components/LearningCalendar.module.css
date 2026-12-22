@@ -1,0 +1,100 @@
+/* 피그마 캘린더 > Calendar (470:11564) */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px 27px 24px;
+  border: 1px solid #f0f3f6; /* 피그마 White/Light :active (홈 카드와 같은 값) */
+  border-radius: 9px;
+  background-color: var(--white);
+  box-shadow: 0 3px 9px 2px rgba(0, 0, 0, 0.04);
+}
+
+.monthRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 18px;
+}
+
+.monthButton {
+  display: flex;
+  padding: 4px;
+  margin: -4px; /* 누르는 영역은 넓히고 아이콘 위치는 그대로 */
+  color: var(--gray-lighter);
+}
+
+/* 오른쪽 화살표(>)를 좌우 반전해서 이전 달(<)로 사용 */
+.prevIcon {
+  transform: scaleX(-1);
+}
+
+.monthTitle {
+  font: var(--t7-600);
+  color: var(--info-text);
+}
+
+/* 요일: 피그마처럼 아주 옅게 (투명도 20%) */
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  font: 600 12px/17px 'Pretendard Variable', Pretendard, sans-serif; /* 피그마 12.4px (테마에 없는 크기) */
+  color: var(--gray-lighter);
+  text-align: center;
+  opacity: 0.2;
+}
+
+.dates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 9px;
+  justify-items: center;
+}
+
+.date {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font: var(--t6-600);
+  color: var(--info-text);
+}
+
+/* 오늘: 연한 파란 동그라미 */
+.today {
+  background-color: var(--blue-light-hover);
+}
+
+/* 누른 날짜: 진한 파란 동그라미 + 흰 글자 */
+.selected {
+  background-color: var(--blue-normal);
+  color: var(--white);
+}
+
+/* 숫자 바로 아래 점 (학습·테스트 둘 다 있으면 두 개) */
+.dots {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  display: flex;
+  gap: 2px;
+  transform: translateX(-50%);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.learningDot {
+  background-color: var(--blue-light-active);
+}
+
+.testDot {
+  background-color: var(--violet-light-active);
+}

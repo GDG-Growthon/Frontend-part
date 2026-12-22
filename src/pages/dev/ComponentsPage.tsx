@@ -13,7 +13,9 @@ import TipBox from '../../components/common/TipBox';
 import BottomNav from '../../components/layout/BottomNav';
 import LearningHeader from '../../components/layout/LearningHeader';
 import AuthHeader from '../../components/layout/AuthHeader';
-import Header, { HeaderBackButton, HeaderWordmark } from '../../components/layout/Header';
+import Header, { HeaderBackButton, HeaderTitle, HeaderWordmark } from '../../components/layout/Header';
+import ProfileImage from '../../components/common/ProfileImage';
+import StartButton from '../../components/common/StartButton';
 import { colors, typography, textStyleVarName, type TextStyleName } from '../../styles/theme';
 import logo from '../../assets/images/logo/logo.png';
 import logoSymbol from '../../assets/images/logo/logo-symbol.png';
@@ -191,6 +193,25 @@ export default function ComponentsPage() {
         <Button variant="secondary">이전 단계</Button>
         <span className={styles.label}>text</span>
         <Button variant="text">건너뛰기</Button>
+        <span className={styles.label}>size=&quot;medium&quot; (40px, 마이페이지 변경하기)</span>
+        <Button size="medium">변경하기</Button>
+        <Button size="medium" disabled>
+          변경하기
+        </Button>
+      </Section>
+
+      <Section title="StartButton" file="components/common/StartButton.tsx">
+        <span className={styles.label}>학습·테스트 시작 버튼 (홈 오늘의 학습, 학습기록 캘린더)</span>
+        <StartButton>학습 시작하기</StartButton>
+      </Section>
+
+      <Section title="ProfileImage" file="components/common/ProfileImage.tsx">
+        <span className={styles.label}>size만 바꿔서 마이페이지(70)·내 정보 관리(120)에 사용. onEdit을 주면 연필 버튼이 생겨요.</span>
+        <div className={styles.inline}>
+          <ProfileImage size={70} onEdit={() => {}} />
+          <ProfileImage size={120} onEdit={() => {}} />
+          <ProfileImage size={70} />
+        </div>
       </Section>
 
       <Section title="Header (모든 화면 공통 상단바)" file="components/layout/Header.tsx">
@@ -201,11 +222,14 @@ export default function ComponentsPage() {
         <div className={styles.bordered}>
           <Header left={<HeaderBackButton onClick={() => {}} />} center={<HeaderWordmark />} />
         </div>
+        <div className={styles.bordered}>
+          <Header left={<HeaderBackButton onClick={() => {}} />} center={<HeaderTitle>알림</HeaderTitle>} />
+        </div>
       </Section>
 
       <Section title="CircleBackground" file="components/layout/CircleBackground.tsx">
         <span className={styles.label}>
-          화면에 고정되는 반투명 원 배경이라 여기선 미리보기 없이 홈(tone=&quot;strong&quot;)·학습 화면(tone=&quot;light&quot;)에서 확인해요.
+          화면에 고정되는 반투명 원 배경이라 여기선 미리보기 없이 홈(tone=&quot;strong&quot;)·학습 화면(tone=&quot;light&quot;)·마이페이지(tone=&quot;mypage&quot;)에서 확인해요.
         </span>
       </Section>
 
@@ -283,6 +307,8 @@ export default function ComponentsPage() {
         <TextField label="사용자명" defaultValue="전진혁" />
         <TextField label="errorMessage 있을 때" defaultValue="전 진혁" errorMessage="한글, 영문, 숫자만 쓸 수 있어요. (띄어쓰기 불가)" />
         <span className={styles.label}>한 줄 입력칸 (회원가입 닉네임). 여러 줄은 TextArea를 써요.</span>
+        <TextField variant="large" label='variant="large" (마이페이지 내 정보 관리)' value="전진혁" readOnly />
+        <TextField variant="large" label="변경할 사용자명" placeholder="사용자명을 입력하세요" />
       </Section>
 
       <Section title="Skeleton" file="components/common/Skeleton.tsx">
