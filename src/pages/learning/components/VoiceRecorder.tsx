@@ -23,7 +23,10 @@ export default function VoiceRecorder({ isRecording, isWaiting, seconds, onStart
     return (
       <div className={styles.idle}>
         <button type="button" className={styles.micButton} onClick={onStart} aria-label="녹음 시작">
-          <Icon src={micIcon} size={100} color="var(--blue-normal)" />
+          {/* 빛 번짐(filter)은 감싼 span에 줘야 아이콘 모양 밖으로 보여요 */}
+          <span className={styles.micIcon}>
+            <Icon src={micIcon} size={100} color="var(--violet-normal)" />
+          </span>
         </button>
         <p className={styles.hint}>아이콘을 누르고 자유롭게 설명해보아요.</p>
       </div>
