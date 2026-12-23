@@ -1,0 +1,30 @@
+/* 피그마 월간 레포트 '월' (517:18106) */
+
+.selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 42px;
+  padding: 4px 10px;
+  border: 1px solid var(--blue-light-active);
+  border-radius: 100px;
+  background-color: var(--white);
+}
+
+.arrow {
+  display: flex;
+}
+
+.arrow:disabled {
+  cursor: default;
+}
+
+/* 오른쪽 화살표(>)를 좌우 반전해서 왼쪽(<)으로 */
+.prevIcon {
+  transform: scaleX(-1);
+}
+
+.title {
+  font: var(--t7-700);
+  color: var(--blue-dark);
+}

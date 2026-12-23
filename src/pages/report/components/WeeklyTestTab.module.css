@@ -1,0 +1,157 @@
+/* 피그마 월간 레포트 / 주간 (517:18255) */
+
+.resultTitle {
+  padding: 0 11px;
+}
+
+.resultBoxes {
+  display: flex;
+  gap: 12px;
+}
+
+.resultBox {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 13px;
+}
+
+.improveBox {
+  background-color: var(--warning-background);
+  color: var(--warning-text);
+}
+
+.goodBox {
+  background-color: var(--success-background);
+  color: var(--success-text);
+}
+
+.resultLabel {
+  font: var(--t9-600);
+}
+
+.resultValue {
+  font: var(--t3-head2);
+}
+
+.resultUnit {
+  font: var(--t9-600);
+  color: var(--gray-dark);
+}
+
+.resultDescription {
+  font: var(--t9-500);
+  color: var(--gray-light-active);
+}
+
+/* 주차별 카드 */
+.weeks {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sectionTitle {
+  font: var(--t7-600);
+  color: var(--gray-dark);
+}
+
+.weekHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 8px;
+}
+
+.weekTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.week {
+  font: var(--t7-700);
+  color: var(--blue-normal);
+}
+
+.date {
+  font: var(--t9-600);
+  color: var(--violet-normal);
+}
+
+.improveChip {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  background-color: var(--info-background);
+  font: var(--t9-600);
+}
+
+.improveCount {
+  color: var(--info-text);
+}
+
+.sentence {
+  padding: 3px 10px;
+  border: 1px solid var(--blue-light);
+  border-radius: 100px;
+  background-color: var(--surface-light);
+  font: var(--t7-600);
+  color: var(--gray-dark);
+}
+
+.steps {
+  display: flex;
+  justify-content: space-between;
+}
+
+.stepTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 70px;
+  height: 80px;
+  padding: 10px 0;
+  border-radius: 24px;
+  background-color: var(--surface-white-active);
+}
+
+/* 처음 학습 때 '개선할 점'이었던 단계는 연한 파랑 */
+.stepTile.wasImprove {
+  background-color: var(--blue-light);
+}
+
+.stepName {
+  font: var(--t7-700);
+  color: var(--blue-normal);
+}
+
+.stepResult {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font: var(--t9-600);
+}
+
+.afterRow {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.keepText {
+  color: var(--gray-light-active);
+}
+
+.improveText {
+  color: var(--warning-text);
+}
+
+.goodText {
+  color: var(--success-text);
+}

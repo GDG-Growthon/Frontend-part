@@ -1,0 +1,14 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--blue-light);
+  border-radius: 24px;
+  background-color: var(--white);
+}
+
+.title {
+  font: var(--t7-600);
+  color: var(--gray-dark);
+}

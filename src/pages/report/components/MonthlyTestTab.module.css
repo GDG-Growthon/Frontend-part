@@ -1,0 +1,13 @@
+/* 탭 ~ 문장 카드 15px, 문장 카드 ~ 피드백 13px, 피드백 카드 사이 8px */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: -5px;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

@@ -1,0 +1,21 @@
+/* 피그마 월간 레포트 (517:18020) */
+
+.page {
+  position: relative;
+}
+
+/* 상단바 ~ 월 선택 20px (피그마 107px - 상단바 88px), 칸 사이 20px */
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 19px 20px calc(24px + env(safe-area-inset-bottom));
+}
+
+/* 탭 + 탭 내용 */
+.tabSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}

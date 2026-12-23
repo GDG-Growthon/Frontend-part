@@ -1,0 +1,34 @@
+/* 피그마 어휘 카드: 테두리만 조금 더 진한 파랑 */
+.card {
+  border-color: var(--blue-light-hover);
+}
+
+.chips {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 6px 12px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background-color: var(--info-background);
+}
+
+.rank {
+  font: var(--t8-600);
+  color: var(--violet-normal);
+}
+
+.word {
+  font: var(--t8-600);
+  color: var(--gray-dark);
+}
+
+.count {
+  font: var(--t9-600);
+  color: var(--blue-normal);
+}

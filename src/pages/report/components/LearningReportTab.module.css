@@ -1,0 +1,204 @@
+/* 피그마 월간 레포트 / 오늘의 문장 (517:18106) */
+
+/* 학습 횟수 카드 */
+.statTitle {
+  padding: 0 11px;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.statValue {
+  font: var(--t3-head2);
+}
+
+.blue {
+  color: var(--blue-normal);
+}
+
+.violet {
+  color: var(--violet-normal);
+}
+
+.statUnit {
+  font: var(--t7-400);
+  color: var(--gray-dark);
+}
+
+.statLabel {
+  font: var(--t8-500);
+  color: var(--gray-normal);
+  line-height: 27px;
+}
+
+.divider {
+  width: 1px;
+  height: 42px;
+  margin: 0 5px;
+  background-color: var(--info-line);
+}
+
+/* 핵심 요약 */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sectionTitle {
+  font: var(--t7-600);
+  color: var(--gray-dark);
+}
+
+.chip {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  padding: 4.5px 10px;
+  border-radius: 16px;
+  font: var(--t9-600);
+  color: var(--gray-dark);
+}
+
+.chip.improve {
+  background-color: var(--warning-background);
+}
+
+.chip.good {
+  background-color: var(--success-background);
+}
+
+.chip.neutral {
+  background-color: var(--info-background);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-left: 8px;
+}
+
+.cardTitle {
+  font: var(--t7-600);
+  color: var(--gray-dark);
+}
+
+/* 칩 없이 제목만 있는 카드 (단계별 비율 분포) */
+.plainTitle {
+  padding-left: 8px;
+}
+
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font: var(--t9-600);
+  white-space: nowrap;
+}
+
+.count {
+  color: var(--info-text);
+}
+
+/* 막대: 회색 바탕 위에 채운 비율 */
+.bar {
+  height: 13px;
+  border-radius: 10.32px;
+  background-color: var(--info-line);
+  overflow: hidden;
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  border-radius: 10.32px;
+}
+
+.barFill.improve {
+  background-color: var(--warning-line);
+}
+
+.barFill.good {
+  background-color: var(--success-line);
+}
+
+.barFill.convert {
+  background-color: var(--blue-normal);
+}
+
+/* 단계별 비율 분포 */
+.ratioList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 12px;
+}
+
+.ratioRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ratioHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stepChip {
+  padding: 3px 10px;
+  border-radius: 100px;
+  background-color: var(--blue-light-hover);
+  font: var(--t8-600);
+  color: var(--blue-normal);
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font: var(--t9-500);
+  color: var(--info-text);
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.dotGood {
+  background-color: var(--success-line);
+}
+
+.dotImprove {
+  margin-left: 2px;
+  background-color: var(--warning-line);
+}
+
+/* 노랑(개선할 점) 바탕 위에 초록(잘한 점) 비율 */
+.ratioBar {
+  height: 13px;
+  border-radius: 10.32px;
+  background-color: var(--warning-line);
+  overflow: hidden;
+}
+
+.ratioGood {
+  display: block;
+  height: 100%;
+  background-color: var(--success-line);
+}

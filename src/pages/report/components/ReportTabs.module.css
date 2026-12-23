@@ -1,0 +1,24 @@
+/* 피그마 월간 레포트 '목록' 탭 */
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--blue-light-active);
+  border-radius: 100px;
+  background-color: var(--white);
+}
+
+.tab {
+  flex: 1;
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: 40px;
+  font: var(--t7-700);
+  color: var(--blue-dark);
+}
+
+.selected {
+  border-color: var(--blue-light-active);
+  background-color: var(--blue-light);
+}

@@ -1,0 +1,13 @@
+.good {
+  color: var(--success-text);
+}
+
+.improve {
+  color: var(--warning-text);
+}
+
+.convert {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}

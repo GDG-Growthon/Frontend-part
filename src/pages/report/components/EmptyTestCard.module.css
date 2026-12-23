@@ -1,0 +1,48 @@
+/* 탭 ~ 카드 32px (다른 탭 내용은 20px이라 12px 더) */
+.card {
+  align-items: center;
+  gap: 24px;
+  margin-top: 12px;
+  padding: 14px;
+  text-align: center;
+}
+
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  font: var(--t3-head2);
+  color: var(--gray-normal);
+}
+
+.description {
+  font: var(--t9-500);
+  color: var(--gray-light-active);
+}
+
+.criteria {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 13px;
+  background-color: var(--info-background);
+  text-align: left;
+}
+
+.criteriaTitle {
+  font: var(--t9-600);
+  color: var(--gray-lighter);
+}
+
+.criteriaBody {
+  font: var(--t9-600);
+  color: var(--gray-normal);
+}
+
+.criteriaBody strong {
+  color: var(--gray-dark);
+}

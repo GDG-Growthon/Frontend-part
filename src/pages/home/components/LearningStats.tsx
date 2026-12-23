@@ -12,7 +12,7 @@ interface LearningStatsProps {
   streak: number;
 }
 
-// 홈 'OO님의 학습 현황' (더보기 → 학습기록 탭)
+// 홈 'OO님의 학습 현황' (더보기 → 월간 레포트)
 export default function LearningStats({ nickname, topWord, completedCount, streak }: LearningStatsProps) {
   return (
     <section className={styles.section}>
@@ -21,7 +21,7 @@ export default function LearningStats({ nickname, topWord, completedCount, strea
           <img src={calendarIcon} alt="" width={24} height={24} />
           <h2 className={styles.title}>{nickname}님의 학습 현황</h2>
         </div>
-        <Link to="/history" className={styles.more}>
+        <Link to="/report" className={styles.more}>
           더보기
           <Icon src={chevronIcon} size={15} color={colors.blue.normal} />
         </Link>
