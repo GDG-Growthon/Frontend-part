@@ -1,46 +1,36 @@
 import Button from '../../../components/common/Button';
 import FeedbackList from '../../../components/common/FeedbackList';
-import TextiBubble, { TextiBubbleLines, type BubbleLine } from '../../../components/common/TextiBubble';
+import TextiBubble, { TextiBubbleLines } from '../../../components/common/TextiBubble';
 import type { StepFeedback } from '../../../types/learning';
+import { buildCompareSummary, buildGoodRatioSummary, buildLearningSummary } from '../../../utils/feedbackSummary';
 import styles from './FeedbackResult.module.css';
 
 interface FeedbackResultProps {
   feedbacks: StepFeedback[];
+  previousFeedbacks: StepFeedback[] | null; // 주간 테스트만: 처음 학습 결과 (있으면 비교 말풍선)
   onGoHome: () => void;
 }
 
-const stepsText = (steps: number[]) => `STEP ${steps.join(', ')}`;
-
-// 맨 위 말풍선 문구: 배지 결과로 만들어요 (전부 잘했거나 전부 보완 필요일 때 문구는 임시)
-function buildSummary(feedbacks: StepFeedback[]): BubbleLine[] {
-  const improve = feedbacks.filter((f) => f.status === 'NEEDS_IMPROVEMENT').map((f) => f.step);
-  const good = feedbacks.filter((f) => f.status === 'GOOD').map((f) => f.step);
-
-  if (improve.length > 0 && good.length > 0) {
-    return [
-      [{ text: '오늘은 ' }, { text: stepsText(improve), strong: true }, { text: '에서 보완이 필요한 부분을 찾았어요!' }],
-      [{ text: stepsText(good), strong: true }, { text: '에서 잘한 점도 같이 보아요!' }],
-    ];
-  }
-  if (improve.length === 0) {
-    return [[{ text: '오늘은 ' }, { text: '모든 STEP', strong: true }, { text: '을 잘 해냈어요!' }], [{ text: '잘한 점을 하나씩 같이 보아요!' }]];
-  }
-  return [
-    [{ text: '오늘은 ' }, { text: stepsText(improve), strong: true }, { text: '에서 보완이 필요한 부분을 찾았어요!' }],
-    [{ text: '하나씩 같이 살펴보며 다듬어 보아요!' }],
-  ];
-}
-
-// 학습 완료 화면 (피그마 '학습완료' 366:10250)
-export default function FeedbackResult({ feedbacks, onGoHome }: FeedbackResultProps) {
+// 학습·테스트 완료 화면 (피그마 '학습완료' 366:10250, 주간 테스트 학습완료 429:13589)
+// 주간 테스트는 위 말풍선이 처음 학습과 비교한 문구이고, 카드 아래에 확성기 텍티 말풍선이 하나 더 있어요.
+export default function FeedbackResult({ feedbacks, previousFeedbacks, onGoHome }: FeedbackResultProps) {
   return (
     <>
       <div className={styles.content}>
         {/* 텍티 + 말풍선 */}
         <TextiBubble>
-          <TextiBubbleLines lines={buildSummary(feedbacks)} />
+          <TextiBubbleLines
+            lines={previousFeedbacks ? buildCompareSummary(feedbacks, previousFeedbacks) : buildLearningSummary(feedbacks)}
+          />
         </TextiBubble>
         <FeedbackList feedbacks={feedbacks} />
+        {previousFeedbacks && (
+          <div className={styles.ratioBubble}>
+            <TextiBubble character="megaphone">
+              <TextiBubbleLines lines={buildGoodRatioSummary(feedbacks, previousFeedbacks)} />
+            </TextiBubble>
+          </div>
+        )}
       </div>
 
       {/* 아래 완료 문구 + 홈으로 */}

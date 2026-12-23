@@ -1,15 +1,9 @@
 import { useState } from 'react';
 import doubleChevronIcon from '../../assets/icons/ic-double-chevron-down.svg';
 import type { FeedbackStatus, StepFeedback } from '../../types/learning';
+import { FEEDBACK_STEP_TITLES } from '../../utils/feedbackSummary';
 import * as S from './FeedbackCard.styles';
 
-// 카드 제목 (실제 STEP 화면 제목과 같게)
-const FEEDBACK_STEP_TITLES: Record<StepFeedback['step'], string> = {
-  2: '스스로 질문하고 답하기',
-  3: '직접 설명해보기',
-  4: '생각 구조화하기',
-  5: '내 생각 표현하기',
-};
 
 const STATUS_LABELS: Record<FeedbackStatus, string> = {
   GOOD: '잘한 점',

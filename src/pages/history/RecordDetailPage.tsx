@@ -3,17 +3,17 @@ import { Navigate, useNavigate, useParams } from 'react-router';
 import { mockFetchRecordDetail } from '../../api/mocks/history';
 import FeedbackList from '../../components/common/FeedbackList';
 import NoticeModal from '../../components/common/NoticeModal';
+import QuoteSentenceCard from '../../components/common/QuoteSentenceCard';
 import Skeleton from '../../components/common/Skeleton';
 import TextiBubble, { TextiBubbleLines } from '../../components/common/TextiBubble';
 import CircleBackground from '../../components/layout/CircleBackground';
-import Header, { HeaderBackButton } from '../../components/layout/Header';
+import Header, { HeaderBackButton, HeaderBrandTitle } from '../../components/layout/Header';
 import { useAsyncData } from '../../hooks/useAsyncData';
 import type { RecordDetail, RecordType } from '../../types/history';
+import { buildCompareSummary, buildGoodRatioSummary } from '../../utils/feedbackSummary';
 import DetailTabs, { type DetailTab } from './components/DetailTabs';
-import RecordSentenceCard from './components/RecordSentenceCard';
 import WrittenAnswerList from './components/WrittenAnswerList';
 import { toRecordType } from './recordPaths';
-import { buildCompareSummary, buildGoodRatioSummary } from './testSummary';
 import styles from './RecordDetailPage.module.css';
 
 // 문장 카드 제목 (와이어프레임 기준, 12-22 사용자 확정)
@@ -46,13 +46,8 @@ function RecordDetailView({ type, recordId }: { type: RecordType; recordId: numb
       <CircleBackground />
       <Header
         left={<HeaderBackButton onClick={() => navigate('/history')} />}
-        center={
-          <h1 className={styles.title}>
-            {/* 학습은 Learning History, 테스트는 Test History (와이어프레임 기준) */}
-            <span className={styles.titleKind}>{type === 'LEARNING' ? 'Learning' : 'Test'}</span>
-            <span className={styles.titleHistory}>History</span>
-          </h1>
-        }
+        // 학습은 Learning History, 테스트는 Test History (와이어프레임 기준)
+        center={<HeaderBrandTitle accent={type === 'LEARNING' ? 'Learning' : 'Test'} main="History" />}
         below={
           // 탭도 상단바와 함께 위에 고정돼서, 길게 스크롤해도 바로 바꿀 수 있어요
           <div className={styles.tabsArea}>
@@ -87,7 +82,7 @@ function FeedbackTab({ record }: { record: RecordDetail }) {
 
   return (
     <div className={`${styles.tabBody} ${isTest ? styles.withCard : ''}`}>
-      {isTest && <RecordSentenceCard label={getSentenceLabel(record)} sentence={sentence} />}
+      {isTest && <QuoteSentenceCard label={getSentenceLabel(record)} sentence={sentence} />}
 
       <div className={styles.feedbackArea}>
         <TextiBubble>
@@ -121,7 +116,7 @@ function FeedbackTab({ record }: { record: RecordDetail }) {
 function AnswersTab({ record }: { record: RecordDetail }) {
   return (
     <div className={`${styles.tabBody} ${styles.withCard} ${styles.answersBody}`}>
-      <RecordSentenceCard label={getSentenceLabel(record)} sentence={record.sentence} />
+      <QuoteSentenceCard label={getSentenceLabel(record)} sentence={record.sentence} />
       <WrittenAnswerList answers={record.answers} />
     </div>
   );

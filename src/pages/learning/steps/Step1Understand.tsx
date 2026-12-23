@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
 import Button from '../../../components/common/Button';
 import SpeechBubble from '../../../components/common/SpeechBubble';
 import StepTitle from '../../../components/common/StepTitle';
 import TextArea from '../../../components/common/TextArea';
 import TipBox from '../../../components/common/TipBox';
-import { mockLearning } from '../../../api/mocks/learning';
+import { useLearningFlow } from '../../../hooks/useLearningFlow';
 import { useLearningStore } from '../../../stores/learningStore';
 import { getVisibleMessage, validateInput } from '../../../utils/validateInput';
 import { INPUT_RULES } from '../inputRules';
@@ -13,9 +12,9 @@ import SentenceCard from '../components/SentenceCard';
 import StepFooter from '../components/StepFooter';
 import styles from './Step.module.css';
 
-// STEP 1 주제 이해하기: 오늘의 문장을 내 말로 풀어 쓰기
+// STEP 1 주제 이해하기: 오늘의 문장(테스트 문장)을 내 말로 풀어 쓰기
 export default function Step1Understand() {
-  const navigate = useNavigate();
+  const { sentence, sentenceLabel, showTips, goToStep } = useLearningFlow();
   const savedThought = useLearningStore((state) => state.step1Thought);
   const setStep1Thought = useLearningStore((state) => state.setStep1Thought);
   const [thought, setThought] = useState(savedThought);
@@ -25,7 +24,7 @@ export default function Step1Understand() {
 
   const handleNext = () => {
     setStep1Thought(thought.trim());
-    navigate('/learning/2');
+    goToStep(2);
   };
 
   return (
@@ -34,7 +33,7 @@ export default function Step1Understand() {
         <StepTitle step={1} title="주제 이해하기" />
 
         <div className={styles.sentenceArea}>
-          <SentenceCard sentence={mockLearning.sentence} />
+          <SentenceCard label={sentenceLabel} sentence={sentence} />
           <SpeechBubble>이 문장을 초등학생도 이해할 수 있도록 자신의 언어로 쉽게 풀어보세요!</SpeechBubble>
         </div>
 
@@ -54,7 +53,8 @@ export default function Step1Understand() {
           />
         </div>
 
-        <TipBox>{'어려운 단어를 사용하지 않아도 돼요!\n친구에게 말하듯 편하게 써보세요.'}</TipBox>
+        {/* 월간 테스트는 작성 TIP 없음 */}
+        {showTips && <TipBox>{'어려운 단어를 사용하지 않아도 돼요!\n친구에게 말하듯 편하게 써보세요.'}</TipBox>}
       </div>
 
       <StepFooter>

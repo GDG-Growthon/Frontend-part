@@ -1,4 +1,4 @@
-import type { StepFeedback } from '../../types/learning';
+import type { LearningMode, StepFeedback } from '../../types/learning';
 
 // 오늘의 문장 학습 임시 데이터
 // TODO(API 연동): 백엔드 API 명세가 나오면 api/ 아래 요청 함수로 교체해요.
@@ -8,6 +8,10 @@ export const mockLearning = {
   streak: 3, // 연속 학습 일수
   sentence: '실패는 성공의 어머니다.', // 오늘의 문장
 };
+
+// 주간·월간 테스트 문장: 주간 = 이번 주 학습 중 '보완 필요'가 많았던 문장, 월간 = 이번 달 문장
+// TODO(API 연동): 테스트 API가 생기면 서버에서 받아요.
+export const MOCK_TEST_SENTENCE = '실패는 성공의 어머니다.';
 
 // STEP 2 시스템(템플릿) 질문 3개 (문구는 피그마 디자인 기준)
 export interface SystemQuestion {
@@ -75,8 +79,34 @@ export const MOCK_FEEDBACK: StepFeedback[] = [
   },
 ];
 
-export async function mockRequestFeedback(attempt: number): Promise<StepFeedback[]> {
+// 확인용: 주간 테스트 결과 경우 바꿔 보기 (완료 화면 비교 말풍선 문구가 달라져요)
+// ALL_IMPROVED 보완했던 STEP 모두 해냄 / SOME_IMPROVED 하나만 / NONE_IMPROVED 하나도 못 함 / SOME_LOST 잘했던 STEP 하나를 놓침
+type MockWeeklyResult = 'ALL_IMPROVED' | 'SOME_IMPROVED' | 'NONE_IMPROVED' | 'SOME_LOST';
+export const MOCK_WEEKLY_RESULT: MockWeeklyResult = 'ALL_IMPROVED';
+
+// 주간 테스트에서 '개선할 점'이 나오는 STEP (같은 문장을 처음 학습했을 땐 STEP 3, 5가 보완 필요였다고 가정)
+const WEEKLY_NEEDS: Record<MockWeeklyResult, StepFeedback['step'][]> = {
+  ALL_IMPROVED: [],
+  SOME_IMPROVED: [5],
+  NONE_IMPROVED: [3, 5],
+  SOME_LOST: [4],
+};
+
+export interface FeedbackResponse {
+  feedbacks: StepFeedback[];
+  previousFeedbacks: StepFeedback[] | null; // 주간 테스트만: 같은 문장을 처음 학습했을 때 결과 (비교 말풍선용)
+}
+
+// 오늘의 학습·주간/월간 테스트 공통
+export async function mockRequestFeedback(mode: LearningMode, attempt: number): Promise<FeedbackResponse> {
   await new Promise((resolve) => setTimeout(resolve, 3000));
   if (attempt <= MOCK_FEEDBACK_FAIL_TIMES) throw new Error('AI 피드백 실패 (가짜)');
-  return MOCK_FEEDBACK;
+  if (mode !== 'WEEKLY_TEST') return { feedbacks: MOCK_FEEDBACK, previousFeedbacks: null };
+
+  const needs = WEEKLY_NEEDS[MOCK_WEEKLY_RESULT];
+  const feedbacks = MOCK_FEEDBACK.map((feedback) => ({
+    ...feedback,
+    status: needs.includes(feedback.step) ? ('NEEDS_IMPROVEMENT' as const) : ('GOOD' as const),
+  }));
+  return { feedbacks, previousFeedbacks: MOCK_FEEDBACK };
 }

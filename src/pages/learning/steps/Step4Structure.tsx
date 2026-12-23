@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
 import Button from '../../../components/common/Button';
 import SpeechBubble from '../../../components/common/SpeechBubble';
 import StepTitle from '../../../components/common/StepTitle';
 import TextArea from '../../../components/common/TextArea';
+import { useLearningFlow } from '../../../hooks/useLearningFlow';
 import { useLearningStore, type Step4Answers } from '../../../stores/learningStore';
 import { getVisibleMessage, validateInput } from '../../../utils/validateInput';
 import { INPUT_RULES } from '../inputRules';
@@ -22,12 +22,24 @@ const FIELDS: { key: FieldKey; label: string; placeholder: string }[] = [
 
 const EMPTY = { claim: '', reason: '', example: '' };
 
+// 월간 테스트: 템플릿 없이 한 칸 (와이어프레임 '월간 테스트' 학습4)
+const FREE_FIELD = {
+  label: '1. 주장, 이유, 사례 작성하기',
+  placeholder: '핵심 주장, 이유, 사례를 스스로 정리해서 적어 보아요.',
+};
+
 /**
  * STEP 4 생각 구조화하기
  * - 핵심 주장, 이유, 사례 3칸을 모두 채워야 다음 단계로 갈 수 있어요. (칸마다 20~200자)
+ * - 월간 테스트는 템플릿 없이 한 칸에 다 써요. (60~600자, 임시)
  */
 export default function Step4Structure() {
-  const navigate = useNavigate();
+  const { freeStructure } = useLearningFlow();
+  return freeStructure ? <Step4Free /> : <Step4Template />;
+}
+
+function Step4Template() {
+  const { goToStep } = useLearningFlow();
   const setStep4 = useLearningStore((state) => state.setStep4);
 
   const [answers, setAnswers] = useState<Step4Answers>(EMPTY);
@@ -47,20 +59,13 @@ export default function Step4Structure() {
       reason: answers.reason.trim(),
       example: answers.example.trim(),
     });
-    navigate('/learning/5');
+    goToStep(5);
   };
 
   return (
     <>
       <div className={stepStyles.content}>
-        <StepTitle step={4} title="생각 구조화하기" />
-
-        <div className={styles.guide}>
-          <SpeechBubble variant="large">지금까지 생각한 내용을 상대방이 이해하기 쉽게 정리해 볼까요?</SpeechBubble>
-          <p className={styles.notice}>
-            *<strong>핵심 주장, 이유, 사례를 각각 작성해 보세요.</strong>
-          </p>
-        </div>
+        <Step4Guide>지금까지 생각한 내용을 상대방이 이해하기 쉽게 정리해 볼까요?</Step4Guide>
 
         <div className={styles.fields}>
           {FIELDS.map(({ key, label, placeholder }) => (
@@ -90,6 +95,68 @@ export default function Step4Structure() {
           다음 단계
         </Button>
       </StepFooter>
+    </>
+  );
+}
+
+function Step4Free() {
+  const { goToStep } = useLearningFlow();
+  const setStep4 = useLearningStore((state) => state.setStep4);
+  const [text, setText] = useState('');
+  const [touched, setTouched] = useState(false);
+  const check = validateInput(text, INPUT_RULES.step4Free);
+
+  const handleNext = () => {
+    setStep4({ text: text.trim() });
+    goToStep(5);
+  };
+
+  return (
+    <>
+      <div className={stepStyles.content}>
+        <Step4Guide>{'월간 테스트에선 템플릿이 제공되지 않아요!\n스스로 정리해서 한 칸에 작성해 볼까요?'}</Step4Guide>
+
+        <div className={styles.fields}>
+          <div className={stepStyles.field}>
+            <label htmlFor="step4-free" className={styles.label}>
+              {FREE_FIELD.label}
+            </label>
+            <TextArea
+              id="step4-free"
+              height={80}
+              autoHeight
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              onBlur={() => setTouched(true)}
+              placeholder={FREE_FIELD.placeholder}
+              maxLength={INPUT_RULES.step4Free.max}
+              showCount
+              errorMessage={getVisibleMessage(check, touched)}
+            />
+          </div>
+        </div>
+      </div>
+
+      <StepFooter>
+        <Button disabled={!check.isValid} onClick={handleNext}>
+          다음 단계
+        </Button>
+      </StepFooter>
+    </>
+  );
+}
+
+// STEP 제목 + 텍티 말풍선 + '*핵심 주장, 이유, 사례를 각각 작성해 보세요.'
+function Step4Guide({ children }: { children: string }) {
+  return (
+    <>
+      <StepTitle step={4} title="생각 구조화하기" />
+      <div className={styles.guide}>
+        <SpeechBubble variant="large">{children}</SpeechBubble>
+        <p className={styles.notice}>
+          *<strong>핵심 주장, 이유, 사례를 각각 작성해 보세요.</strong>
+        </p>
+      </div>
     </>
   );
 }

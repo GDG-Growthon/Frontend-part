@@ -62,3 +62,21 @@ export const Title = styled.h1`
   ${({ theme }) => theme.typography.T3_Head2};
   color: ${({ theme }) => theme.colors.gray.normalActive};
 `;
+
+// 두 색 제목 (기록 상세 'Learning History', 월간 레포트)
+export const BrandTitle = styled.h1`
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+`;
+
+export const BrandAccent = styled.span`
+  ${({ theme }) => theme.typography.T4_Head3};
+  color: ${({ theme }) => theme.colors.violet.normal};
+`;
+
+export const BrandMain = styled.span`
+  ${({ theme }) => theme.typography.T3_Head2};
+  color: ${({ theme }) => theme.colors.blue.normal};
+`;

@@ -18,7 +18,7 @@ export default function WrittenAnswerList({ answers }: { answers: WrittenAnswers
         <AnswerBox>{step1Thought}</AnswerBox>
       </StepGroup>
 
-      {/* 내 질문을 만든 경우: 직접 쓴 질문 + 선택한 질문 / 못 만든 경우: 선택한 질문 두 개 */}
+      {/* 내 질문을 만든 경우: 직접 쓴 질문 + 선택한 질문 / 못 만든 경우: 선택한 질문 두 개 / 월간 테스트: 직접 쓴 질문 두 개 */}
       <StepGroup step={2} title="질문하고 답하기">
         <Label>
           {step2.isQuestion1Mine ? '직접 쓴 ' : '선택한 '}
@@ -27,7 +27,8 @@ export default function WrittenAnswerList({ answers }: { answers: WrittenAnswers
         <AnswerBox>{step2.question1}</AnswerBox>
         <AnswerBox>{step2.answer1}</AnswerBox>
         <Label>
-          선택한 <Q />과 <A />
+          {step2.isQuestion2Mine ? '직접 쓴 ' : '선택한 '}
+          <Q />과 <A />
         </Label>
         <AnswerBox>{step2.question2}</AnswerBox>
         <AnswerBox>{step2.answer2}</AnswerBox>
@@ -44,13 +45,20 @@ export default function WrittenAnswerList({ answers }: { answers: WrittenAnswers
         <AnswerBox>{step3.explanation}</AnswerBox>
       </StepGroup>
 
+      {/* 월간 테스트는 템플릿 없이 한 칸 (피그마 월간 테스트 기록 511:14806) */}
       <StepGroup step={4} title="생각 구조화하기">
-        <Label green>주장</Label>
-        <AnswerBox>{step4.claim}</AnswerBox>
-        <Label green>이유</Label>
-        <AnswerBox>{step4.reason}</AnswerBox>
-        <Label green>사례</Label>
-        <AnswerBox>{step4.example}</AnswerBox>
+        {'text' in step4 ? (
+          <AnswerBox>{step4.text}</AnswerBox>
+        ) : (
+          <>
+            <Label green>주장</Label>
+            <AnswerBox>{step4.claim}</AnswerBox>
+            <Label green>이유</Label>
+            <AnswerBox>{step4.reason}</AnswerBox>
+            <Label green>사례</Label>
+            <AnswerBox>{step4.example}</AnswerBox>
+          </>
+        )}
       </StepGroup>
 
       <StepGroup step={5} title="내 생각 표현하기" chip={STEP5_MODE_LABELS[step5.mode]}>

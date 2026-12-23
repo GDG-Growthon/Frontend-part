@@ -17,6 +17,7 @@ import Header, { HeaderBackButton, HeaderTitle, HeaderWordmark } from '../../com
 import ProfileImage from '../../components/common/ProfileImage';
 import StartButton from '../../components/common/StartButton';
 import FeedbackList from '../../components/common/FeedbackList';
+import QuoteSentenceCard from '../../components/common/QuoteSentenceCard';
 import TextiBubble, { TextiBubbleLines } from '../../components/common/TextiBubble';
 import { MOCK_FEEDBACK } from '../../api/mocks/learning';
 import { colors, typography, textStyleVarName, type TextStyleName } from '../../styles/theme';
@@ -339,6 +340,18 @@ export default function ComponentsPage() {
             ]}
           />
         </TextiBubble>
+        <TextiBubble character="megaphone">
+          <TextiBubbleLines
+            lines={[
+              [{ text: '기존 학습보다 ' }, { text: '‘잘한 점’', strong: true, success: true }, { text: '이 2 단계 늘었어요!' }],
+              [{ text: '이번 테스트에선 ' }, { text: '‘잘한 점’', strong: true, success: true }, { text: ' 비율은 ' }, { text: '75%', strong: true, success: true }, { text: '에요.' }],
+            ]}
+          />
+        </TextiBubble>
+      </Section>
+
+      <Section title="QuoteSentenceCard (기록 상세·월간 레포트 문장 카드)" file="components/common/QuoteSentenceCard.tsx">
+        <QuoteSentenceCard label="12월 문장" sentence="실패는 성공의 어머니다." />
       </Section>
 
       <Section title="FeedbackList (기준 안내 + FeedbackCard)" file="components/common/FeedbackList.tsx">

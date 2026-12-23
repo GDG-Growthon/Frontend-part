@@ -40,6 +40,16 @@ export function HeaderWordmark() {
   return <S.Wordmark src={wordmark} alt="textalk" />;
 }
 
+// 가운데 두 색 제목: 보라 + 파랑 (예: Learning History, 월간 레포트)
+export function HeaderBrandTitle({ accent, main }: { accent: string; main: string }) {
+  return (
+    <S.BrandTitle>
+      <S.BrandAccent>{accent}</S.BrandAccent>
+      <S.BrandMain>{main}</S.BrandMain>
+    </S.BrandTitle>
+  );
+}
+
 // 가운데 글자 제목 (예: 알림)
 export function HeaderTitle({ children }: { children: ReactNode }) {
   return <S.Title>{children}</S.Title>;

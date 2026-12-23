@@ -18,7 +18,6 @@ import MyPage from './pages/mypage/MyPage';
 import ProfileEditPage from './pages/mypage/ProfileEditPage';
 import LearningStepPage from './pages/learning/LearningStepPage';
 import LearningFeedbackPage from './pages/learning/LearningFeedbackPage';
-import TestStepPage from './pages/test/TestStepPage';
 import ReportPage from './pages/report/ReportPage';
 import NotificationsPage from './pages/notifications/NotificationsPage';
 import NotFoundPage from './pages/not-found/NotFoundPage';
@@ -43,12 +42,20 @@ export default function App() {
 
         {/* 학습, 테스트 등 (로그인해야 들어갈 수 있어요) */}
         <Route element={<RequireAuth />}>
-          {/* 학습 STEP 1~5와 피드백 화면: 상단바·진행률·종료 모달을 LearningLayout이 감싸요 */}
-          <Route element={<LearningLayout />}>
+          {/* 학습·테스트 STEP 1~5와 피드백 화면: 상단바·진행률·종료 모달을 LearningLayout이 감싸요 */}
+          {/* 주간·월간 테스트도 같은 화면을 쓰고, 다른 부분은 hooks/useLearningFlow 에서 mode별로 정해요 */}
+          <Route element={<LearningLayout mode="LEARNING" />}>
             <Route path="/learning/feedback" element={<LearningFeedbackPage />} />
             <Route path="/learning/:step" element={<LearningStepPage />} />
           </Route>
-          <Route path="/test/:type/:step" element={<TestStepPage />} />
+          <Route element={<LearningLayout mode="WEEKLY_TEST" />}>
+            <Route path="/test/weekly/feedback" element={<LearningFeedbackPage />} />
+            <Route path="/test/weekly/:step" element={<LearningStepPage />} />
+          </Route>
+          <Route element={<LearningLayout mode="MONTHLY_TEST" />}>
+            <Route path="/test/monthly/feedback" element={<LearningFeedbackPage />} />
+            <Route path="/test/monthly/:step" element={<LearningStepPage />} />
+          </Route>
           <Route path="/report" element={<ReportPage />} />
           <Route path="/notifications" element={<NotificationsPage />} />
         </Route>

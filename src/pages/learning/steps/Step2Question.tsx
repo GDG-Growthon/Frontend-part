@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router';
 import Button from '../../../components/common/Button';
 import SpeechBubble from '../../../components/common/SpeechBubble';
 import StepTitle from '../../../components/common/StepTitle';
 import TextArea from '../../../components/common/TextArea';
 import { SYSTEM_QUESTIONS, type SystemQuestion } from '../../../api/mocks/learning';
+import { useLearningFlow } from '../../../hooks/useLearningFlow';
 import { useLearningStore } from '../../../stores/learningStore';
 import { getVisibleMessage, validateInput } from '../../../utils/validateInput';
 import { INPUT_RULES } from '../inputRules';
@@ -25,20 +25,22 @@ const AUTO_OPEN_SHEET_DELAY_MS = 1000;
  * - 질문 1: 직접 쓰거나 "질문 보기"에서 고름 (고르면 수정 불가)
  * - 질문 2: "질문 보기"에서 고름 (질문 1로 고른 질문은 비활성화)
  * - 칸을 다 쓰고 칸 밖을 누르면 다음 말풍선과 칸이 나타나요.
+ * - 월간 테스트: '질문 보기' 없이 질문 2개를 모두 직접 만들어요. (와이어프레임 '월간 테스트' 학습2)
  */
 export default function Step2Question() {
-  const navigate = useNavigate();
+  const { canPickQuestion, goToStep } = useLearningFlow();
   const setStep2 = useLearningStore((state) => state.setStep2);
 
   const [myQuestion, setMyQuestion] = useState(''); // 질문 1을 직접 쓸 때
   const [pickedQuestion1, setPickedQuestion1] = useState<SystemQuestion | null>(null); // 질문 1을 고를 때
   const [answer1, setAnswer1] = useState('');
   const [question2, setQuestion2] = useState<SystemQuestion | null>(null);
+  const [myQuestion2, setMyQuestion2] = useState(''); // 월간 테스트: 질문 2도 직접
   const [answer2, setAnswer2] = useState('');
   const [shownUntil, setShownUntil] = useState<Section>(1); // 어디까지 보여줄지
   const [sheetOpen, setSheetOpen] = useState(false);
   // 칸 밖을 한 번이라도 누른 입력칸 (글자 수 부족 안내는 그 뒤에만 보여줘요)
-  const [touched, setTouched] = useState({ myQuestion: false, answer1: false, answer2: false });
+  const [touched, setTouched] = useState({ myQuestion: false, answer1: false, myQuestion2: false, answer2: false });
   const markTouched = (field: keyof typeof touched) => setTouched((prev) => ({ ...prev, [field]: true }));
 
   const latestSectionRef = useRef<HTMLDivElement>(null); // 가장 최근에 나타난 구역
@@ -47,10 +49,12 @@ export default function Step2Question() {
   const isQuestion1Picked = pickedQuestion1 !== null;
   const myQuestionCheck = validateInput(myQuestion, INPUT_RULES.step2Question);
   const answer1Check = validateInput(answer1, INPUT_RULES.step2Answer);
+  const myQuestion2Check = validateInput(myQuestion2, INPUT_RULES.step2Question);
   const answer2Check = validateInput(answer2, INPUT_RULES.step2Answer);
 
   const isQuestion1Done = isQuestion1Picked || myQuestionCheck.isValid;
-  const canGoNext = isQuestion1Done && answer1Check.isValid && question2 !== null && answer2Check.isValid;
+  const isQuestion2Done = canPickQuestion ? question2 !== null : myQuestion2Check.isValid;
+  const canGoNext = isQuestion1Done && answer1Check.isValid && isQuestion2Done && answer2Check.isValid;
 
   // 새 구역이 나타나면 그 위치로 부드럽게 스크롤
   useEffect(() => {
@@ -61,7 +65,7 @@ export default function Step2Question() {
   // 질문 2 구역이 나타나면 잠시 뒤 바텀시트를 자동으로 띄워요 (처음 한 번만)
   // '질문 보기'를 눌러서 이미 열렸거나, 한 번 열었다 닫았으면 다시 띄우지 않아요.
   useEffect(() => {
-    if (shownUntil !== 3) return;
+    if (!canPickQuestion || shownUntil !== 3) return;
     if (sheetOpen) {
       sheetEverOpenedRef.current = true;
       return;
@@ -69,7 +73,7 @@ export default function Step2Question() {
     if (sheetEverOpenedRef.current) return;
     const timerId = window.setTimeout(() => setSheetOpen(true), AUTO_OPEN_SHEET_DELAY_MS);
     return () => window.clearTimeout(timerId);
-  }, [shownUntil, sheetOpen]);
+  }, [canPickQuestion, shownUntil, sheetOpen]);
 
   // 다음 구역 보여주기 (이미 보이면 그대로)
   const showSection = (section: Section) => setShownUntil((prev) => (section > prev ? section : prev));
@@ -96,15 +100,17 @@ export default function Step2Question() {
   };
 
   const handleNext = () => {
-    if (!question2) return;
+    const question2Text = canPickQuestion ? question2?.text : myQuestion2.trim();
+    if (!question2Text) return;
     setStep2({
       question1: isQuestion1Picked ? pickedQuestion1.text : myQuestion.trim(),
       isQuestion1Mine: !isQuestion1Picked,
       answer1: answer1.trim(),
-      question2: question2.text,
+      question2: question2Text,
+      isQuestion2Mine: !canPickQuestion,
       answer2: answer2.trim(),
     });
-    navigate('/learning/3');
+    goToStep(3);
   };
 
   return (
@@ -116,7 +122,9 @@ export default function Step2Question() {
           {/* 1. 질문 1 */}
           <div className={styles.questionSection}>
             <SpeechBubble variant="wide">
-              {'이번엔 자신의 생각에 스스로 질문해보세요.\n질문이 떠오르지 않는다면, 질문 보기에서 선택해 보아요!'}
+              {canPickQuestion
+                ? '이번엔 자신의 생각에 스스로 질문해보세요.\n질문이 떠오르지 않는다면, 질문 보기에서 선택해 보아요!'
+                : '이번엔 자신의 생각에 스스로 질문해보세요.\n월간 테스트에선 질문을 선택할 수 없어요!'}
             </SpeechBubble>
             <div className={stepStyles.field}>
               {isQuestion1Picked ? (
@@ -176,7 +184,7 @@ export default function Step2Question() {
           )}
 
           {/* 3. 질문 2 고르기 */}
-          {shownUntil >= 3 && (
+          {shownUntil >= 3 && canPickQuestion && (
             <div ref={shownUntil === 3 ? latestSectionRef : undefined} className={`${styles.questionSection} ${stepStyles.appear}`}>
               <SpeechBubble variant="wide">
                 그럼 이제 다른 질문 중에 답할 수 있을 거 같은 질문 하나를 골라볼까요?
@@ -192,6 +200,35 @@ export default function Step2Question() {
                     질문 보기에서 질문을 골라 보아요.
                   </button>
                 )}
+              </div>
+            </div>
+          )}
+
+          {/* 3. 질문 2 직접 만들기 (월간 테스트) */}
+          {shownUntil >= 3 && !canPickQuestion && (
+            <div ref={shownUntil === 3 ? latestSectionRef : undefined} className={`${styles.questionSection} ${stepStyles.appear}`}>
+              <SpeechBubble variant="wide">
+                {'월간 테스트에선 두 번째 질문도 자신이 만들어야 해요!\n다시 한 번 만들어 볼까요?'}
+              </SpeechBubble>
+              <div className={stepStyles.field}>
+                <label htmlFor="step2-my-question2" className={stepStyles.fieldLabel}>
+                  나의 질문
+                </label>
+                <TextArea
+                  id="step2-my-question2"
+                  height={47}
+                  autoHeight
+                  value={myQuestion2}
+                  onChange={(e) => setMyQuestion2(e.target.value)}
+                  onBlur={() => {
+                    markTouched('myQuestion2');
+                    if (myQuestion2Check.isValid) showSection(4);
+                  }}
+                  placeholder="나만의 질문을 하나 더 만들어 보아요."
+                  maxLength={INPUT_RULES.step2Question.max}
+                  showCount
+                  errorMessage={getVisibleMessage(myQuestion2Check, touched.myQuestion2)}
+                />
               </div>
             </div>
           )}
@@ -218,22 +255,24 @@ export default function Step2Question() {
       </div>
 
       <StepFooter>
-        <Button
-          variant="text"
-          className={styles.showQuestionsButton}
-          // 누르는 순간 입력칸이 blur되면서 새 구역이 생겨 버튼 위치가 밀리는 걸 막아요
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={handleOpenSheet}
-        >
-          질문 보기
-        </Button>
+        {canPickQuestion && (
+          <Button
+            variant="text"
+            className={styles.showQuestionsButton}
+            // 누르는 순간 입력칸이 blur되면서 새 구역이 생겨 버튼 위치가 밀리는 걸 막아요
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={handleOpenSheet}
+          >
+            질문 보기
+          </Button>
+        )}
         <Button disabled={!canGoNext} onClick={handleNext}>
           다음 단계
         </Button>
       </StepFooter>
 
       <QuestionBottomSheet
-        open={sheetOpen}
+        open={canPickQuestion && sheetOpen}
         questions={SYSTEM_QUESTIONS}
         disabledIds={sheetTarget === 2 && pickedQuestion1 ? [pickedQuestion1.id] : []}
         selectedId={sheetTarget === 1 ? (pickedQuestion1?.id ?? null) : (question2?.id ?? null)}

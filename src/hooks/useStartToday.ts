@@ -14,6 +14,7 @@ export function useStartToday() {
   };
 
   const startTest = (testType: TestType) => {
+    resetLearning();
     navigate(`/test/${testType === 'WEEKLY' ? 'weekly' : 'monthly'}/1`);
   };
 

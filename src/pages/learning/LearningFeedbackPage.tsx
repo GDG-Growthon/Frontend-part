@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import NoticeModal from '../../components/common/NoticeModal';
-import { mockRequestFeedback } from '../../api/mocks/learning';
+import { mockRequestFeedback, type FeedbackResponse } from '../../api/mocks/learning';
+import { useLearningFlow } from '../../hooks/useLearningFlow';
 import { useLearningStore } from '../../stores/learningStore';
-import type { StepFeedback } from '../../types/learning';
 import FeedbackError from './feedback/FeedbackError';
 import FeedbackLoading from './feedback/FeedbackLoading';
 import FeedbackResult from './feedback/FeedbackResult';
@@ -13,18 +13,19 @@ type Status = 'loading' | 'success' | 'error';
 const MAX_ATTEMPTS = 2; // 처음 요청 1번 + '피드백 다시 불러오기' 1번
 
 /**
- * 학습 완료 (STEP 6 AI 피드백) 화면 /learning/feedback
+ * 학습·테스트 완료 (STEP 6 AI 피드백) 화면 /learning/feedback, /test/weekly/feedback, /test/monthly/feedback
  * STEP 5에서 'AI 피드백 받기'를 누르면 이 화면으로 와서 피드백을 요청해요.
  * 로딩 → 성공이면 결과, 실패면 오류 화면 → 다시 불러오기 1번 → 또 실패하면 홈 이동 모달
  */
 export default function LearningFeedbackPage() {
   const navigate = useNavigate();
+  const { mode } = useLearningFlow();
   const hasAnswers = useLearningStore((state) => state.step5 !== null);
   const resetLearning = useLearningStore((state) => state.reset);
 
   const [status, setStatus] = useState<Status>('loading');
   const [attempt, setAttempt] = useState(1); // 몇 번째 요청인지 (바뀌면 다시 요청)
-  const [feedbacks, setFeedbacks] = useState<StepFeedback[]>([]);
+  const [result, setResult] = useState<FeedbackResponse | null>(null);
   const [homeModalOpen, setHomeModalOpen] = useState(false);
 
   // 피드백 요청 (attempt가 바뀔 때마다)
@@ -32,10 +33,10 @@ export default function LearningFeedbackPage() {
     if (!hasAnswers) return;
     let ignore = false; // 화면을 떠났거나 다시 요청하면 이전 응답은 무시
     // TODO(API 연동): useLearningStore.getState()의 STEP 2~5 답변을 보내요.
-    mockRequestFeedback(attempt)
-      .then((result) => {
+    mockRequestFeedback(mode, attempt)
+      .then((response) => {
         if (ignore) return;
-        setFeedbacks(result);
+        setResult(response);
         setStatus('success');
       })
       .catch(() => {
@@ -46,7 +47,7 @@ export default function LearningFeedbackPage() {
     return () => {
       ignore = true;
     };
-  }, [attempt, hasAnswers]);
+  }, [attempt, hasAnswers, mode]);
 
   const goHome = () => {
     navigate('/home', { replace: true });
@@ -64,7 +65,9 @@ export default function LearningFeedbackPage() {
   return (
     <>
       {status === 'loading' && <FeedbackLoading />}
-      {status === 'success' && <FeedbackResult feedbacks={feedbacks} onGoHome={goHome} />}
+      {status === 'success' && result && (
+        <FeedbackResult feedbacks={result.feedbacks} previousFeedbacks={result.previousFeedbacks} onGoHome={goHome} />
+      )}
       {status === 'error' && <FeedbackError onRetry={handleRetry} />}
 
       <NoticeModal

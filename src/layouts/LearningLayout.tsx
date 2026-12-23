@@ -5,21 +5,32 @@ import StepProgress from '../components/common/StepProgress';
 import CircleBackground from '../components/layout/CircleBackground';
 import LearningHeader from '../components/layout/LearningHeader';
 import { mockLearning } from '../api/mocks/learning';
+import { LearningModeContext, useLearningFlow } from '../hooks/useLearningFlow';
 import { useLearningStore } from '../stores/learningStore';
+import type { LearningMode } from '../types/learning';
 import { scrollAppToTop } from '../utils/scroll';
 import * as S from './LearningLayout.styles';
 
 const LEARNING_TOTAL_STEPS = 5;
 
-// 오늘의 문장 학습 STEP 1~5 + 피드백(학습 완료) 화면 공통 틀
-// 상단바(뒤로가기 + 연속 학습일) + 진행률 + 학습 종료 모달
-// 각 STEP 내용은 <Outlet /> 자리에 들어가요.
-export default function LearningLayout() {
+// 오늘의 문장 학습·주간/월간 테스트 STEP 1~5 + 피드백(완료) 화면 공통 틀
+// 상단바(뒤로가기 + 연속 학습일) + 진행률 + 종료 모달
+// 각 STEP 내용은 <Outlet /> 자리에 들어가요. mode로 학습/주간/월간을 구분해요 (App.tsx).
+export default function LearningLayout({ mode }: { mode: LearningMode }) {
+  return (
+    <LearningModeContext value={mode}>
+      <LearningFrame />
+    </LearningModeContext>
+  );
+}
+
+function LearningFrame() {
   const { step } = useParams();
   const navigate = useNavigate();
+  const { name } = useLearningFlow();
   const resetLearning = useLearningStore((state) => state.reset);
   const [exitModalOpen, setExitModalOpen] = useState(false);
-  const isFinished = step === undefined; // /learning/feedback 처럼 STEP 번호가 없으면 학습을 마친 화면
+  const isFinished = step === undefined; // /learning/feedback 처럼 STEP 번호가 없으면 마친 화면
 
   // STEP이 바뀌면 화면 맨 위부터 보여주기
   useEffect(() => {
@@ -52,9 +63,9 @@ export default function LearningLayout() {
 
       <ConfirmModal
         open={exitModalOpen}
-        title={'학습을 종료하고\n나가시겠습니까?'}
+        title={`${name}을 종료하고\n나가시겠습니까?`}
         description="지금까지 작성한 내용이 사라져요."
-        primaryText="학습 계속하기"
+        primaryText={`${name} 계속하기`}
         secondaryText="나가기"
         onPrimary={() => setExitModalOpen(false)}
         onSecondary={handleExit}

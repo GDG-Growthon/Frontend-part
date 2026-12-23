@@ -63,6 +63,7 @@ const MOCK_ANSWERS: WrittenAnswers = {
     isQuestion1Mine: true, // false로 바꾸면 '선택한 질문과 답변'이 두 번 나와요 (내 질문을 못 만든 경우)
     answer1: '실패한 이유를 돌아보면 같은 실수를 피할 방법을 찾을 수 있기 때문이에요.',
     question2: SYSTEM_QUESTIONS[0].text,
+    isQuestion2Mine: false,
     answer2: '실패 원인을 고치지 않으면 운이 좋아져도 결국 같은 결과가 나올 것 같아서예요.',
   },
   step3: {
@@ -78,6 +79,20 @@ const MOCK_ANSWERS: WrittenAnswers = {
   step5: {
     mode: 'SPEAKING',
     text: '실패는 성공의 어머니라는 말이 있잖아. 근데 실패했다고 무조건 성장하는 건 아닌 것 같아. 예를 들어 시험을 망쳤는데 왜 틀렸는지 확인하지 않으면 다음에도 같은 문제를 틀릴 수 있잖아. 그래서 나는 실패한 뒤에 그 원인을 돌아보고 행동을 바꾸는 게 중요하다고 생각해.',
+  },
+};
+
+// 월간 테스트: 질문 2개 모두 직접, STEP 4는 한 칸
+const MONTHLY_ANSWERS: WrittenAnswers = {
+  ...MOCK_ANSWERS,
+  step2: {
+    ...MOCK_ANSWERS.step2,
+    isQuestion1Mine: true,
+    question2: '실패한 원인을 돌아보지 않으면 어떤 일이 생길까?',
+    isQuestion2Mine: true,
+  },
+  step4: {
+    text: '실패 자체보다는 실패한 이후의 태도가 중요하다고 생각해요. 실패 원인을 돌아보지 않으면 같은 실수를 반복할 수 있기 때문이에요. 예를 들어 시험을 망쳤을 때 틀린 문제를 분석하지 않으면 다음 시험에서도 똑같은 문제를 틀릴 수 있어요.',
   },
 };
 
@@ -99,6 +114,6 @@ export async function mockFetchRecordDetail(type: RecordType, id: number): Promi
     sentence: mockLearning.sentence,
     feedbacks: isWeekly ? ALL_GOOD : MOCK_FEEDBACK,
     previousFeedbacks: isWeekly ? MOCK_FEEDBACK : null,
-    answers: MOCK_ANSWERS,
+    answers: type === 'MONTHLY_TEST' ? MONTHLY_ANSWERS : MOCK_ANSWERS,
   };
 }

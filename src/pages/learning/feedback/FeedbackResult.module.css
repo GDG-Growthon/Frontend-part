@@ -7,6 +7,11 @@
   padding-top: 20px;
 }
 
+/* 주간 테스트: 피드백 카드 ~ 확성기 텍티 말풍선 (피그마 18px + 기본 간격 12px) */
+.ratioBubble {
+  margin-top: 18px;
+}
+
 /* 아래 완료 문구: 피그마 Ellipse 5 (483x283, 위→아래 그라데이션, 21% 투명) 위에 */
 .footer {
   position: relative;

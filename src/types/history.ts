@@ -1,10 +1,10 @@
-import type { Step2Answers, Step4Answers, Step5Answer } from '../stores/learningStore';
+import type { Step2Answers, Step4Answer, Step5Answer } from '../stores/learningStore';
 import type { TestType } from './home';
-import type { StepFeedback } from './learning';
+import type { LearningMode, StepFeedback } from './learning';
 
 // 학습기록 캘린더 데이터 (임시 구조, 백엔드 API가 나오면 맞춰서 수정)
 
-export type RecordType = 'LEARNING' | 'WEEKLY_TEST' | 'MONTHLY_TEST'; // 오늘의 문장 학습 / 주간 테스트 / 월간 테스트
+export type RecordType = LearningMode; // 오늘의 문장 학습 / 주간 테스트 / 월간 테스트
 
 export interface LearningRecord {
   id: number;
@@ -23,7 +23,7 @@ export interface WrittenAnswers {
   step1Thought: string;
   step2: Step2Answers;
   step3: { aiQuestion: string; explanation: string };
-  step4: Step4Answers;
+  step4: Step4Answer;
   step5: Step5Answer;
 }
 

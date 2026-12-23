@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
 import Button from '../../../components/common/Button';
 import SpeechBubble from '../../../components/common/SpeechBubble';
 import StepTitle from '../../../components/common/StepTitle';
@@ -7,6 +6,7 @@ import TextArea from '../../../components/common/TextArea';
 import TipBox from '../../../components/common/TipBox';
 import textiTipLeft from '../../../assets/images/character/texti-tip-left.png';
 import { MOCK_STEP3_QUESTION } from '../../../api/mocks/learning';
+import { useLearningFlow } from '../../../hooks/useLearningFlow';
 import { useLearningStore } from '../../../stores/learningStore';
 import { getVisibleMessage, validateInput } from '../../../utils/validateInput';
 import { INPUT_RULES } from '../inputRules';
@@ -20,7 +20,7 @@ import styles from './Step3Explain.module.css';
  * - TODO(API 연동): 지금은 임시 질문. 나중에 STEP 2 '다음 단계'에서 받은 AI 질문으로 바꿔요.
  */
 export default function Step3Explain() {
-  const navigate = useNavigate();
+  const { showTips, goToStep } = useLearningFlow();
   const setStep3 = useLearningStore((state) => state.setStep3);
 
   const aiQuestion = MOCK_STEP3_QUESTION;
@@ -31,7 +31,7 @@ export default function Step3Explain() {
 
   const handleNext = () => {
     setStep3({ aiQuestion, explanation: explanation.trim() });
-    navigate('/learning/4');
+    goToStep(4);
   };
 
   return (
@@ -62,9 +62,12 @@ export default function Step3Explain() {
             errorMessage={getVisibleMessage(validation, touched)}
           />
 
-          <TipBox variant="think" title="한 번 더 생각해 보기!">
-            {'AI의 질문이 맞는 말이라면 내 생각을 보완해도 좋아요.\n반박할 수 있다면 그 이유를 분명히 적어 보세요.'}
-          </TipBox>
+          {/* 월간 테스트는 TIP 없음 */}
+          {showTips && (
+            <TipBox variant="think" title="한 번 더 생각해 보기!">
+              {'AI의 질문이 맞는 말이라면 내 생각을 보완해도 좋아요.\n반박할 수 있다면 그 이유를 분명히 적어 보세요.'}
+            </TipBox>
+          )}
         </div>
       </div>
 
