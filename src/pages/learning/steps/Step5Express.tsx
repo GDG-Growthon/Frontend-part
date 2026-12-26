@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import Button from '../../../components/common/Button';
+import ErrorModal from '../../../components/common/ErrorModal';
 import NoticeModal from '../../../components/common/NoticeModal';
 import SpeechBubble from '../../../components/common/SpeechBubble';
 import StepTitle from '../../../components/common/StepTitle';
 import TextArea from '../../../components/common/TextArea';
-import { MOCK_STEP5_SITUATION, mockTranscribe } from '../../../api/mocks/learning';
+import { submitStep5, transcribeAudio } from '../../../api/learning';
+import { MOCK_STEP5_SITUATION } from '../../../api/mocks/learning';
 import { useVoiceRecorder } from '../../../hooks/useVoiceRecorder';
 import { useLearningFlow } from '../../../hooks/useLearningFlow';
+import { useStepSubmit } from '../../../hooks/useStepSubmit';
 import { useLearningStore, type ExpressMode } from '../../../stores/learningStore';
 import { getVisibleMessage, validateInput, type ValidationResult } from '../../../utils/validateInput';
 import { INPUT_RULES } from '../inputRules';
@@ -43,18 +46,23 @@ const highlightQuotes = (text: string, className: string) =>
  */
 export default function Step5Express() {
   const { goToFeedback } = useLearningFlow();
+  const saved = useLearningStore((state) => state.step5); // 뒤로 돌아왔을 때 전에 쓴 답변
   const setStep5 = useLearningStore((state) => state.setStep5);
+  const { submitting, errorMessage, clearError, submitStep } = useStepSubmit();
 
-  const [mode, setMode] = useState<ExpressMode>('SPEAKING');
+  const savedWriting = saved?.mode === 'WRITING' ? saved.text : '';
+  const savedSpeech = saved?.mode === 'SPEAKING' ? saved.text : '';
+
+  const [mode, setMode] = useState<ExpressMode>(saved?.mode ?? 'SPEAKING');
 
   // 글쓰기
-  const [writing, setWriting] = useState('');
+  const [writing, setWriting] = useState(savedWriting);
   const [writingTouched, setWritingTouched] = useState(false);
 
   // 말하기
-  const [speechStatus, setSpeechStatus] = useState<SpeechStatus>('idle');
-  const [sttText, setSttText] = useState(''); // 처음 받은 글자 (고쳤는지 비교용)
-  const [speech, setSpeech] = useState(''); // 화면에 보이는(고칠 수 있는) 글자
+  const [speechStatus, setSpeechStatus] = useState<SpeechStatus>(savedSpeech ? 'done' : 'idle');
+  const [sttText, setSttText] = useState(savedSpeech); // 처음 받은 글자 (고쳤는지 비교용)
+  const [speech, setSpeech] = useState(savedSpeech); // 화면에 보이는(고칠 수 있는) 글자
   const [speechTouched, setSpeechTouched] = useState(false);
   const [errorModal, setErrorModal] = useState<ErrorModal>(null);
 
@@ -63,7 +71,7 @@ export default function Step5Express() {
     setSpeechStatus('transcribing');
     for (let attempt = 1; attempt <= STT_MAX_ATTEMPTS; attempt++) {
       try {
-        const text = await mockTranscribe(audio, attempt);
+        const text = await transcribeAudio(audio);
         setErrorModal(null);
         if (text.trim().length === 0) break; // 말소리가 없었음 → 재녹음
         setSttText(text);
@@ -102,8 +110,19 @@ export default function Step5Express() {
   const isBusy = speechStatus === 'recording' || speechStatus === 'transcribing';
 
   const handleSubmit = () => {
-    setStep5({ mode, text: (mode === 'WRITING' ? writing : speech).trim() });
-    goToFeedback(); // 피드백 요청은 피드백 화면에서 해요 (로딩 화면을 보여주려고)
+    const text = (mode === 'WRITING' ? writing : speech).trim();
+    submitStep(
+      (sessionId) =>
+        submitStep5(sessionId, {
+          mode,
+          writing: mode === 'WRITING' ? text : null,
+          speechText: mode === 'SPEAKING' ? text : null,
+        }),
+      () => {
+        setStep5({ mode, text });
+        goToFeedback(); // 피드백 요청은 피드백 화면에서 해요 (로딩 화면을 보여주려고)
+      },
+    );
   };
 
   return (
@@ -116,7 +135,7 @@ export default function Step5Express() {
         />
 
         <div className={styles.body}>
-          <ModeTabs value={mode} onChange={setMode} disabled={isBusy} />
+          <ModeTabs value={mode} onChange={setMode} disabled={isBusy || submitting} />
 
           <div className={styles.situation}>
             <p className={styles.situationLabel}>오늘의 발표 상황</p>
@@ -173,10 +192,12 @@ export default function Step5Express() {
       </div>
 
       <StepFooter>
-        <Button disabled={!canSubmit} onClick={handleSubmit}>
+        <Button disabled={!canSubmit || submitting} onClick={handleSubmit}>
           텍티에게 AI 피드백 받기
         </Button>
       </StepFooter>
+
+      <ErrorModal message={errorMessage} onClose={clearError} />
 
       <NoticeModal open={errorModal === 'retry'} title={'오류가 발생했어요!\n잠시 기다려주세요.'} />
       <NoticeModal

@@ -54,3 +54,14 @@ export interface Step4Request {
   reason: string;
   example: string;
 }
+
+export interface TranscribeResponse {
+  text: string;
+}
+
+// 말하기면 speechText, 글쓰기면 writing에 넣고 나머지는 null
+export interface Step5Request {
+  mode: 'SPEAKING' | 'WRITING';
+  writing: string | null;
+  speechText: string | null;
+}

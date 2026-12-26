@@ -6,7 +6,7 @@ export const MAX_RECORDING_SECONDS = 60; // 기능명세서: 말하기는 60초�
  * 브라우저 마이크로 녹음하는 훅
  * - start(): 마이크 권한을 묻고 녹음 시작 (권한을 거절하면 에러가 나요)
  * - stop(): 녹음 끝내기. 60초가 되면 자동으로 끝나요.
- * - 녹음이 끝나면 onFinish(녹음 파일)를 불러요. 이 파일을 나중에 백엔드 STT API로 보내요.
+ * - 녹음이 끝나면 onFinish(녹음 파일)를 불러요. 이 파일을 백엔드 음성 변환 API로 보내요.
  */
 export function useVoiceRecorder(onFinish: (audio: Blob) => void) {
   const [isRecording, setIsRecording] = useState(false);

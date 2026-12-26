@@ -5,10 +5,12 @@ import type {
   Step2Request,
   Step3Request,
   Step4Request,
+  Step5Request,
+  TranscribeResponse,
 } from '../types/api';
 import { AI_TIMEOUT_MS, apiClient } from './client';
 
-// 오늘의 학습 API (학습 시작 → STEP별 저장)
+// 오늘의 학습 API (학습 시작 → STEP별 저장 → 최종 제출)
 
 const sessionPath = (sessionId: number) => `/api/learning/sessions/${sessionId}`;
 
@@ -43,4 +45,21 @@ export async function saveStep3(sessionId: number, body: Step3Request): Promise<
 
 export async function saveStep4(sessionId: number, body: Step4Request): Promise<void> {
   await apiClient.put(`${sessionPath(sessionId)}/step4`, body);
+}
+
+// 녹음 파일을 글자로 바꾸기 (말소리가 없으면 빈 글자가 올 수 있어요)
+export async function transcribeAudio(audio: Blob): Promise<string> {
+  // 브라우저가 붙인 'audio/webm;codecs=opus'에서 뒤쪽 코덱 정보를 떼고 'audio/webm'만 보내요
+  const [mimeType] = audio.type.split(';');
+  const formData = new FormData();
+  formData.append('file', new Blob([audio], { type: mimeType }), 'recording');
+  const { data } = await apiClient.post<TranscribeResponse>('/api/learning/transcribe', formData, {
+    timeout: AI_TIMEOUT_MS,
+  });
+  return data.text;
+}
+
+// 최종 답변 제출: 성공하면 서버에서 오늘의 학습이 완료돼요
+export async function submitStep5(sessionId: number, body: Step5Request): Promise<void> {
+  await apiClient.post(`${sessionPath(sessionId)}/step5`, body);
 }
