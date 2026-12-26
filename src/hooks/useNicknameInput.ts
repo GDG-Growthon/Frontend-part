@@ -7,7 +7,8 @@ import { checkNickname, NICKNAME_MAX } from '../utils/validateNickname';
 export function useNicknameInput(initialValue = '') {
   const [value, setValue] = useState(initialValue);
   const [touched, setTouched] = useState(false);
-  const check = checkNickname(value, touched);
+  const nickname = value.trim(); // 저장할 값: 앞뒤 띄어쓰기는 떼요 (가운데는 유지)
+  const check = checkNickname(nickname, touched);
 
   // 변경 완료 후 입력칸 비우기 등
   const reset = (next = '') => {
@@ -16,7 +17,7 @@ export function useNicknameInput(initialValue = '') {
   };
 
   return {
-    value,
+    value: nickname,
     valid: check.valid,
     reset,
     fieldProps: {

@@ -311,9 +311,9 @@ export default function ComponentsPage() {
 
       <Section title="TextField" file="components/common/TextField.tsx">
         <TextField label="사용자명" defaultValue="전진혁" />
-        <TextField label="errorMessage 있을 때" defaultValue="전 진혁" errorMessage="한글, 영문, 숫자만 쓸 수 있어요. (띄어쓰기 불가)" />
+        <TextField label="errorMessage 있을 때" defaultValue="전진혁!" errorMessage="한글, 영문, 숫자만 쓸 수 있어요. (특수기호 불가)" />
         <span className={styles.label}>한 줄 입력칸 (회원가입 닉네임). 여러 줄은 TextArea를 써요.</span>
-        <TextField variant="large" label='variant="large" (마이페이지 내 정보 관리)' value="전진혁" readOnly />
+        <TextField variant="large" label='variant="large", disabled (고칠 수 없는 칸)' value="전진혁" disabled />
         <TextField variant="large" label="변경할 사용자명" placeholder="사용자명을 입력하세요" />
       </Section>
 
