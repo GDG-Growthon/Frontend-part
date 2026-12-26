@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import Button from '../../../components/common/Button';
+import ErrorModal from '../../../components/common/ErrorModal';
 import SpeechBubble from '../../../components/common/SpeechBubble';
 import StepTitle from '../../../components/common/StepTitle';
 import TextArea from '../../../components/common/TextArea';
 import TipBox from '../../../components/common/TipBox';
 import { useLearningFlow } from '../../../hooks/useLearningFlow';
+import { useStepSubmit } from '../../../hooks/useStepSubmit';
+import { saveStep1 } from '../../../api/learning';
 import { useLearningStore } from '../../../stores/learningStore';
 import { getVisibleMessage, validateInput } from '../../../utils/validateInput';
 import { INPUT_RULES } from '../inputRules';
@@ -17,14 +20,21 @@ export default function Step1Understand() {
   const { sentence, sentenceLabel, showTips, goToStep } = useLearningFlow();
   const savedThought = useLearningStore((state) => state.step1Thought);
   const setStep1Thought = useLearningStore((state) => state.setStep1Thought);
+  const { submitting, errorMessage, clearError, submitStep } = useStepSubmit();
   const [thought, setThought] = useState(savedThought);
   const [touched, setTouched] = useState(false); // 칸 밖을 한 번이라도 눌렀는지
 
   const validation = validateInput(thought, INPUT_RULES.step1);
 
   const handleNext = () => {
-    setStep1Thought(thought.trim());
-    goToStep(2);
+    const explanation = thought.trim();
+    submitStep(
+      (sessionId) => saveStep1(sessionId, { explanation }),
+      () => {
+        setStep1Thought(explanation);
+        goToStep(2);
+      },
+    );
   };
 
   return (
@@ -58,10 +68,12 @@ export default function Step1Understand() {
       </div>
 
       <StepFooter>
-        <Button disabled={!validation.isValid} onClick={handleNext}>
+        <Button disabled={!validation.isValid || submitting} onClick={handleNext}>
           다음 단계
         </Button>
       </StepFooter>
+
+      <ErrorModal message={errorMessage} onClose={clearError} />
     </>
   );
 }

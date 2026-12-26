@@ -4,6 +4,7 @@ import axios from 'axios';
 // TODO(API 연동): 구글 로그인이 배포되면 토큰을 헤더에 붙이는 처리와 401 공통 처리를 여기에 넣어요.
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 const DEFAULT_TIMEOUT_MS = 15_000;
+export const AI_TIMEOUT_MS = 120_000; // AI가 답을 만드는 요청은 오래 걸려서 따로 길게 기다려요
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,

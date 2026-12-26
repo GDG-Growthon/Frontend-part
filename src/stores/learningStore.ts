@@ -43,12 +43,14 @@ interface LearningState {
   session: LearningSession | null; // 오늘의 학습만 값이 있어요 (주간·월간 테스트는 아직 API가 없어서 null)
   step1Thought: string; // STEP 1 나의 생각
   step2: Step2Answers | null; // STEP 2 질문 2개 + 답변 2개
+  aiQuestion: string | null; // STEP 3 AI 역질문 (STEP 2를 저장한 뒤 서버에서 받아요)
   step3: { aiQuestion: string; explanation: string } | null; // STEP 3 AI 질문 + 내 설명
   step4: Step4Answer | null; // STEP 4 핵심 주장·이유·사례 (월간 테스트는 한 칸)
   step5: Step5Answer | null; // STEP 5 말하기 또는 글쓰기
   setSession: (session: LearningSession) => void;
   setStep1Thought: (thought: string) => void;
   setStep2: (answers: Step2Answers) => void;
+  setAiQuestion: (question: string) => void;
   setStep3: (answer: { aiQuestion: string; explanation: string }) => void;
   setStep4: (answers: Step4Answer) => void;
   setStep5: (answer: Step5Answer) => void;
@@ -59,6 +61,7 @@ const initialState = {
   session: null,
   step1Thought: '',
   step2: null,
+  aiQuestion: null,
   step3: null,
   step4: null,
   step5: null,
@@ -69,6 +72,7 @@ export const useLearningStore = create<LearningState>((set) => ({
   setSession: (session) => set({ session }),
   setStep1Thought: (thought) => set({ step1Thought: thought }),
   setStep2: (answers) => set({ step2: answers }),
+  setAiQuestion: (question) => set({ aiQuestion: question }),
   setStep3: (answer) => set({ step3: answer }),
   setStep4: (answers) => set({ step4: answers }),
   setStep5: (answer) => set({ step5: answer }),

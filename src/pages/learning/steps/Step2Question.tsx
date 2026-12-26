@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import Button from '../../../components/common/Button';
+import ErrorModal from '../../../components/common/ErrorModal';
 import SpeechBubble from '../../../components/common/SpeechBubble';
 import StepTitle from '../../../components/common/StepTitle';
 import TextArea from '../../../components/common/TextArea';
+import { createStep3Question, saveStep2 } from '../../../api/learning';
 import { SYSTEM_QUESTIONS, type SystemQuestion } from '../../../api/mocks/learning';
 import { useLearningFlow } from '../../../hooks/useLearningFlow';
-import { useLearningStore } from '../../../stores/learningStore';
+import { useStepSubmit } from '../../../hooks/useStepSubmit';
+import { useLearningStore, type Step2Answers } from '../../../stores/learningStore';
 import { getVisibleMessage, validateInput } from '../../../utils/validateInput';
 import { INPUT_RULES } from '../inputRules';
 import QuestionBottomSheet from '../components/QuestionBottomSheet';
@@ -20,6 +23,8 @@ type Section = 1 | 2 | 3 | 4;
 // 질문 2 고르기 말풍선이 나타난 뒤 바텀시트를 자동으로 띄우기까지 기다리는 시간 (말풍선 읽을 시간)
 const AUTO_OPEN_SHEET_DELAY_MS = 1000;
 
+const findSystemQuestion = (text: string) => SYSTEM_QUESTIONS.find((question) => question.text === text) ?? null;
+
 /**
  * STEP 2 스스로 질문하고 답하기
  * - 질문 1: 직접 쓰거나 "질문 보기"에서 고름 (고르면 수정 불가)
@@ -29,15 +34,22 @@ const AUTO_OPEN_SHEET_DELAY_MS = 1000;
  */
 export default function Step2Question() {
   const { canPickQuestion, goToStep } = useLearningFlow();
+  const saved = useLearningStore((state) => state.step2); // 뒤로 돌아왔을 때 전에 쓴 답변
   const setStep2 = useLearningStore((state) => state.setStep2);
+  const setAiQuestion = useLearningStore((state) => state.setAiQuestion);
+  const { submitting, errorMessage, clearError, submitStep } = useStepSubmit();
 
-  const [myQuestion, setMyQuestion] = useState(''); // 질문 1을 직접 쓸 때
-  const [pickedQuestion1, setPickedQuestion1] = useState<SystemQuestion | null>(null); // 질문 1을 고를 때
-  const [answer1, setAnswer1] = useState('');
-  const [question2, setQuestion2] = useState<SystemQuestion | null>(null);
-  const [myQuestion2, setMyQuestion2] = useState(''); // 월간 테스트: 질문 2도 직접
-  const [answer2, setAnswer2] = useState('');
-  const [shownUntil, setShownUntil] = useState<Section>(1); // 어디까지 보여줄지
+  const [myQuestion, setMyQuestion] = useState(saved?.isQuestion1Mine ? saved.question1 : ''); // 질문 1을 직접 쓸 때
+  const [pickedQuestion1, setPickedQuestion1] = useState<SystemQuestion | null>(
+    saved && !saved.isQuestion1Mine ? findSystemQuestion(saved.question1) : null,
+  ); // 질문 1을 고를 때
+  const [answer1, setAnswer1] = useState(saved?.answer1 ?? '');
+  const [question2, setQuestion2] = useState<SystemQuestion | null>(
+    saved && !saved.isQuestion2Mine ? findSystemQuestion(saved.question2) : null,
+  );
+  const [myQuestion2, setMyQuestion2] = useState(saved?.isQuestion2Mine ? saved.question2 : ''); // 월간 테스트: 질문 2도 직접
+  const [answer2, setAnswer2] = useState(saved?.answer2 ?? '');
+  const [shownUntil, setShownUntil] = useState<Section>(saved ? 4 : 1); // 어디까지 보여줄지
   const [sheetOpen, setSheetOpen] = useState(false);
   // 칸 밖을 한 번이라도 누른 입력칸 (글자 수 부족 안내는 그 뒤에만 보여줘요)
   const [touched, setTouched] = useState({ myQuestion: false, answer1: false, myQuestion2: false, answer2: false });
@@ -102,15 +114,32 @@ export default function Step2Question() {
   const handleNext = () => {
     const question2Text = canPickQuestion ? question2?.text : myQuestion2.trim();
     if (!question2Text) return;
-    setStep2({
+    const answers: Step2Answers = {
       question1: isQuestion1Picked ? pickedQuestion1.text : myQuestion.trim(),
       isQuestion1Mine: !isQuestion1Picked,
       answer1: answer1.trim(),
       question2: question2Text,
       isQuestion2Mine: !canPickQuestion,
       answer2: answer2.trim(),
-    });
-    goToStep(3);
+    };
+    // 답변을 저장한 다음, 그 답변을 보고 AI가 만든 역질문까지 받아야 STEP 3으로 가요
+    submitStep(
+      async (sessionId) => {
+        await saveStep2(sessionId, {
+          myQuestion: answers.isQuestion1Mine ? answers.question1 : null,
+          templateQ1: answers.isQuestion1Mine ? null : answers.question1,
+          answer1: answers.answer1,
+          templateQ2: answers.question2,
+          answer2: answers.answer2,
+        });
+        return createStep3Question(sessionId);
+      },
+      (aiQuestion) => {
+        setStep2(answers);
+        if (aiQuestion !== null) setAiQuestion(aiQuestion);
+        goToStep(3);
+      },
+    );
   };
 
   return (
@@ -266,10 +295,12 @@ export default function Step2Question() {
             질문 보기
           </Button>
         )}
-        <Button disabled={!canGoNext} onClick={handleNext}>
-          다음 단계
+        <Button disabled={!canGoNext || submitting} onClick={handleNext}>
+          {submitting ? 'AI가 질문을 만들고 있어요...' : '다음 단계'}
         </Button>
       </StepFooter>
+
+      <ErrorModal message={errorMessage} onClose={clearError} />
 
       <QuestionBottomSheet
         open={canPickQuestion && sheetOpen}

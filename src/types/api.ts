@@ -27,3 +27,30 @@ export interface SessionResponse {
   status: 'IN_PROGRESS' | 'COMPLETED';
   currentStep: number;
 }
+
+export interface Step1Request {
+  explanation: string;
+}
+
+// 질문 1은 직접 쓰면 myQuestion, 시스템 질문을 고르면 templateQ1에 넣고 나머지는 null
+export interface Step2Request {
+  myQuestion: string | null;
+  templateQ1: string | null;
+  answer1: string;
+  templateQ2: string;
+  answer2: string;
+}
+
+export interface AiQuestionResponse {
+  question: string;
+}
+
+export interface Step3Request {
+  userAnswer: string;
+}
+
+export interface Step4Request {
+  claim: string;
+  reason: string;
+  example: string;
+}

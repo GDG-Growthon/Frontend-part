@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import Button from '../../../components/common/Button';
+import ErrorModal from '../../../components/common/ErrorModal';
 import SpeechBubble from '../../../components/common/SpeechBubble';
 import StepTitle from '../../../components/common/StepTitle';
 import TextArea from '../../../components/common/TextArea';
 import { useLearningFlow } from '../../../hooks/useLearningFlow';
+import { useStepSubmit } from '../../../hooks/useStepSubmit';
+import { saveStep4 } from '../../../api/learning';
 import { useLearningStore, type Step4Answers } from '../../../stores/learningStore';
 import { getVisibleMessage, validateInput } from '../../../utils/validateInput';
 import { INPUT_RULES } from '../inputRules';
@@ -40,9 +43,11 @@ export default function Step4Structure() {
 
 function Step4Template() {
   const { goToStep } = useLearningFlow();
+  const saved = useLearningStore((state) => state.step4); // 뒤로 돌아왔을 때 전에 쓴 답변
   const setStep4 = useLearningStore((state) => state.setStep4);
+  const { submitting, errorMessage, clearError, submitStep } = useStepSubmit();
 
-  const [answers, setAnswers] = useState<Step4Answers>(EMPTY);
+  const [answers, setAnswers] = useState<Step4Answers>(saved && 'claim' in saved ? saved : EMPTY);
   // 칸 밖을 한 번이라도 누른 칸 (글자 수 부족 안내는 그 뒤에만 보여줘요)
   const [touched, setTouched] = useState<Record<FieldKey, boolean>>({ claim: false, reason: false, example: false });
 
@@ -54,12 +59,18 @@ function Step4Template() {
   const canGoNext = Object.values(checks).every((check) => check.isValid);
 
   const handleNext = () => {
-    setStep4({
+    const trimmed: Step4Answers = {
       claim: answers.claim.trim(),
       reason: answers.reason.trim(),
       example: answers.example.trim(),
-    });
-    goToStep(5);
+    };
+    submitStep(
+      (sessionId) => saveStep4(sessionId, trimmed),
+      () => {
+        setStep4(trimmed);
+        goToStep(5);
+      },
+    );
   };
 
   return (
@@ -91,18 +102,21 @@ function Step4Template() {
       </div>
 
       <StepFooter>
-        <Button disabled={!canGoNext} onClick={handleNext}>
+        <Button disabled={!canGoNext || submitting} onClick={handleNext}>
           다음 단계
         </Button>
       </StepFooter>
+
+      <ErrorModal message={errorMessage} onClose={clearError} />
     </>
   );
 }
 
 function Step4Free() {
   const { goToStep } = useLearningFlow();
+  const saved = useLearningStore((state) => state.step4);
   const setStep4 = useLearningStore((state) => state.setStep4);
-  const [text, setText] = useState('');
+  const [text, setText] = useState(saved && 'text' in saved ? saved.text : '');
   const [touched, setTouched] = useState(false);
   const check = validateInput(text, INPUT_RULES.step4Free);
 
