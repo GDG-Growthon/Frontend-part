@@ -10,7 +10,7 @@ export interface UserResponse {
   userId: number;
   email: string;
   nickname: string | null; // 처음엔 구글 계정 이름이에요 (이름이 없는 계정이면 null)
-  picture: string | null; // 구글 프로필 사진 주소
+  picture: string | null; // 구글 프로필 사진 주소 (쓰지 않아요. 프로필 사진은 기본 텍티 사진으로 정했어요)
   streakDays: number;
   isNewUser: boolean; // 아직 약관 동의를 마치지 않은 신규 회원
 }

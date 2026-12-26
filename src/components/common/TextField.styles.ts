@@ -52,9 +52,14 @@ export const Input = styled.input<{ $hasError: boolean; $variant: TextFieldVaria
     border-color: ${({ theme, $hasError }) => ($hasError ? theme.colors.error.text : theme.colors.blue.normal)};
   }
 
-  /* 읽기 전용(지금 사용자명 보여주기)은 눌러도 파란 테두리가 생기지 않게 */
-  &:read-only:focus {
-    border-color: ${({ theme }) => theme.colors.info.line};
+  /* 고칠 수 없는 칸(지금 사용자명 보여주기): 회색 배경, 눌러도 커서가 생기지 않아요 */
+  &:disabled {
+    background-color: ${({ theme }) => theme.colors.surface.active};
+    box-shadow: none;
+    color: ${({ theme }) => theme.colors.gray.normal};
+    -webkit-text-fill-color: ${({ theme }) => theme.colors.gray.normal}; /* 아이폰은 disabled 글자를 흐리게 만들어서 색을 고정해요 */
+    opacity: 1;
+    cursor: default;
   }
 
   &::placeholder {

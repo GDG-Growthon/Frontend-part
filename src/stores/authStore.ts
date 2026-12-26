@@ -22,10 +22,9 @@ interface AuthState {
   authError: string | null; // 로그인 실패·만료 안내 문구 (로그인 화면에서 오류 모달로 보여줘요)
   receiveToken: (token: string) => void; // 구글 로그인에서 돌아온 직후. 이전에 로그인한 사람의 값은 비워요
   login: (user: MyInfo) => void; // 회원가입 중이던 값(signupDraft)은 지우지 않아요 (가입 완료 화면으로 넘어가는 동안 닉네임 화면이 튕기지 않게)
-  setMyInfo: (user: MyInfo) => void; // 서버에서 내 정보를 다시 받았을 때 (hooks/useRefreshMe)
+  setMyInfo: (user: MyInfo) => void; // 서버에서 내 정보를 다시 받았을 때 (hooks/useRefreshMe, 닉네임 변경)
   endSession: (message: string) => void; // 로그인 실패·만료: 로그인 정보를 모두 지우고 안내 문구를 남겨요
   clearAuthError: () => void;
-  setNickname: (nickname: string) => void; // 마이페이지 내 정보 관리에서 변경
   setProfileImage: (url: string) => void;
   startSignup: (googleName: string) => void;
   setMarketingAgreed: (agreed: boolean) => void;
@@ -53,7 +52,6 @@ export const useAuthStore = create<AuthState>()(
       setMyInfo: (user) => set(toMyInfo(user)),
       endSession: (message) => set({ ...LOGGED_OUT, authError: message }),
       clearAuthError: () => set({ authError: null }),
-      setNickname: (nickname) => set({ nickname }),
       setProfileImage: (url) => set({ profileImage: url }),
       startSignup: (googleName) => set({ signupDraft: { googleName, marketingAgreed: false } }),
       setMarketingAgreed: (agreed) =>

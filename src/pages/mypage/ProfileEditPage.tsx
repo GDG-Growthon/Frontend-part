@@ -1,6 +1,7 @@
 import { useRef, useState, type ChangeEvent } from 'react';
 import { useNavigate } from 'react-router';
-import { mockUpdateNickname, mockUploadProfileImage } from '../../api/mocks/auth';
+import { updateNickname } from '../../api/auth';
+import { mockUploadProfileImage } from '../../api/mocks/auth';
 import Button from '../../components/common/Button';
 import NoticeModal, { NOTICE_AUTO_CLOSE_MS } from '../../components/common/NoticeModal';
 import ProfileImage from '../../components/common/ProfileImage';
@@ -27,7 +28,7 @@ export default function ProfileEditPage() {
   const navigate = useNavigate();
   const nickname = useAuthStore((state) => state.nickname);
   const profileImage = useAuthStore((state) => state.profileImage);
-  const setNickname = useAuthStore((state) => state.setNickname);
+  const setMyInfo = useAuthStore((state) => state.setMyInfo);
   const setProfileImage = useAuthStore((state) => state.setProfileImage);
 
   const newNickname = useNicknameInput();
@@ -40,9 +41,8 @@ export default function ProfileEditPage() {
   const handleSubmit = async () => {
     setSubmitting(true);
     try {
-      await mockUpdateNickname();
-      setNickname(newNickname.value);
-      newNickname.reset(); // 위 '사용자명' 칸에 바뀐 닉네임이 보이고, 아래 칸은 비워요
+      setMyInfo(await updateNickname({ nickname: newNickname.value }));
+      newNickname.reset(); // 위 '현재 사용자명' 칸에 바뀐 닉네임이 보이고, 아래 칸은 비워요
     } catch {
       setError('general');
     } finally {
@@ -84,7 +84,7 @@ export default function ProfileEditPage() {
         </div>
 
         <div className={styles.fields}>
-          <TextField variant="large" label="사용자명" value={nickname} readOnly />
+          <TextField variant="large" label="현재 사용자명" value={nickname} disabled />
           <TextField variant="large" label="변경할 사용자명" placeholder="사용자명을 입력하세요" {...newNickname.fieldProps} />
         </div>
 
