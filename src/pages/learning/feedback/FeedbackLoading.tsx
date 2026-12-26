@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import textiStudy from '../../../assets/images/character/texti-study.png';
+import TextiLoading from '../../../components/common/TextiLoading';
 import styles from './FeedbackLoading.module.css';
 
 // 기다리는 동안 차례로 바뀌는 안내 문구
@@ -24,24 +25,12 @@ export default function FeedbackLoading() {
   }, []);
 
   return (
-    <div className={styles.wrapper} role="status" aria-live="polite">
-      <div className={styles.characterArea}>
-        <img className={styles.character} src={textiStudy} alt="" />
-        <span className={styles.shadow} />
-      </div>
-      <p className={styles.title}>
-        텍티가 오늘의 생각을 읽고 있어요
-        <span className={styles.dots} aria-hidden>
-          <span>.</span>
-          <span>.</span>
-          <span>.</span>
-        </span>
-      </p>
+    <TextiLoading character={textiStudy} title="텍티가 오늘의 생각을 읽고 있어요">
       {/* key가 바뀌면 새로 그려지면서 나타나는 애니메이션이 다시 실행돼요 */}
       <p key={index} className={styles.message}>
         {MESSAGES[index]}
       </p>
       <p className={styles.hint}>잠시만 기다려 주세요. 최대 몇십 초 정도 걸릴 수 있어요.</p>
-    </div>
+    </TextiLoading>
   );
 }

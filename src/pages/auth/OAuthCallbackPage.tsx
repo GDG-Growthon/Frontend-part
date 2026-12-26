@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
+import textiCheer from '../../assets/images/character/texti-cheer.png';
 import { fetchMe } from '../../api/auth';
+import TextiLoading from '../../components/common/TextiLoading';
 import { useAuthStore } from '../../stores/authStore';
 import { getErrorMessage } from '../../utils/getErrorMessage';
-import styles from './OAuthCallbackPage.module.css';
 
 const LOGIN_CANCELED = 'access_denied'; // 사용자가 구글 화면에서 취소했을 때 백엔드가 주는 error 값
 
@@ -56,9 +57,5 @@ export default function OAuthCallbackPage() {
     };
   }, [token, error, navigate]);
 
-  return (
-    <p className={styles.message} role="status">
-      로그인하고 있어요...
-    </p>
-  );
+  return <TextiLoading character={textiCheer} title="지금 로그인하고 있어요" />;
 }
