@@ -1,12 +1,10 @@
-import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
-import { loginWithNickname } from '../../api/auth';
-import { mockRememberSignup } from '../../api/mocks/auth';
+import { updateNickname } from '../../api/auth';
 import ErrorModal from '../../components/common/ErrorModal';
 import TextField from '../../components/common/TextField';
 import { useAuthStore } from '../../stores/authStore';
 import { useNicknameInput } from '../../hooks/useNicknameInput';
-import { getErrorMessage } from '../../utils/getErrorMessage';
+import { useSubmit } from '../../hooks/useSubmit';
 import SignupStepFrame from './components/SignupStepFrame';
 
 // 회원가입 3단계: 닉네임 (구글 이름이 미리 채워져 있어요)
@@ -16,24 +14,19 @@ export default function SignupNicknamePage() {
   const signupDraft = useAuthStore((state) => state.signupDraft);
   const login = useAuthStore((state) => state.login);
   const { value: nickname, valid, fieldProps } = useNicknameInput(signupDraft?.googleName ?? '');
-  const [submitting, setSubmitting] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const { submitting, errorMessage, clearError, submit } = useSubmit();
 
   if (!signupDraft) return <Navigate to="/signup" replace />;
 
-  const handleNext = async () => {
-    setSubmitting(true);
-    try {
-      // TODO(API 연동): 마케팅 동의(signupDraft.marketingAgreed)를 저장하는 API가 생기면 함께 전송
-      const user = await loginWithNickname({ nickname });
-      mockRememberSignup(user.nickname);
-      login(user);
-      navigate('/signup/complete', { replace: true });
-    } catch (error) {
-      setErrorMessage(getErrorMessage(error));
-      setSubmitting(false);
-    }
-  };
+  // TODO(API 연동): 마케팅 동의(signupDraft.marketingAgreed)를 저장하는 API가 생기면 함께 전송
+  const handleNext = () =>
+    submit(
+      () => updateNickname({ nickname }),
+      (user) => {
+        login(user);
+        navigate('/signup/complete', { replace: true });
+      },
+    );
 
   return (
     <SignupStepFrame
@@ -49,7 +42,7 @@ export default function SignupNicknamePage() {
         {...fieldProps}
       />
 
-      <ErrorModal message={errorMessage} onClose={() => setErrorMessage(null)} />
+      <ErrorModal message={errorMessage} onClose={clearError} />
     </SignupStepFrame>
   );
 }

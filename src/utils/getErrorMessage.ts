@@ -6,7 +6,6 @@ const NETWORK_MESSAGE = '서버에 연결하지 못했어요.\n인터넷 연결�
 
 // API 오류에서 사용자에게 보여줄 문구 고르기 (NoticeModal title에 그대로 넣어요)
 // 서버가 보낸 message → 시간 초과 → 연결 실패 → 기본 문구 순서
-// 지금 배포된 서버는 message를 보내지 않아서 서버 오류는 기본 문구로 보여요.
 export function getErrorMessage(error: unknown): string {
   if (!axios.isAxiosError<{ message?: unknown } | undefined>(error)) return DEFAULT_MESSAGE;
 

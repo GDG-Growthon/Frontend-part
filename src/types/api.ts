@@ -2,13 +2,15 @@
 // 기준: 지금 배포된 서버의 명세 (/v3/api-docs). 화면용 타입은 types/home.ts, learning.ts 등에 따로 있어요.
 
 // ---- 유저 ----
-export interface LoginRequest {
+export interface UpdateNicknameRequest {
   nickname: string;
 }
 
 export interface UserResponse {
   userId: number;
-  nickname: string;
+  email: string;
+  nickname: string | null; // 처음엔 구글 계정 이름이에요 (이름이 없는 계정이면 null)
+  picture: string | null; // 구글 프로필 사진 주소
   streakDays: number;
 }
 

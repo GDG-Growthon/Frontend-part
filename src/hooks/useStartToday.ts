@@ -1,6 +1,5 @@
 import { useNavigate } from 'react-router';
 import { createSession } from '../api/learning';
-import { useAuthStore } from '../stores/authStore';
 import { useLearningStore } from '../stores/learningStore';
 import type { TestType } from '../types/home';
 import { useSubmit } from './useSubmit';
@@ -11,27 +10,17 @@ import { useSubmit } from './useSubmit';
 // - startError: 시작에 실패했을 때 오류 모달에 보여줄 문구 (없으면 null)
 export function useStartToday() {
   const navigate = useNavigate();
-  const userId = useAuthStore((state) => state.userId);
-  const logout = useAuthStore((state) => state.logout);
   const resetLearning = useLearningStore((state) => state.reset);
   const setSession = useLearningStore((state) => state.setSession);
   const { submitting: starting, errorMessage: startError, clearError: clearStartError, submit } = useSubmit();
 
   // 서버에 학습 세션을 만들고, 성공했을 때만 STEP 1로 가요.
-  const startLearning = () => {
-    if (userId === null) {
-      logout(); // 유저 번호가 없으면 학습을 만들 수 없어서 다시 로그인하게 해요
-      return;
-    }
-    submit(
-      () => createSession(userId),
-      ({ sessionId, sentence }) => {
-        resetLearning();
-        setSession({ sessionId, sentence });
-        navigate('/learning/1');
-      },
-    );
-  };
+  const startLearning = () =>
+    submit(createSession, ({ sessionId, sentence }) => {
+      resetLearning();
+      setSession({ sessionId, sentence });
+      navigate('/learning/1');
+    });
 
   const startTest = (testType: TestType) => {
     resetLearning();

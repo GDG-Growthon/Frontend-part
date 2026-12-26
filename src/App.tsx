@@ -37,8 +37,9 @@ export default function App() {
           <Route path="/signup/terms" element={<SignupTermsPage />} />
           <Route path="/signup/nickname" element={<SignupNicknamePage />} />
           <Route path="/signup/complete" element={<SignupCompletePage />} />
+          {/* 구글 로그인 후 백엔드가 돌려보내는 주소 */}
+          <Route path="/oauth/callback" element={<OAuthCallbackPage />} />
         </Route>
-        <Route path="/oauth/callback" element={<OAuthCallbackPage />} />
 
         {/* 학습, 테스트 등 (로그인해야 들어갈 수 있어요) */}
         <Route element={<RequireAuth />}>
