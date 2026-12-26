@@ -28,8 +28,8 @@ export const SYSTEM_QUESTIONS: SystemQuestion[] = [
 export const MOCK_STEP3_QUESTION =
   '"나는 \'실패를 돌아봐야 성장한다\'는 말이 아직 잘 와닿지 않아. 단순히 운이 나빠서 실패한 경우도 있지 않을까? 네가 나에게 이해하기 쉽게 설명해 줄 수 있어?"';
 
-// STEP 5 오늘의 발표 상황 (실제로는 LLM이 발표 상황을 가정해서 만들어 주는 한 덩어리 문장. 지금은 임시 예시)
-// TODO(API 연동): 서버에서 받은 문장으로 바꿔요. 강조할 부분을 서버가 어떻게 알려줄지는 아직 미정이에요.
+// STEP 5 오늘의 발표 상황: 주간·월간 테스트용 (오늘의 학습은 진짜 API: api/learning.ts fetchPresentationSituation)
+// TODO(API 연동): 테스트 API가 생기면 서버에서 받아요.
 export const MOCK_STEP5_SITUATION =
   '친구가 시험에서 실패하고\n"실패는 성공의 어머니니까 괜찮아"라고 말했어요.\n친구에게 자신의 생각을 1분 동안 설명해 보세요.';
 

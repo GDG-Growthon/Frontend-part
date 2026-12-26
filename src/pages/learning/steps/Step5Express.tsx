@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Navigate } from 'react-router';
 import Button from '../../../components/common/Button';
 import ErrorModal from '../../../components/common/ErrorModal';
 import NoticeModal from '../../../components/common/NoticeModal';
@@ -27,27 +28,16 @@ type ErrorModal = 'retry' | 'rerecord' | null;
 
 const STT_MAX_ATTEMPTS = 2; // 기능명세서: STT 오류 시 재시도, 2번 실패하면 재녹음
 
-// 발표 상황 문장에서 큰따옴표로 감싼 부분("...")만 색을 바꿔요 (피그마 디자인)
-// TODO(API 연동): 서버가 강조할 부분을 알려주는 방식이 정해지면 그 방식에 맞게 바꿔요.
-const highlightQuotes = (text: string, className: string) =>
-  text.split(/("[^"]*")/).map((part, i) =>
-    part.startsWith('"') && part.endsWith('"') && part.length > 1 ? (
-      <span key={i} className={className}>
-        {part}
-      </span>
-    ) : (
-      part
-    ),
-  );
-
 /**
  * STEP 5 내 생각 표현하기
  * - 말하기(최대 60초 녹음 → 글자로 바꿔서 보여주고 고칠 수 있음) 또는 글쓰기(70~500자) 중 하나
  * - 말하기 글자를 그대로 두면 글자 수 검사 없이 통과, 고치면 글쓰기와 같은 기준으로 검사
+ * - 발표 상황은 STEP 4 '다음 단계'에서 미리 받아와요. 주간·월간 테스트는 아직 임시 문장이에요. TODO(API 연동)
  */
 export default function Step5Express() {
-  const { goToFeedback } = useLearningFlow();
+  const { mode: learningMode, basePath, goToFeedback } = useLearningFlow();
   const saved = useLearningStore((state) => state.step5); // 뒤로 돌아왔을 때 전에 쓴 답변
+  const receivedSituation = useLearningStore((state) => state.presentationSituation);
   const setStep5 = useLearningStore((state) => state.setStep5);
   const { submitting, errorMessage, clearError, submitStep } = useStepSubmit();
   const refreshMe = useRefreshMe();
@@ -111,6 +101,10 @@ export default function Step5Express() {
   const canSubmit = mode === 'WRITING' ? writingCheck.isValid : speechStatus === 'done' && speechCheck.isValid;
   const isBusy = speechStatus === 'recording' || speechStatus === 'transcribing';
 
+  const situation = learningMode === 'LEARNING' ? receivedSituation : MOCK_STEP5_SITUATION;
+  // 발표 상황을 아직 받지 않았으면 STEP 4부터
+  if (situation === null) return <Navigate to={`${basePath}/4`} replace />;
+
   const handleSubmit = () => {
     const text = (mode === 'WRITING' ? writing : speech).trim();
     submitStep(
@@ -144,7 +138,7 @@ export default function Step5Express() {
 
           <div className={styles.situation}>
             <p className={styles.situationLabel}>오늘의 발표 상황</p>
-            <SpeechBubble variant="large">{highlightQuotes(MOCK_STEP5_SITUATION, styles.quote)}</SpeechBubble>
+            <SpeechBubble variant="large">{situation}</SpeechBubble>
           </div>
 
           {mode === 'WRITING' && (

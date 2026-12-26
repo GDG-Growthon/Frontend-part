@@ -46,6 +46,7 @@ interface LearningState {
   aiQuestion: string | null; // STEP 3 AI 역질문 (STEP 2를 저장한 뒤 서버에서 받아요)
   step3: { aiQuestion: string; explanation: string } | null; // STEP 3 AI 질문 + 내 설명
   step4: Step4Answer | null; // STEP 4 핵심 주장·이유·사례 (월간 테스트는 한 칸)
+  presentationSituation: string | null; // STEP 5 발표 상황 (STEP 4를 저장할 때 서버에서 받아요)
   step5: Step5Answer | null; // STEP 5 말하기 또는 글쓰기
   setSession: (session: LearningSession) => void;
   setStep1Thought: (thought: string) => void;
@@ -53,6 +54,7 @@ interface LearningState {
   setAiQuestion: (question: string) => void;
   setStep3: (answer: { aiQuestion: string; explanation: string }) => void;
   setStep4: (answers: Step4Answer) => void;
+  setPresentationSituation: (situation: string) => void;
   setStep5: (answer: Step5Answer) => void;
   reset: () => void; // 학습 종료 시 전부 비우기
 }
@@ -64,6 +66,7 @@ const initialState = {
   aiQuestion: null,
   step3: null,
   step4: null,
+  presentationSituation: null,
   step5: null,
 };
 
@@ -75,6 +78,7 @@ export const useLearningStore = create<LearningState>((set) => ({
   setAiQuestion: (question) => set({ aiQuestion: question }),
   setStep3: (answer) => set({ step3: answer }),
   setStep4: (answers) => set({ step4: answers }),
+  setPresentationSituation: (situation) => set({ presentationSituation: situation }),
   setStep5: (answer) => set({ step5: answer }),
   reset: () => set(initialState),
 }));

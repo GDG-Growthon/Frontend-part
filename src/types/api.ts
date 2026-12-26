@@ -58,6 +58,10 @@ export interface Step4Request {
   example: string;
 }
 
+export interface PresentationSituationResponse {
+  situation: string;
+}
+
 export interface TranscribeResponse {
   text: string;
 }

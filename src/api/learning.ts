@@ -2,6 +2,7 @@ import type {
   AiQuestionResponse,
   FeedbackItemResponse,
   FeedbackResponse,
+  PresentationSituationResponse,
   SessionResponse,
   Step1Request,
   Step2Request,
@@ -48,6 +49,14 @@ export async function saveStep3(sessionId: number, body: Step3Request): Promise<
 
 export async function saveStep4(sessionId: number, body: Step4Request): Promise<void> {
   await apiClient.put(`${sessionPath(sessionId)}/step4`, body);
+}
+
+// STEP 5 오늘의 발표 상황 (같은 학습에서는 항상 같은 문장이 와요)
+export async function fetchPresentationSituation(sessionId: number): Promise<string> {
+  const { data } = await apiClient.get<PresentationSituationResponse>(
+    `${sessionPath(sessionId)}/presentation-situation`,
+  );
+  return data.situation;
 }
 
 // 녹음 파일을 글자로 바꾸기 (말소리가 없으면 빈 글자가 올 수 있어요)

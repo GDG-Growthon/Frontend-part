@@ -6,7 +6,7 @@ import StepTitle from '../../../components/common/StepTitle';
 import TextArea from '../../../components/common/TextArea';
 import { useLearningFlow } from '../../../hooks/useLearningFlow';
 import { useStepSubmit } from '../../../hooks/useStepSubmit';
-import { saveStep4 } from '../../../api/learning';
+import { fetchPresentationSituation, saveStep4 } from '../../../api/learning';
 import { useLearningStore, type Step4Answers } from '../../../stores/learningStore';
 import { getVisibleMessage, validateInput } from '../../../utils/validateInput';
 import { INPUT_RULES } from '../inputRules';
@@ -45,6 +45,7 @@ function Step4Template() {
   const { goToStep } = useLearningFlow();
   const saved = useLearningStore((state) => state.step4); // 뒤로 돌아왔을 때 전에 쓴 답변
   const setStep4 = useLearningStore((state) => state.setStep4);
+  const setPresentationSituation = useLearningStore((state) => state.setPresentationSituation);
   const { submitting, errorMessage, clearError, submitStep } = useStepSubmit();
 
   const [answers, setAnswers] = useState<Step4Answers>(saved && 'claim' in saved ? saved : EMPTY);
@@ -65,9 +66,14 @@ function Step4Template() {
       example: answers.example.trim(),
     };
     submitStep(
-      (sessionId) => saveStep4(sessionId, trimmed),
-      () => {
+      async (sessionId) => {
+        // STEP 5가 바로 완성된 화면으로 나오게 발표 상황도 같이 받아와요
+        const [, situation] = await Promise.all([saveStep4(sessionId, trimmed), fetchPresentationSituation(sessionId)]);
+        return situation;
+      },
+      (situation) => {
         setStep4(trimmed);
+        if (situation !== null) setPresentationSituation(situation);
         goToStep(5);
       },
     );
