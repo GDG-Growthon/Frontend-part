@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import googleIcon from '../../../assets/icons/ic-google.svg';
 import textiCheer from '../../../assets/images/character/texti-cheer.png'; // 주먹 쥐고 웃는 텍티
-import NoticeModal, { NOTICE_AUTO_CLOSE_MS } from '../../../components/common/NoticeModal';
+import ErrorModal from '../../../components/common/ErrorModal';
 import AuthHeader from '../../../components/layout/AuthHeader';
 import { loginWithNickname } from '../../../api/auth';
 import { mockGoogleLogin } from '../../../api/mocks/auth';
@@ -58,13 +58,7 @@ export default function GoogleAuthScreen({ title, signupStep }: GoogleAuthScreen
         </button>
       </section>
 
-      {/* 오류 모달은 2초 뒤 저절로 닫혀요 (바깥을 눌러도 닫혀요) */}
-      <NoticeModal
-        open={errorMessage !== null}
-        title={errorMessage ?? ''}
-        onClose={() => setErrorMessage(null)}
-        autoCloseMs={NOTICE_AUTO_CLOSE_MS}
-      />
+      <ErrorModal message={errorMessage} onClose={() => setErrorMessage(null)} />
     </>
   );
 }

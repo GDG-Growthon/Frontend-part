@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { mockFetchMonthRecords } from '../../api/mocks/history';
-import NoticeModal, { NOTICE_AUTO_CLOSE_MS } from '../../components/common/NoticeModal';
+import ErrorModal from '../../components/common/ErrorModal';
+import NoticeModal from '../../components/common/NoticeModal';
 import StartButton from '../../components/common/StartButton';
 import Header, { HeaderWordmark } from '../../components/layout/Header';
 import { useAsyncData } from '../../hooks/useAsyncData';
@@ -80,13 +81,8 @@ export default function HistoryPage() {
         onAction={retry}
       />
 
-      {/* 학습 시작 실패: 2초 뒤 저절로 닫히고, 버튼을 다시 누를 수 있어요 */}
-      <NoticeModal
-        open={startError !== null}
-        title={startError ?? ''}
-        onClose={clearStartError}
-        autoCloseMs={NOTICE_AUTO_CLOSE_MS}
-      />
+      {/* 학습 시작 실패: 닫힌 뒤 버튼을 다시 누를 수 있어요 */}
+      <ErrorModal message={startError} onClose={clearStartError} />
     </div>
   );
 }

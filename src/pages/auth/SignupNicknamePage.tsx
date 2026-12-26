@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import { loginWithNickname } from '../../api/auth';
 import { mockRememberSignup } from '../../api/mocks/auth';
-import NoticeModal, { NOTICE_AUTO_CLOSE_MS } from '../../components/common/NoticeModal';
+import ErrorModal from '../../components/common/ErrorModal';
 import TextField from '../../components/common/TextField';
 import { useAuthStore } from '../../stores/authStore';
 import { useNicknameInput } from '../../hooks/useNicknameInput';
@@ -49,12 +49,7 @@ export default function SignupNicknamePage() {
         {...fieldProps}
       />
 
-      <NoticeModal
-        open={errorMessage !== null}
-        title={errorMessage ?? ''}
-        onClose={() => setErrorMessage(null)}
-        autoCloseMs={NOTICE_AUTO_CLOSE_MS}
-      />
+      <ErrorModal message={errorMessage} onClose={() => setErrorMessage(null)} />
     </SignupStepFrame>
   );
 }

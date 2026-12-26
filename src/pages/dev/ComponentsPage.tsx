@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import Button from '../../components/common/Button';
 import ConfirmModal from '../../components/common/ConfirmModal';
+import ErrorModal from '../../components/common/ErrorModal';
 import NoticeModal from '../../components/common/NoticeModal';
 import TextField from '../../components/common/TextField';
 import Skeleton from '../../components/common/Skeleton';
@@ -371,7 +372,7 @@ export default function ComponentsPage() {
         </Button>
         <span className={styles.label}>버튼 없는 모달. onClose를 주면 화면 아무 곳이나 눌러 닫아요. autoCloseMs를 주면 그 시간 뒤 저절로 닫혀요.</span>
         <Button variant="secondary" onClick={() => setAutoNoticeOpen(true)}>
-          2초 뒤 저절로 닫히는 모달 열기
+          2초 뒤 저절로 닫히는 오류 모달 열기 (common/ErrorModal)
         </Button>
         <Button variant="secondary" onClick={() => setActionNoticeOpen(true)}>
           아래 버튼 있는 모달 열기 (actionText)
@@ -386,11 +387,9 @@ export default function ComponentsPage() {
       </Section>
 
       <NoticeModal open={noticeOpen} title={'오류가 발생했어요!\n다시 녹음해주세요.'} onClose={() => setNoticeOpen(false)} />
-      <NoticeModal
-        open={autoNoticeOpen}
-        title={'오류가 발생했어요!\n다시 시도해주세요.'}
+      <ErrorModal
+        message={autoNoticeOpen ? '오류가 발생했어요!\n다시 시도해주세요.' : null}
         onClose={() => setAutoNoticeOpen(false)}
-        autoCloseMs={2000}
       />
       <NoticeModal
         open={actionNoticeOpen}
