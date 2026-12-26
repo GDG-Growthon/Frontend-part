@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import NoticeModal from '../../components/common/NoticeModal';
-import { mockRequestFeedback, type FeedbackResponse } from '../../api/mocks/learning';
+import { createFeedback } from '../../api/learning';
+import { mockRequestFeedback } from '../../api/mocks/learning';
 import { useLearningFlow } from '../../hooks/useLearningFlow';
 import { useLearningStore } from '../../stores/learningStore';
+import type { FeedbackResultData } from '../../types/learning';
 import FeedbackError from './feedback/FeedbackError';
 import FeedbackLoading from './feedback/FeedbackLoading';
 import FeedbackResult from './feedback/FeedbackResult';
@@ -20,20 +22,33 @@ const MAX_ATTEMPTS = 2; // 처음 요청 1번 + '피드백 다시 불러오기' 
 export default function LearningFeedbackPage() {
   const navigate = useNavigate();
   const { mode } = useLearningFlow();
+  const sessionId = useLearningStore((state) => state.session?.sessionId ?? null);
   const hasAnswers = useLearningStore((state) => state.step5 !== null);
   const resetLearning = useLearningStore((state) => state.reset);
 
   const [status, setStatus] = useState<Status>('loading');
   const [attempt, setAttempt] = useState(1); // 몇 번째 요청인지 (바뀌면 다시 요청)
-  const [result, setResult] = useState<FeedbackResponse | null>(null);
+  const [result, setResult] = useState<FeedbackResultData | null>(null);
   const [homeModalOpen, setHomeModalOpen] = useState(false);
+
+  // 개발 모드(StrictMode)는 useEffect를 두 번 실행해서, 같은 시도면 보낸 요청을 다시 써요 (AI 피드백이 두 번 만들어지지 않게)
+  const requestRef = useRef<{ attempt: number; promise: Promise<FeedbackResultData> } | null>(null);
 
   // 피드백 요청 (attempt가 바뀔 때마다)
   useEffect(() => {
     if (!hasAnswers) return;
     let ignore = false; // 화면을 떠났거나 다시 요청하면 이전 응답은 무시
-    // TODO(API 연동): useLearningStore.getState()의 STEP 2~5 답변을 보내요.
-    mockRequestFeedback(mode, attempt)
+
+    // 답변은 STEP마다 서버에 저장해 둬서 sessionId만 보내요. 주간·월간 테스트는 아직 API가 없어서 가짜예요.
+    const request = async (): Promise<FeedbackResultData> => {
+      if (mode !== 'LEARNING' || sessionId === null) return mockRequestFeedback(mode, attempt);
+      return { feedbacks: await createFeedback(sessionId), previousFeedbacks: null };
+    };
+    if (requestRef.current?.attempt !== attempt) {
+      requestRef.current = { attempt, promise: request() };
+    }
+
+    requestRef.current.promise
       .then((response) => {
         if (ignore) return;
         setResult(response);
@@ -47,7 +62,7 @@ export default function LearningFeedbackPage() {
     return () => {
       ignore = true;
     };
-  }, [attempt, hasAnswers, mode]);
+  }, [attempt, hasAnswers, mode, sessionId]);
 
   const goHome = () => {
     navigate('/home', { replace: true });

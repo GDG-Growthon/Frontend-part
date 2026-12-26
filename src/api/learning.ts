@@ -1,5 +1,7 @@
 import type {
   AiQuestionResponse,
+  FeedbackItemResponse,
+  FeedbackResponse,
   SessionResponse,
   Step1Request,
   Step2Request,
@@ -8,9 +10,10 @@ import type {
   Step5Request,
   TranscribeResponse,
 } from '../types/api';
+import type { StepFeedback } from '../types/learning';
 import { AI_TIMEOUT_MS, apiClient } from './client';
 
-// 오늘의 학습 API (학습 시작 → STEP별 저장 → 최종 제출)
+// 오늘의 학습 API (학습 시작 → STEP별 저장 → 최종 제출 → AI 피드백)
 
 const sessionPath = (sessionId: number) => `/api/learning/sessions/${sessionId}`;
 
@@ -62,4 +65,28 @@ export async function transcribeAudio(audio: Blob): Promise<string> {
 // 최종 답변 제출: 성공하면 서버에서 오늘의 학습이 완료돼요
 export async function submitStep5(sessionId: number, body: Step5Request): Promise<void> {
   await apiClient.post(`${sessionPath(sessionId)}/step5`, body);
+}
+
+// 화면에 카드가 있는 STEP 2~5인지
+const isFeedbackStep = (step: number): step is StepFeedback['step'] => step >= 2 && step <= 5;
+
+// 서버 피드백 → 화면용 피드백 (STEP 2~5만, STEP 순서대로)
+const toStepFeedbacks = (items: FeedbackItemResponse[]): StepFeedback[] =>
+  items
+    .flatMap(({ stepNo, status, comment }) =>
+      isFeedbackStep(stepNo)
+        ? [{ step: stepNo, status: status === 'GOOD' ? ('GOOD' as const) : ('NEEDS_IMPROVEMENT' as const), comment }]
+        : [],
+    )
+    .sort((a, b) => a.step - b.step);
+
+// AI 피드백 만들기: 부를 때마다 AI가 새로 만들고 서버에 쌓이므로 한 번만 불러야 해요.
+export async function createFeedback(sessionId: number): Promise<StepFeedback[]> {
+  const { data } = await apiClient.post<FeedbackResponse>(`${sessionPath(sessionId)}/feedback`, undefined, {
+    timeout: AI_TIMEOUT_MS,
+  });
+  const feedbacks = toStepFeedbacks(data.feedbacks);
+  // 서버는 AI가 실패해도 200(SKIPPED)으로 답해서, 여기서 실패로 바꿔요
+  if (data.status !== 'DONE' || feedbacks.length === 0) throw new Error('AI가 피드백을 만들지 못했어요.');
+  return feedbacks;
 }

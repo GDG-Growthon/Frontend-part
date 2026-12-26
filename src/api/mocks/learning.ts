@@ -1,4 +1,4 @@
-import type { LearningMode, StepFeedback } from '../../types/learning';
+import type { FeedbackResultData, LearningMode, StepFeedback } from '../../types/learning';
 
 // 오늘의 문장 학습 임시 데이터
 // TODO(API 연동): 백엔드 API 명세가 나오면 api/ 아래 요청 함수로 교체해요.
@@ -78,13 +78,8 @@ const WEEKLY_NEEDS: Record<MockWeeklyResult, StepFeedback['step'][]> = {
   SOME_LOST: [4],
 };
 
-export interface FeedbackResponse {
-  feedbacks: StepFeedback[];
-  previousFeedbacks: StepFeedback[] | null; // 주간 테스트만: 같은 문장을 처음 학습했을 때 결과 (비교 말풍선용)
-}
-
-// 오늘의 학습·주간/월간 테스트 공통
-export async function mockRequestFeedback(mode: LearningMode, attempt: number): Promise<FeedbackResponse> {
+// 주간·월간 테스트용 (오늘의 학습은 진짜 API: api/learning.ts createFeedback)
+export async function mockRequestFeedback(mode: LearningMode, attempt: number): Promise<FeedbackResultData> {
   await new Promise((resolve) => setTimeout(resolve, 3000));
   if (attempt <= MOCK_FEEDBACK_FAIL_TIMES) throw new Error('AI 피드백 실패 (가짜)');
   if (mode !== 'WEEKLY_TEST') return { feedbacks: MOCK_FEEDBACK, previousFeedbacks: null };

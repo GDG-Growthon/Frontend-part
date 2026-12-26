@@ -65,3 +65,16 @@ export interface Step5Request {
   writing: string | null;
   speechText: string | null;
 }
+
+export interface FeedbackItemResponse {
+  stepNo: number;
+  status: 'GOOD' | 'NEEDS_WORK';
+  comment: string;
+  score: number;
+}
+
+export interface FeedbackResponse {
+  status: 'DONE' | 'SKIPPED'; // SKIPPED: AI가 피드백을 만들지 못했어요 (200으로 오지만 feedbacks가 비어 있어요)
+  totalScore: number | null;
+  feedbacks: FeedbackItemResponse[];
+}
