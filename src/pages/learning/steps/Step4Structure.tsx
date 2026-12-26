@@ -7,7 +7,7 @@ import TextArea from '../../../components/common/TextArea';
 import { useLearningFlow } from '../../../hooks/useLearningFlow';
 import { useStepSubmit } from '../../../hooks/useStepSubmit';
 import { fetchPresentationSituation, saveStep4 } from '../../../api/learning';
-import { useLearningStore, type Step4Answers } from '../../../stores/learningStore';
+import { useLearningStore, type Step4Answer, type Step4Answers } from '../../../stores/learningStore';
 import { getVisibleMessage, validateInput } from '../../../utils/validateInput';
 import { INPUT_RULES } from '../inputRules';
 import StepFooter from '../components/StepFooter';
@@ -41,12 +41,34 @@ export default function Step4Structure() {
   return freeStructure ? <Step4Free /> : <Step4Template />;
 }
 
-function Step4Template() {
+// STEP 4 답변을 저장하고 STEP 5로 (3칸·한 칸 공통)
+function useStep4Submit() {
   const { goToStep } = useLearningFlow();
-  const saved = useLearningStore((state) => state.step4); // 뒤로 돌아왔을 때 전에 쓴 답변
   const setStep4 = useLearningStore((state) => state.setStep4);
   const setPresentationSituation = useLearningStore((state) => state.setPresentationSituation);
-  const { submitting, errorMessage, clearError, submitStep } = useStepSubmit();
+  const { submitStep, ...rest } = useStepSubmit();
+
+  const submitStep4 = (answer: Step4Answer) =>
+    submitStep(
+      async (sessionId) => {
+        const body = 'text' in answer ? { content: answer.text } : answer;
+        // STEP 5가 바로 완성된 화면으로 나오게 발표 상황도 같이 받아와요
+        const [, situation] = await Promise.all([saveStep4(sessionId, body), fetchPresentationSituation(sessionId)]);
+        return situation;
+      },
+      (situation) => {
+        setStep4(answer);
+        setPresentationSituation(situation);
+        goToStep(5);
+      },
+    );
+
+  return { ...rest, submitStep4 };
+}
+
+function Step4Template() {
+  const saved = useLearningStore((state) => state.step4); // 뒤로 돌아왔을 때 전에 쓴 답변
+  const { submitting, errorMessage, clearError, submitStep4 } = useStep4Submit();
 
   const [answers, setAnswers] = useState<Step4Answers>(saved && 'claim' in saved ? saved : EMPTY);
   // 칸 밖을 한 번이라도 누른 칸 (글자 수 부족 안내는 그 뒤에만 보여줘요)
@@ -59,25 +81,12 @@ function Step4Template() {
   };
   const canGoNext = Object.values(checks).every((check) => check.isValid);
 
-  const handleNext = () => {
-    const trimmed: Step4Answers = {
+  const handleNext = () =>
+    submitStep4({
       claim: answers.claim.trim(),
       reason: answers.reason.trim(),
       example: answers.example.trim(),
-    };
-    submitStep(
-      async (sessionId) => {
-        // STEP 5가 바로 완성된 화면으로 나오게 발표 상황도 같이 받아와요
-        const [, situation] = await Promise.all([saveStep4(sessionId, trimmed), fetchPresentationSituation(sessionId)]);
-        return situation;
-      },
-      (situation) => {
-        setStep4(trimmed);
-        if (situation !== null) setPresentationSituation(situation);
-        goToStep(5);
-      },
-    );
-  };
+    });
 
   return (
     <>
@@ -119,17 +128,13 @@ function Step4Template() {
 }
 
 function Step4Free() {
-  const { goToStep } = useLearningFlow();
   const saved = useLearningStore((state) => state.step4);
-  const setStep4 = useLearningStore((state) => state.setStep4);
+  const { submitting, errorMessage, clearError, submitStep4 } = useStep4Submit();
   const [text, setText] = useState(saved && 'text' in saved ? saved.text : '');
   const [touched, setTouched] = useState(false);
   const check = validateInput(text, INPUT_RULES.step4Free);
 
-  const handleNext = () => {
-    setStep4({ text: text.trim() });
-    goToStep(5);
-  };
+  const handleNext = () => submitStep4({ text: text.trim() });
 
   return (
     <>
@@ -158,10 +163,12 @@ function Step4Free() {
       </div>
 
       <StepFooter>
-        <Button disabled={!check.isValid} onClick={handleNext}>
+        <Button disabled={!check.isValid || submitting} onClick={handleNext}>
           다음 단계
         </Button>
       </StepFooter>
+
+      <ErrorModal message={errorMessage} onClose={clearError} />
     </>
   );
 }

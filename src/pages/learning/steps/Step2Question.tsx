@@ -136,7 +136,7 @@ export default function Step2Question() {
       },
       (aiQuestion) => {
         setStep2(answers);
-        if (aiQuestion !== null) setAiQuestion(aiQuestion);
+        setAiQuestion(aiQuestion);
         goToStep(3);
       },
     );

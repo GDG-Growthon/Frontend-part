@@ -2,10 +2,12 @@ import { useNavigate } from 'react-router';
 import { createSession } from '../api/learning';
 import { useLearningStore } from '../stores/learningStore';
 import type { TestType } from '../types/home';
+import type { LearningMode } from '../types/learning';
+import { getStepPath } from './useLearningFlow';
 import { useSubmit } from './useSubmit';
 
 // 오늘의 학습·테스트 시작 (홈 '오늘의 학습', 학습기록 캘린더 '학습 시작하기'에서 함께 사용)
-// 임시저장이 없어서 학습은 항상 처음(STEP 1)부터 시작해요.
+// 임시저장이 없어서 학습도 테스트도 항상 처음(STEP 1)부터 시작해요.
 // - starting: 서버에 학습을 만드는 중 (버튼을 막아서 두 번 시작되지 않게)
 // - startError: 시작에 실패했을 때 오류 모달에 보여줄 문구 (없으면 null)
 export function useStartToday() {
@@ -15,22 +17,23 @@ export function useStartToday() {
   const { submitting: starting, errorMessage: startError, clearError: clearStartError, submit } = useSubmit();
 
   // 서버에 학습 세션을 만들고, 성공했을 때만 STEP 1로 가요.
-  const startLearning = () =>
-    submit(createSession, ({ sessionId, sentence }) => {
-      resetLearning();
-      setSession({ sessionId, sentence });
-      navigate('/learning/1');
-    });
+  const startSession = (mode: LearningMode) =>
+    submit(
+      () => createSession(mode),
+      ({ sessionId, sentence }) => {
+        resetLearning();
+        setSession({ mode, sessionId, sentence });
+        navigate(getStepPath(mode, 1));
+      },
+    );
 
-  const startTest = (testType: TestType) => {
-    resetLearning();
-    navigate(`/test/${testType === 'WEEKLY' ? 'weekly' : 'monthly'}/1`);
-  };
+  const startLearning = () => startSession('LEARNING');
+  const startTest = (testType: TestType) => startSession(testType === 'WEEKLY' ? 'WEEKLY_TEST' : 'MONTHLY_TEST');
 
   // 테스트 날이면 테스트, 아니면 학습
   const start = (testType: TestType | null) => (testType ? startTest(testType) : startLearning());
 
-  return { startLearning, startTest, start, starting, startError, clearStartError };
+  return { startLearning, start, starting, startError, clearStartError };
 }
 
 // 시작 버튼 글자: 테스트 날 → 테스트 시작하기, 오늘 학습 끝냄 → 다시 학습하기, 그 외 → 학습 시작하기

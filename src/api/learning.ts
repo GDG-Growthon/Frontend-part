@@ -1,9 +1,12 @@
 import type {
   AiQuestionResponse,
   FeedbackItemResponse,
+  FeedbackStatusResponse,
   FeedbackResponse,
+  LearningType,
   PresentationSituationResponse,
   SessionResponse,
+  StartSessionRequest,
   Step1Request,
   Step2Request,
   Step3Request,
@@ -11,17 +14,24 @@ import type {
   Step5Request,
   TranscribeResponse,
 } from '../types/api';
-import type { StepFeedback } from '../types/learning';
+import type { FeedbackResultData, FeedbackStatus, LearningMode, StepFeedback, StepResult } from '../types/learning';
 import { AI_TIMEOUT_MS, apiClient } from './client';
 
-// 오늘의 학습 API (학습 시작 → STEP별 저장 → 최종 제출 → AI 피드백)
+// 오늘의 학습·주간/월간 테스트 API (학습 시작 → STEP별 저장 → 최종 제출 → AI 피드백)
 
 const sessionPath = (sessionId: number) => `/api/learning/sessions/${sessionId}`;
 
 // 학습 시작: 서버에 학습 세션(학습 한 번의 기록)을 만들어요. 이후 STEP 저장은 받은 sessionId로 해요.
-// 누구의 학습인지는 서버가 토큰으로 알아요.
-export async function createSession(): Promise<SessionResponse> {
-  const { data } = await apiClient.post<SessionResponse>('/api/learning/sessions');
+// 누구의 학습인지는 서버가 토큰으로 알고, 문장은 학습 종류에 맞게 서버가 골라요.
+const LEARNING_TYPES: Record<LearningMode, LearningType> = {
+  LEARNING: 'DAILY',
+  WEEKLY_TEST: 'WEEKLY',
+  MONTHLY_TEST: 'MONTHLY',
+};
+
+export async function createSession(mode: LearningMode): Promise<SessionResponse> {
+  const body: StartSessionRequest = { learningType: LEARNING_TYPES[mode] };
+  const { data } = await apiClient.post<SessionResponse>('/api/learning/sessions', body);
   return data;
 }
 
@@ -77,25 +87,35 @@ export async function submitStep5(sessionId: number, body: Step5Request): Promis
 }
 
 // 화면에 카드가 있는 STEP 2~5인지
-const isFeedbackStep = (step: number): step is StepFeedback['step'] => step >= 2 && step <= 5;
+const isFeedbackStep = (step: number): step is StepResult['step'] => step >= 2 && step <= 5;
+
+const toFeedbackStatus = (status: FeedbackStatusResponse): FeedbackStatus =>
+  status === 'GOOD' ? 'GOOD' : 'NEEDS_IMPROVEMENT';
 
 // 서버 피드백 → 화면용 피드백 (STEP 2~5만, STEP 순서대로)
 const toStepFeedbacks = (items: FeedbackItemResponse[]): StepFeedback[] =>
   items
     .flatMap(({ stepNo, status, comment }) =>
-      isFeedbackStep(stepNo)
-        ? [{ step: stepNo, status: status === 'GOOD' ? ('GOOD' as const) : ('NEEDS_IMPROVEMENT' as const), comment }]
-        : [],
+      isFeedbackStep(stepNo) ? [{ step: stepNo, status: toFeedbackStatus(status), comment }] : [],
     )
     .sort((a, b) => a.step - b.step);
 
+// 처음 학습 결과 { step2: 'GOOD', ... } → 화면용 (주간 테스트만 있어요. 비어 있으면 비교할 게 없어서 null)
+const toPreviousResults = (results: FeedbackResponse['previousStepResults']): StepResult[] | null => {
+  const previous = Object.entries(results).flatMap(([key, status]) => {
+    const step = Number(key.replace('step', ''));
+    return isFeedbackStep(step) ? [{ step, status: toFeedbackStatus(status) }] : [];
+  });
+  return previous.length > 0 ? previous : null;
+};
+
 // AI 피드백 만들기: 부를 때마다 AI가 새로 만들고 서버에 쌓이므로 한 번만 불러야 해요.
-export async function createFeedback(sessionId: number): Promise<StepFeedback[]> {
+export async function createFeedback(sessionId: number): Promise<FeedbackResultData> {
   const { data } = await apiClient.post<FeedbackResponse>(`${sessionPath(sessionId)}/feedback`, undefined, {
     timeout: AI_TIMEOUT_MS,
   });
   const feedbacks = toStepFeedbacks(data.feedbacks);
   // 서버는 AI가 실패해도 200(SKIPPED)으로 답해서, 여기서 실패로 바꿔요
   if (data.status !== 'DONE' || feedbacks.length === 0) throw new Error('AI가 피드백을 만들지 못했어요.');
-  return feedbacks;
+  return { feedbacks, previousFeedbacks: toPreviousResults(data.previousStepResults) };
 }

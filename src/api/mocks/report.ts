@@ -1,6 +1,6 @@
 import type { MonthlyReport, WeeklyTestRecord } from '../../types/report';
 import { delay } from './delay';
-import { MOCK_FEEDBACK, MOCK_TEST_SENTENCE } from './learning';
+import { MOCK_FEEDBACK, mockLearning } from './learning';
 
 // 가짜 월간 레포트 API
 // TODO(API 연동): 백엔드 레포트 API가 생기면 바꿔요.
@@ -43,7 +43,7 @@ function mockWeeklyTests(year: number, month: number): WeeklyTestRecord[] {
     tests.push({
       week: tests.length + 1,
       date: `${year}-${pad(month)}-${pad(day)}`,
-      sentence: MOCK_TEST_SENTENCE,
+      sentence: mockLearning.sentence,
       steps: STEP_RESULTS[tests.length],
     });
   }
@@ -76,6 +76,6 @@ export async function mockFetchMonthlyReport(year: number, month: number): Promi
       ],
     },
     weeklyTests: isThisMonth ? mockWeeklyTests(year, month) : [],
-    monthlyTest: isThisMonth ? { sentence: MOCK_TEST_SENTENCE, feedbacks: MOCK_FEEDBACK } : null,
+    monthlyTest: isThisMonth ? { sentence: mockLearning.sentence, feedbacks: MOCK_FEEDBACK } : null,
   };
 }

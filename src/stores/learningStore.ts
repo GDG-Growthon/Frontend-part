@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import type { LearningMode } from '../types/learning';
 
 // 오늘의 문장 학습·주간/월간 테스트에서 STEP별로 작성한 답변을 모아두는 곳
 // 마지막 STEP에서 AI 피드백을 요청할 때 한꺼번에 꺼내 써요.
@@ -33,14 +34,15 @@ export interface Step2Answers {
   answer2: string;
 }
 
-// 학습을 시작할 때 서버가 만들어 준 학습 정보
+// 학습·테스트를 시작할 때 서버가 만들어 준 정보
 export interface LearningSession {
+  mode: LearningMode; // 오늘의 학습 / 주간 / 월간
   sessionId: number;
-  sentence: string; // 오늘의 문장
+  sentence: string; // 오늘의 문장 또는 테스트 문장 (서버가 골라 줘요)
 }
 
 interface LearningState {
-  session: LearningSession | null; // 오늘의 학습만 값이 있어요 (주간·월간 테스트는 아직 API가 없어서 null)
+  session: LearningSession | null; // 시작하지 않았으면 null
   step1Thought: string; // STEP 1 나의 생각
   step2: Step2Answers | null; // STEP 2 질문 2개 + 답변 2개
   aiQuestion: string | null; // STEP 3 AI 역질문 (STEP 2를 저장한 뒤 서버에서 받아요)

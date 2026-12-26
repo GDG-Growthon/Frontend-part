@@ -1,13 +1,13 @@
 import Button from '../../../components/common/Button';
 import FeedbackList from '../../../components/common/FeedbackList';
 import TextiBubble, { TextiBubbleLines } from '../../../components/common/TextiBubble';
-import type { StepFeedback } from '../../../types/learning';
+import type { StepFeedback, StepResult } from '../../../types/learning';
 import { buildCompareSummary, buildGoodRatioSummary, buildLearningSummary } from '../../../utils/feedbackSummary';
 import styles from './FeedbackResult.module.css';
 
 interface FeedbackResultProps {
   feedbacks: StepFeedback[];
-  previousFeedbacks: StepFeedback[] | null; // 주간 테스트만: 처음 학습 결과 (있으면 비교 말풍선)
+  previousFeedbacks: StepResult[] | null; // 주간 테스트만: 처음 학습 결과 (있으면 비교 말풍선)
   onGoHome: () => void;
 }
 

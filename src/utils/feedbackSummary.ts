@@ -1,5 +1,5 @@
 import type { BubbleLine } from '../components/common/TextiBubble';
-import type { StepFeedback } from '../types/learning';
+import type { StepFeedback, StepResult } from '../types/learning';
 
 // AI 피드백 말풍선 문구 만들기 (학습·테스트 완료 화면, 기록 상세에서 같이 써요)
 
@@ -18,7 +18,7 @@ const hasFinalConsonant = (steps: number[]) => [0, 1, 3, 6, 7, 8].includes(steps
 const objectParticle = (steps: number[]) => (hasFinalConsonant(steps) ? '을' : '를');
 const topicParticle = (steps: number[]) => (hasFinalConsonant(steps) ? '은' : '는');
 
-const stepsOf = (feedbacks: StepFeedback[], status: StepFeedback['status']) =>
+const stepsOf = (feedbacks: StepResult[], status: StepFeedback['status']) =>
   feedbacks.filter((f) => f.status === status).map((f) => f.step);
 
 const strong = (text: string) => ({ text, strong: true });
@@ -44,7 +44,7 @@ export function buildLearningSummary(feedbacks: StepFeedback[]): BubbleLine[] {
 }
 
 // 주간 테스트 위 말풍선: 처음 학습 결과와 비교 (와이어프레임 '주간 테스트' AI 피드백 5가지 경우 문구)
-export function buildCompareSummary(current: StepFeedback[], previous: StepFeedback[]): BubbleLine[] {
+export function buildCompareSummary(current: StepFeedback[], previous: StepResult[]): BubbleLine[] {
   const wasGood = new Set(stepsOf(previous, 'GOOD'));
   const nowGood = new Set(stepsOf(current, 'GOOD'));
   const steps = current.map((f) => f.step);
@@ -90,7 +90,7 @@ export function buildCompareSummary(current: StepFeedback[], previous: StepFeedb
 const COUNT_WORDS = ['', '한', '두', '세', '네'];
 
 // 주간 테스트 아래 말풍선: '잘한 점' 개수 변화 + 이번 비율 (와이어프레임 문구, 줄어든 경우만 임시)
-export function buildGoodRatioSummary(current: StepFeedback[], previous: StepFeedback[]): BubbleLine[] {
+export function buildGoodRatioSummary(current: StepFeedback[], previous: StepResult[]): BubbleLine[] {
   const nowGood = stepsOf(current, 'GOOD').length;
   const diff = nowGood - stepsOf(previous, 'GOOD').length;
   const ratio = current.length > 0 ? Math.round((nowGood / current.length) * 100) : 0;

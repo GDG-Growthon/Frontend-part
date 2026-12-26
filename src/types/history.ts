@@ -1,6 +1,6 @@
 import type { Step2Answers, Step4Answer, Step5Answer } from '../stores/learningStore';
 import type { TestType } from './home';
-import type { LearningMode, StepFeedback } from './learning';
+import type { LearningMode, StepFeedback, StepResult } from './learning';
 
 // 학습기록 캘린더 데이터 (임시 구조, 백엔드 API가 나오면 맞춰서 수정)
 
@@ -33,6 +33,6 @@ export interface RecordDetail {
   date: string; // 'YYYY-MM-DD' (월간 테스트 카드의 'N월 문장')
   sentence: string;
   feedbacks: StepFeedback[]; // 이번 학습(테스트)의 STEP 2~5 AI 피드백
-  previousFeedbacks: StepFeedback[] | null; // 주간 테스트만: 같은 문장을 처음 학습했을 때 피드백 (비교 말풍선용)
+  previousFeedbacks: StepResult[] | null; // 주간 테스트만: 같은 문장을 처음 학습했을 때 피드백 (비교 말풍선용)
   answers: WrittenAnswers; // 내가 작성한 내용
 }

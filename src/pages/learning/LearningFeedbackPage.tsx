@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import NoticeModal from '../../components/common/NoticeModal';
 import { createFeedback } from '../../api/learning';
-import { mockRequestFeedback } from '../../api/mocks/learning';
-import { useLearningFlow } from '../../hooks/useLearningFlow';
 import { useLearningStore } from '../../stores/learningStore';
 import type { FeedbackResultData } from '../../types/learning';
 import FeedbackError from './feedback/FeedbackError';
@@ -21,7 +19,6 @@ const MAX_ATTEMPTS = 2; // 처음 요청 1번 + '피드백 다시 불러오기' 
  */
 export default function LearningFeedbackPage() {
   const navigate = useNavigate();
-  const { mode } = useLearningFlow();
   const sessionId = useLearningStore((state) => state.session?.sessionId ?? null);
   const hasAnswers = useLearningStore((state) => state.step5 !== null);
   const resetLearning = useLearningStore((state) => state.reset);
@@ -36,16 +33,12 @@ export default function LearningFeedbackPage() {
 
   // 피드백 요청 (attempt가 바뀔 때마다)
   useEffect(() => {
-    if (!hasAnswers) return;
+    if (!hasAnswers || sessionId === null) return;
     let ignore = false; // 화면을 떠났거나 다시 요청하면 이전 응답은 무시
 
-    // 답변은 STEP마다 서버에 저장해 둬서 sessionId만 보내요. 주간·월간 테스트는 아직 API가 없어서 가짜예요.
-    const request = async (): Promise<FeedbackResultData> => {
-      if (mode !== 'LEARNING' || sessionId === null) return mockRequestFeedback(mode, attempt);
-      return { feedbacks: await createFeedback(sessionId), previousFeedbacks: null };
-    };
+    // 답변은 STEP마다 서버에 저장해 둬서 sessionId만 보내요.
     if (requestRef.current?.attempt !== attempt) {
-      requestRef.current = { attempt, promise: request() };
+      requestRef.current = { attempt, promise: createFeedback(sessionId) };
     }
 
     requestRef.current.promise
@@ -62,7 +55,7 @@ export default function LearningFeedbackPage() {
     return () => {
       ignore = true;
     };
-  }, [attempt, hasAnswers, mode, sessionId]);
+  }, [attempt, hasAnswers, sessionId]);
 
   const goHome = () => {
     navigate('/home', { replace: true });

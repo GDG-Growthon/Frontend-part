@@ -23,9 +23,17 @@ export interface DailySentenceResponse {
 }
 
 // ---- 학습 ----
+export type LearningType = 'DAILY' | 'WEEKLY' | 'MONTHLY'; // 오늘의 학습 / 주간 테스트 / 월간 테스트
+
+export interface StartSessionRequest {
+  learningType: LearningType;
+}
+
 export interface SessionResponse {
   sessionId: number;
-  dailySentenceId: number;
+  dailySentenceId: number | null; // 월간 테스트면 null
+  monthlySentenceId: number | null; // 월간 테스트만 값이 있어요
+  learningType: LearningType;
   sentence: string;
   status: 'IN_PROGRESS' | 'COMPLETED';
   currentStep: number;
@@ -52,11 +60,8 @@ export interface Step3Request {
   userAnswer: string;
 }
 
-export interface Step4Request {
-  claim: string;
-  reason: string;
-  example: string;
-}
+// 오늘의 학습·주간 테스트는 3칸, 월간 테스트는 한 칸(content)만 보내요. 섞어 보내면 서버가 400으로 답해요.
+export type Step4Request = { claim: string; reason: string; example: string } | { content: string };
 
 export interface PresentationSituationResponse {
   situation: string;
@@ -73,9 +78,11 @@ export interface Step5Request {
   speechText: string | null;
 }
 
+export type FeedbackStatusResponse = 'GOOD' | 'NEEDS_WORK';
+
 export interface FeedbackItemResponse {
   stepNo: number;
-  status: 'GOOD' | 'NEEDS_WORK';
+  status: FeedbackStatusResponse;
   comment: string;
   score: number;
 }
@@ -84,4 +91,6 @@ export interface FeedbackResponse {
   status: 'DONE' | 'SKIPPED'; // SKIPPED: AI가 피드백을 만들지 못했어요 (200으로 오지만 feedbacks가 비어 있어요)
   totalScore: number | null;
   feedbacks: FeedbackItemResponse[];
+  // 주간 테스트만: 같은 문장을 처음 학습했을 때 결과 ({ step2: 'GOOD', ... }). 그 외엔 빈 객체
+  previousStepResults: Record<string, FeedbackStatusResponse>;
 }
