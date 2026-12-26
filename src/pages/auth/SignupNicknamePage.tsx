@@ -1,5 +1,5 @@
 import { Navigate, useNavigate } from 'react-router';
-import { updateNickname } from '../../api/auth';
+import { acceptTerms, updateNickname } from '../../api/auth';
 import ErrorModal from '../../components/common/ErrorModal';
 import TextField from '../../components/common/TextField';
 import { useAuthStore } from '../../stores/authStore';
@@ -21,7 +21,10 @@ export default function SignupNicknamePage() {
   // TODO(API 연동): 마케팅 동의(signupDraft.marketingAgreed)를 저장하는 API가 생기면 함께 전송
   const handleNext = () =>
     submit(
-      () => updateNickname({ nickname }),
+      async () => {
+        await updateNickname({ nickname });
+        return acceptTerms(); // 마지막에 불러야 중간에 나갔을 때 다음 로그인에서 약관부터 다시 해요
+      },
       (user) => {
         login(user);
         navigate('/signup/complete', { replace: true });
