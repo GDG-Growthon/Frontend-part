@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Outlet, useNavigate, useParams } from 'react-router';
+import { Navigate, Outlet, useNavigate, useParams } from 'react-router';
 import ConfirmModal from '../components/common/ConfirmModal';
 import StepProgress from '../components/common/StepProgress';
 import CircleBackground from '../components/layout/CircleBackground';
@@ -27,7 +27,7 @@ export default function LearningLayout({ mode }: { mode: LearningMode }) {
 function LearningFrame() {
   const { step } = useParams();
   const navigate = useNavigate();
-  const { name } = useLearningFlow();
+  const { name, isStarted } = useLearningFlow();
   const resetLearning = useLearningStore((state) => state.reset);
   const [exitModalOpen, setExitModalOpen] = useState(false);
   const isFinished = step === undefined; // /learning/feedback 처럼 STEP 번호가 없으면 마친 화면
@@ -45,6 +45,9 @@ function LearningFrame() {
 
   // 학습 중에는 종료 모달, 학습을 마친 뒤에는 바로 홈으로
   const handleBack = () => (isFinished ? handleExit() : setExitModalOpen(true));
+
+  // 새로고침하거나 주소로 바로 들어오면 학습 정보가 없어서 홈에서 다시 시작해요. (임시저장 없음)
+  if (!isStarted) return <Navigate to="/home" replace />;
 
   return (
     <S.Wrapper>

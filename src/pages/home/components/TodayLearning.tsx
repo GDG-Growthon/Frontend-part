@@ -11,12 +11,13 @@ const STEP_LABELS = ['주제\n이해하기', '질문에\n답하기', '직접\n�
 interface TodayLearningProps {
   testType: TestType | null;
   completed: boolean; // 오늘 학습을 끝냈으면 동그라미 전부 채우고 "다시 학습하기"
+  startDisabled?: boolean; // 학습을 시작하는 중이면 버튼 막기
   onStart: () => void; // 테스트 날이면 테스트, 아니면 학습 시작
 }
 
 // 홈 '오늘의 학습' (테스트 날에는 '주간 테스트' / '월간 테스트')
 // 단계 동그라미는 진행 상황이 아니라 5단계 미리보기예요. (임시저장이 없어서 중간 상태가 없어요)
-export default function TodayLearning({ testType, completed, onStart }: TodayLearningProps) {
+export default function TodayLearning({ testType, completed, startDisabled, onStart }: TodayLearningProps) {
   const isTest = testType !== null;
   const title = testType === 'WEEKLY' ? '주간 테스트' : testType === 'MONTHLY' ? '월간 테스트' : '오늘의 학습';
   const filled = !isTest && completed;
@@ -41,7 +42,9 @@ export default function TodayLearning({ testType, completed, onStart }: TodayLea
         </ol>
       </div>
 
-      <StartButton onClick={onStart}>{getStartButtonText(testType, completed)}</StartButton>
+      <StartButton disabled={startDisabled} onClick={onStart}>
+        {getStartButtonText(testType, completed)}
+      </StartButton>
     </section>
   );
 }

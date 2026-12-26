@@ -17,4 +17,9 @@ export const Button = styled.button`
   &:active {
     background-color: ${({ theme }) => theme.colors.blue.normalActive};
   }
+
+  &:disabled {
+    background-color: ${({ theme }) => theme.colors.gray.lighter};
+    cursor: not-allowed;
+  }
 `;

@@ -1,9 +1,8 @@
 import type { HomeData } from '../../types/home';
-import { mockLearning } from './learning';
 import { delay } from './delay';
 import { mockHasUnreadNotification } from './notifications';
 
-// 홈 화면 가짜 데이터
+// 홈 화면 가짜 데이터 (오늘의 문장은 진짜 API로 받아요: api/home.ts)
 // TODO(API 연동): 백엔드 홈 API가 생기면 교체
 
 // 확인용: 아래 값을 바꾸면 홈 화면 모양이 바뀌어요.
@@ -19,16 +18,17 @@ export const MOCK_HOME_SCENARIO: MockHomeScenario = 'DEFAULT';
 export const MOCK_HOME_FAIL_TIMES = 0;
 let homeAttempts = 0;
 
-const BASE: HomeData = {
+type MockHomeData = Omit<HomeData, 'todaySentence'>;
+
+const BASE: MockHomeData = {
   streak: 7,
-  todaySentence: mockLearning.sentence,
   todayCompleted: false,
   testType: null,
   hasUnreadNotification: true,
   stats: { topWord: '그래서', completedCount: 12 },
 };
 
-const SCENARIOS: Record<MockHomeScenario, HomeData> = {
+const SCENARIOS: Record<MockHomeScenario, MockHomeData> = {
   DEFAULT: BASE,
   EMPTY: { ...BASE, streak: 0, hasUnreadNotification: false, stats: { topWord: null, completedCount: 0 } },
   COMPLETED: { ...BASE, todayCompleted: true },
@@ -36,7 +36,7 @@ const SCENARIOS: Record<MockHomeScenario, HomeData> = {
   MONTHLY: { ...BASE, testType: 'MONTHLY' },
 };
 
-export async function mockFetchHome(): Promise<HomeData> {
+export async function mockFetchHome(): Promise<MockHomeData> {
   await delay(1000);
   homeAttempts += 1;
   if (homeAttempts <= MOCK_HOME_FAIL_TIMES) {

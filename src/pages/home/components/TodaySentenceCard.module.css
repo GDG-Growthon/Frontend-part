@@ -51,6 +51,11 @@
   transition: transform 0.15s;
 }
 
-.startButton:active {
+.startButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.startButton:active:enabled {
   transform: scale(0.92);
 }

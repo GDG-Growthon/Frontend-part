@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { mockFetchMonthRecords } from '../../api/mocks/history';
-import NoticeModal from '../../components/common/NoticeModal';
+import NoticeModal, { NOTICE_AUTO_CLOSE_MS } from '../../components/common/NoticeModal';
 import StartButton from '../../components/common/StartButton';
 import Header, { HeaderWordmark } from '../../components/layout/Header';
 import { useAsyncData } from '../../hooks/useAsyncData';
@@ -15,7 +15,7 @@ import styles from './HistoryPage.module.css';
 // 처음엔 오늘만 연하게 표시되고, 날짜를 누르면 그날의 기록 목록(없으면 '학습 기록이 없어요.')이 나와요.
 // 기록 없는 오늘을 누르면 '학습 시작하기' 버튼이 나와요.
 export default function HistoryPage() {
-  const { start } = useStartToday();
+  const { start, starting, startError, clearStartError } = useStartToday();
   const today = new Date();
   const todayKey = toDateKey(today);
 
@@ -62,7 +62,7 @@ export default function HistoryPage() {
                 <p className={styles.empty}>학습 기록이 없어요.</p>
                 {selectedKey === todayKey && (
                   <div className={styles.startButton}>
-                    <StartButton onClick={() => start(data.todayTestType)}>
+                    <StartButton disabled={starting} onClick={() => start(data.todayTestType)}>
                       {getStartButtonText(data.todayTestType, false)}
                     </StartButton>
                   </div>
@@ -78,6 +78,14 @@ export default function HistoryPage() {
         title={'오류가 발생했어요!\n다시 시도해주세요.'}
         actionText="다시 시도"
         onAction={retry}
+      />
+
+      {/* 학습 시작 실패: 2초 뒤 저절로 닫히고, 버튼을 다시 누를 수 있어요 */}
+      <NoticeModal
+        open={startError !== null}
+        title={startError ?? ''}
+        onClose={clearStartError}
+        autoCloseMs={NOTICE_AUTO_CLOSE_MS}
       />
     </div>
   );

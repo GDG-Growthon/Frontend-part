@@ -11,3 +11,19 @@ export interface UserResponse {
   nickname: string;
   streakDays: number;
 }
+
+// ---- 문장 ----
+export interface DailySentenceResponse {
+  id: number;
+  date: string; // 'YYYY-MM-DD'
+  content: string;
+}
+
+// ---- 학습 ----
+export interface SessionResponse {
+  sessionId: number;
+  dailySentenceId: number;
+  sentence: string;
+  status: 'IN_PROGRESS' | 'COMPLETED';
+  currentStep: number;
+}

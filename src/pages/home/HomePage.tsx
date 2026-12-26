@@ -2,8 +2,8 @@ import { Link } from 'react-router';
 import bellIcon from '../../assets/icons/ic-bell.svg';
 import bellDotIcon from '../../assets/icons/ic-bell-dot.svg';
 import textiStudy from '../../assets/images/character/texti-study.png';
-import { mockFetchHome } from '../../api/mocks/home';
-import NoticeModal from '../../components/common/NoticeModal';
+import { fetchHome } from '../../api/home';
+import NoticeModal, { NOTICE_AUTO_CLOSE_MS } from '../../components/common/NoticeModal';
 import CircleBackground from '../../components/layout/CircleBackground';
 import Header, { HeaderWordmark } from '../../components/layout/Header';
 import { useAsyncData } from '../../hooks/useAsyncData';
@@ -19,8 +19,8 @@ import styles from './HomePage.module.css';
 // 홈 (피그마 진입, 홈 화면 > 홈 421:8099 외 테스트 날·정보 없을 때 화면)
 export default function HomePage() {
   const nickname = useAuthStore((state) => state.nickname);
-  const { startLearning, start } = useStartToday();
-  const { status, data, retry } = useAsyncData(mockFetchHome);
+  const { startLearning, start, starting, startError, clearStartError } = useStartToday();
+  const { status, data, errorMessage, retry } = useAsyncData(fetchHome);
 
   return (
     <div className={styles.page}>
@@ -49,12 +49,18 @@ export default function HomePage() {
                 <p className={styles.sloganSub}>텍스톡과 함께 생각하는 힘을 키워보세요!</p>
               </div>
               <img className={styles.character} src={textiStudy} alt="" />
-              <TodaySentenceCard className={styles.sentenceCard} sentence={data.todaySentence} onStart={startLearning} />
+              <TodaySentenceCard
+                className={styles.sentenceCard}
+                sentence={data.todaySentence}
+                startDisabled={starting}
+                onStart={startLearning}
+              />
             </div>
 
             <TodayLearning
               testType={data.testType}
               completed={data.todayCompleted}
+              startDisabled={starting}
               onStart={() => start(data.testType)}
             />
 
@@ -70,9 +76,17 @@ export default function HomePage() {
 
       <NoticeModal
         open={status === 'error'}
-        title={'오류가 발생했어요!\n다시 시도해주세요.'}
+        title={errorMessage ?? ''}
         actionText="다시 시도"
         onAction={retry}
+      />
+
+      {/* 학습 시작 실패: 2초 뒤 저절로 닫히고, 버튼을 다시 누를 수 있어요 */}
+      <NoticeModal
+        open={startError !== null}
+        title={startError ?? ''}
+        onClose={clearStartError}
+        autoCloseMs={NOTICE_AUTO_CLOSE_MS}
       />
     </div>
   );

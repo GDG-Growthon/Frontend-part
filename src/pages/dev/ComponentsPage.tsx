@@ -207,6 +207,7 @@ export default function ComponentsPage() {
       <Section title="StartButton" file="components/common/StartButton.tsx">
         <span className={styles.label}>학습·테스트 시작 버튼 (홈 오늘의 학습, 학습기록 캘린더)</span>
         <StartButton>학습 시작하기</StartButton>
+        <StartButton disabled>학습 시작하기</StartButton>
       </Section>
 
       <Section title="ProfileImage" file="components/common/ProfileImage.tsx">
