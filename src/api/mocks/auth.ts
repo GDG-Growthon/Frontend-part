@@ -1,5 +1,5 @@
-// 백엔드 로그인 API가 아직 없어서 쓰는 가짜 구글 로그인
-// TODO: 백엔드 구글 로그인(OAuth) API가 생기면 교체
+// 백엔드 구글 로그인이 아직 배포되지 않아서 쓰는 가짜 구글 로그인 (유저 생성·로그인은 진짜 API: api/auth.ts)
+// TODO(API 연동): 구글 로그인이 배포되면 교체
 
 import { delay } from './delay';
 
@@ -7,7 +7,7 @@ import { delay } from './delay';
 export const MOCK_LOGIN_FAIL_TIMES = 0;
 let loginAttempts = 0;
 
-// 가짜 "가입된 회원" 기록 (진짜로는 백엔드 DB가 알려줘요)
+// 이 브라우저에서 가입한 닉네임 기록 (가입한 회원인지 알려주는 API가 없어서 임시로 써요)
 const REGISTERED_KEY = 'textalk-mock-registered-nickname';
 
 export interface GoogleLoginResult {
@@ -26,23 +26,23 @@ export async function mockGoogleLogin(): Promise<GoogleLoginResult> {
   return { isRegistered: !!savedNickname, nickname: savedNickname ?? '', googleName: '전진혁' };
 }
 
-export async function mockSignup(nickname: string): Promise<void> {
-  await delay(800);
+// 가입을 마친 닉네임 기억하기 → 다음에 구글 버튼을 누르면 이 닉네임으로 로그인해요
+export function mockRememberSignup(nickname: string): void {
   localStorage.setItem(REGISTERED_KEY, nickname);
 }
 
-// 마이페이지 내 정보 관리: 닉네임 변경
+// 마이페이지 내 정보 관리: 닉네임 변경 (배포된 서버에 API가 없어서 화면에서만 바뀌어요)
+// 가입 기록(REGISTERED_KEY)은 바꾸지 않아요. 바꾸면 다시 로그인할 때 서버에 새 유저가 생겨요.
 // 오류 화면 확인용: 1로 바꾸면 첫 번째 변경이 실패해요.
 export const MOCK_UPDATE_NICKNAME_FAIL_TIMES = 0;
 let updateNicknameAttempts = 0;
 
-export async function mockUpdateNickname(nickname: string): Promise<void> {
+export async function mockUpdateNickname(): Promise<void> {
   await delay(600);
   updateNicknameAttempts += 1;
   if (updateNicknameAttempts <= MOCK_UPDATE_NICKNAME_FAIL_TIMES) {
     throw new Error('닉네임 변경 실패 (가짜)');
   }
-  localStorage.setItem(REGISTERED_KEY, nickname); // 다시 로그인해도 바뀐 닉네임이 나오게
 }
 
 // 마이페이지 내 정보 관리: 프로필 사진 올리기 → 사진 주소를 돌려줘요

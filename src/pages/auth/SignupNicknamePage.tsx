@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
-import { mockSignup } from '../../api/mocks/auth';
+import { loginWithNickname } from '../../api/auth';
+import { mockRememberSignup } from '../../api/mocks/auth';
 import NoticeModal, { NOTICE_AUTO_CLOSE_MS } from '../../components/common/NoticeModal';
 import TextField from '../../components/common/TextField';
 import { useAuthStore } from '../../stores/authStore';
 import { useNicknameInput } from '../../hooks/useNicknameInput';
+import { getErrorMessage } from '../../utils/getErrorMessage';
 import SignupStepFrame from './components/SignupStepFrame';
 
 // 회원가입 3단계: 닉네임 (구글 이름이 미리 채워져 있어요)
@@ -15,19 +17,20 @@ export default function SignupNicknamePage() {
   const login = useAuthStore((state) => state.login);
   const { value: nickname, valid, fieldProps } = useNicknameInput(signupDraft?.googleName ?? '');
   const [submitting, setSubmitting] = useState(false);
-  const [errorOpen, setErrorOpen] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   if (!signupDraft) return <Navigate to="/signup" replace />;
 
   const handleNext = async () => {
     setSubmitting(true);
     try {
-      // TODO: 백엔드 회원가입 API가 생기면 닉네임 + 마케팅 동의(signupDraft.marketingAgreed) 전송
-      await mockSignup(nickname);
-      login(nickname);
+      // TODO(API 연동): 마케팅 동의(signupDraft.marketingAgreed)를 저장하는 API가 생기면 함께 전송
+      const user = await loginWithNickname({ nickname });
+      mockRememberSignup(user.nickname);
+      login(user);
       navigate('/signup/complete', { replace: true });
-    } catch {
-      setErrorOpen(true);
+    } catch (error) {
+      setErrorMessage(getErrorMessage(error));
       setSubmitting(false);
     }
   };
@@ -47,9 +50,9 @@ export default function SignupNicknamePage() {
       />
 
       <NoticeModal
-        open={errorOpen}
-        title={'오류가 발생했어요!\n다시 시도해주세요.'}
-        onClose={() => setErrorOpen(false)}
+        open={errorMessage !== null}
+        title={errorMessage ?? ''}
+        onClose={() => setErrorMessage(null)}
         autoCloseMs={NOTICE_AUTO_CLOSE_MS}
       />
     </SignupStepFrame>

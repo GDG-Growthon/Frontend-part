@@ -4,8 +4,10 @@ import googleIcon from '../../../assets/icons/ic-google.svg';
 import textiCheer from '../../../assets/images/character/texti-cheer.png'; // 주먹 쥐고 웃는 텍티
 import NoticeModal, { NOTICE_AUTO_CLOSE_MS } from '../../../components/common/NoticeModal';
 import AuthHeader from '../../../components/layout/AuthHeader';
+import { loginWithNickname } from '../../../api/auth';
 import { mockGoogleLogin } from '../../../api/mocks/auth';
 import { useAuthStore } from '../../../stores/authStore';
+import { getErrorMessage } from '../../../utils/getErrorMessage';
 import styles from './GoogleAuthScreen.module.css';
 
 interface GoogleAuthScreenProps {
@@ -21,21 +23,21 @@ export default function GoogleAuthScreen({ title, signupStep }: GoogleAuthScreen
   const login = useAuthStore((state) => state.login);
   const startSignup = useAuthStore((state) => state.startSignup);
   const [loading, setLoading] = useState(false);
-  const [errorOpen, setErrorOpen] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const handleGoogleLogin = async () => {
     setLoading(true);
     try {
       const result = await mockGoogleLogin();
       if (result.isRegistered) {
-        login(result.nickname);
+        login(await loginWithNickname({ nickname: result.nickname }));
         navigate('/home', { replace: true });
       } else {
         startSignup(result.googleName);
         navigate('/signup/terms');
       }
-    } catch {
-      setErrorOpen(true);
+    } catch (error) {
+      setErrorMessage(getErrorMessage(error));
     } finally {
       setLoading(false);
     }
@@ -58,9 +60,9 @@ export default function GoogleAuthScreen({ title, signupStep }: GoogleAuthScreen
 
       {/* 오류 모달은 2초 뒤 저절로 닫혀요 (바깥을 눌러도 닫혀요) */}
       <NoticeModal
-        open={errorOpen}
-        title={'오류가 발생했어요!\n다시 시도해주세요.'}
-        onClose={() => setErrorOpen(false)}
+        open={errorMessage !== null}
+        title={errorMessage ?? ''}
+        onClose={() => setErrorMessage(null)}
         autoCloseMs={NOTICE_AUTO_CLOSE_MS}
       />
     </>

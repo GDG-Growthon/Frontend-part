@@ -40,7 +40,7 @@ export default function ProfileEditPage() {
   const handleSubmit = async () => {
     setSubmitting(true);
     try {
-      await mockUpdateNickname(newNickname.value);
+      await mockUpdateNickname();
       setNickname(newNickname.value);
       newNickname.reset(); // 위 '사용자명' 칸에 바뀐 닉네임이 보이고, 아래 칸은 비워요
     } catch {
