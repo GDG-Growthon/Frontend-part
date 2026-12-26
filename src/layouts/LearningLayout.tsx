@@ -4,8 +4,8 @@ import ConfirmModal from '../components/common/ConfirmModal';
 import StepProgress from '../components/common/StepProgress';
 import CircleBackground from '../components/layout/CircleBackground';
 import LearningHeader from '../components/layout/LearningHeader';
-import { mockLearning } from '../api/mocks/learning';
 import { LearningModeContext, useLearningFlow } from '../hooks/useLearningFlow';
+import { useAuthStore } from '../stores/authStore';
 import { useLearningStore } from '../stores/learningStore';
 import type { LearningMode } from '../types/learning';
 import { scrollAppToTop } from '../utils/scroll';
@@ -28,6 +28,7 @@ function LearningFrame() {
   const { step } = useParams();
   const navigate = useNavigate();
   const { name, isStarted } = useLearningFlow();
+  const streakDays = useAuthStore((state) => state.streakDays);
   const resetLearning = useLearningStore((state) => state.reset);
   const [exitModalOpen, setExitModalOpen] = useState(false);
   const isFinished = step === undefined; // /learning/feedback 처럼 STEP 번호가 없으면 마친 화면
@@ -55,7 +56,7 @@ function LearningFrame() {
 
       <S.Content>
         <LearningHeader
-          streak={mockLearning.streak}
+          streak={streakDays}
           onBack={handleBack}
           progress={<StepProgress current={Number(step)} total={LEARNING_TOTAL_STEPS} finished={isFinished} />}
         />

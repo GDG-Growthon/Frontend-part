@@ -3,7 +3,6 @@
 export type TestType = 'WEEKLY' | 'MONTHLY'; // 주간 / 월간 테스트
 
 export interface HomeData {
-  streak: number; // 연속 학습 일수 (0이면 "학습을 시작해볼까요?")
   todaySentence: string; // 오늘의 문장
   todayCompleted: boolean; // 오늘 학습을 끝냈는지 (끝냈으면 단계 동그라미 전부 채우고 "다시 학습하기")
   testType: TestType | null; // 오늘이 테스트 날이면 주간/월간, 아니면 null

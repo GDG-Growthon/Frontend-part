@@ -9,6 +9,7 @@ import { submitStep5, transcribeAudio } from '../../../api/learning';
 import { MOCK_STEP5_SITUATION } from '../../../api/mocks/learning';
 import { useVoiceRecorder } from '../../../hooks/useVoiceRecorder';
 import { useLearningFlow } from '../../../hooks/useLearningFlow';
+import { useRefreshMe } from '../../../hooks/useRefreshMe';
 import { useStepSubmit } from '../../../hooks/useStepSubmit';
 import { useLearningStore, type ExpressMode } from '../../../stores/learningStore';
 import { getVisibleMessage, validateInput, type ValidationResult } from '../../../utils/validateInput';
@@ -49,6 +50,7 @@ export default function Step5Express() {
   const saved = useLearningStore((state) => state.step5); // 뒤로 돌아왔을 때 전에 쓴 답변
   const setStep5 = useLearningStore((state) => state.setStep5);
   const { submitting, errorMessage, clearError, submitStep } = useStepSubmit();
+  const refreshMe = useRefreshMe();
 
   const savedWriting = saved?.mode === 'WRITING' ? saved.text : '';
   const savedSpeech = saved?.mode === 'SPEAKING' ? saved.text : '';
@@ -112,12 +114,15 @@ export default function Step5Express() {
   const handleSubmit = () => {
     const text = (mode === 'WRITING' ? writing : speech).trim();
     submitStep(
-      (sessionId) =>
-        submitStep5(sessionId, {
+      async (sessionId) => {
+        await submitStep5(sessionId, {
           mode,
           writing: mode === 'WRITING' ? text : null,
           speechText: mode === 'SPEAKING' ? text : null,
-        }),
+        });
+        // 제출하면 연속 학습일이 올라가서 다시 받아요. 못 받으면 이전 숫자로 두고 피드백은 그대로 진행해요.
+        refreshMe().catch(() => {});
+      },
       () => {
         setStep5({ mode, text });
         goToFeedback(); // 피드백 요청은 피드백 화면에서 해요 (로딩 화면을 보여주려고)

@@ -8,6 +8,7 @@ import NoticeModal from '../../components/common/NoticeModal';
 import CircleBackground from '../../components/layout/CircleBackground';
 import Header, { HeaderWordmark } from '../../components/layout/Header';
 import { useAsyncData } from '../../hooks/useAsyncData';
+import { useRefreshMe } from '../../hooks/useRefreshMe';
 import { useStartToday } from '../../hooks/useStartToday';
 import { useAuthStore } from '../../stores/authStore';
 import HomeSkeleton from './components/HomeSkeleton';
@@ -20,8 +21,13 @@ import styles from './HomePage.module.css';
 // 홈 (피그마 진입, 홈 화면 > 홈 421:8099 외 테스트 날·정보 없을 때 화면)
 export default function HomePage() {
   const nickname = useAuthStore((state) => state.nickname);
+  const streakDays = useAuthStore((state) => state.streakDays);
+  const refreshMe = useRefreshMe();
   const { startLearning, start, starting, startError, clearStartError } = useStartToday();
-  const { status, data, errorMessage, retry } = useAsyncData(fetchHome);
+  const { status, data, errorMessage, retry } = useAsyncData(async () => {
+    const [home] = await Promise.all([fetchHome(), refreshMe()]);
+    return home;
+  });
 
   return (
     <div className={styles.page}>
@@ -42,7 +48,7 @@ export default function HomePage() {
           <HomeSkeleton />
         ) : (
           <>
-            <StreakBanner streak={data.streak} />
+            <StreakBanner streak={streakDays} />
 
             <div className={styles.hero}>
               <div className={styles.heroText}>
@@ -69,7 +75,7 @@ export default function HomePage() {
               nickname={nickname}
               topWord={data.stats.topWord}
               completedCount={data.stats.completedCount}
-              streak={data.streak}
+              streak={streakDays}
             />
           </>
         )}

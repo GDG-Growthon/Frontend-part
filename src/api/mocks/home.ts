@@ -6,8 +6,8 @@ import { mockHasUnreadNotification } from './notifications';
 // TODO(API 연동): 백엔드 홈 API가 생기면 교체
 
 // 확인용: 아래 값을 바꾸면 홈 화면 모양이 바뀌어요.
-// 'DEFAULT'   기본 (연속 7일, 학습 기록 있음)
-// 'EMPTY'     정보 없을 때 (첫 가입, 연속 0일)
+// 'DEFAULT'   기본 (학습 기록 있음)
+// 'EMPTY'     정보 없을 때 (첫 가입)
 // 'COMPLETED' 오늘 학습을 이미 끝냈을 때
 // 'WEEKLY'    주간 테스트 날
 // 'MONTHLY'   월간 테스트 날
@@ -21,7 +21,6 @@ let homeAttempts = 0;
 type MockHomeData = Omit<HomeData, 'todaySentence'>;
 
 const BASE: MockHomeData = {
-  streak: 7,
   todayCompleted: false,
   testType: null,
   hasUnreadNotification: true,
@@ -30,7 +29,7 @@ const BASE: MockHomeData = {
 
 const SCENARIOS: Record<MockHomeScenario, MockHomeData> = {
   DEFAULT: BASE,
-  EMPTY: { ...BASE, streak: 0, hasUnreadNotification: false, stats: { topWord: null, completedCount: 0 } },
+  EMPTY: { ...BASE, hasUnreadNotification: false, stats: { topWord: null, completedCount: 0 } },
   COMPLETED: { ...BASE, todayCompleted: true },
   WEEKLY: { ...BASE, testType: 'WEEKLY' },
   MONTHLY: { ...BASE, testType: 'MONTHLY' },
