@@ -13,15 +13,15 @@ import RecordList from './components/RecordList';
 import styles from './HistoryPage.module.css';
 
 // 학습기록 (피그마 디자인완성 > 캘린더 464:8758)
-// 처음엔 오늘만 연하게 표시되고, 날짜를 누르면 그날의 기록 목록(없으면 '학습 기록이 없어요.')이 나와요.
-// 기록 없는 오늘을 누르면 '학습 시작하기' 버튼이 나와요.
+// 처음엔 오늘이 선택돼 있고, 날짜를 누르면 그날의 기록 목록(없으면 '학습 기록이 없어요.')이 나와요.
+// 오늘 기록이 없으면 '학습 시작하기' 버튼이 나와요.
 export default function HistoryPage() {
   const { start, starting, startError, clearStartError } = useStartToday();
   const today = new Date();
   const todayKey = toDateKey(today);
 
   const [view, setView] = useState({ year: today.getFullYear(), month: today.getMonth() });
-  const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [selectedKey, setSelectedKey] = useState<string | null>(todayKey);
 
   const { status, data, retry } = useAsyncData(
     () => fetchMonthRecords(view.year, view.month),
@@ -35,7 +35,9 @@ export default function HistoryPage() {
   const changeMonth = (diff: -1 | 1) => {
     const next = new Date(view.year, view.month + diff, 1);
     setView({ year: next.getFullYear(), month: next.getMonth() });
-    setSelectedKey(null);
+    // 이번 달로 돌아오면 다시 오늘을 선택하고, 다른 달은 선택 없이 보여줘요
+    const isThisMonth = next.getFullYear() === today.getFullYear() && next.getMonth() === today.getMonth();
+    setSelectedKey(isThisMonth ? todayKey : null);
   };
 
   return (
