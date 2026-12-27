@@ -51,6 +51,15 @@ export interface MonthRecordsResponse {
   todayTestType: 'WEEKLY' | 'MONTHLY' | null;
 }
 
+// ---- 알림 ----
+export interface NotificationResponse {
+  id: number;
+  type: 'LEARNING' | 'TEST' | 'REPORT';
+  message: string;
+  isRead: boolean;
+  createdAt: string; // '2026-12-27T15:00:00' (시간대 정보는 없어요)
+}
+
 // ---- 학습 ----
 export type LearningType = 'DAILY' | 'WEEKLY' | 'MONTHLY'; // 오늘의 학습 / 주간 테스트 / 월간 테스트
 
