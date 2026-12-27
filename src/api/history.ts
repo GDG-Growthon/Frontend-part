@@ -1,5 +1,7 @@
 import type { LearningType, MonthRecordsResponse, RecordDetailResponse, RecordStepResponse } from '../types/api';
 import type { MonthRecords, RecordDetail, RecordType, WrittenAnswers } from '../types/history';
+import type { TestType } from '../types/home';
+import { toDateKey } from '../utils/date';
 import { findSystemQuestion } from '../utils/systemQuestions';
 import { apiClient } from './client';
 import { toPreviousResults, toStepFeedbacks } from './feedbackMapper';
@@ -19,6 +21,18 @@ export async function fetchMonthRecords(year: number, month: number): Promise<Mo
     records: data.records.map((record) => ({ ...record, type: RECORD_TYPES[record.type] })),
     todayTestType: data.todayTestType,
   };
+}
+
+// 오늘 그 테스트를 이미 끝냈는지 (확인에 실패하면 안 끝낸 것으로 봐서 테스트를 할 수 있게 둬요)
+export async function hasFinishedTestToday(testType: TestType): Promise<boolean> {
+  const today = new Date();
+  const todayKey = toDateKey(today);
+  try {
+    const { records } = await fetchMonthRecords(today.getFullYear(), today.getMonth());
+    return records.some(({ type, date }) => type === RECORD_TYPES[testType] && date === todayKey);
+  } catch {
+    return false;
+  }
 }
 
 // 기록 상세 (id는 월별 기록의 id)
