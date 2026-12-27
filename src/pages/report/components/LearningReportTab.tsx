@@ -27,7 +27,7 @@ export default function LearningReportTab({ report, year, month }: LearningRepor
               <span className={styles.statUnit}>회</span>
             </p>
             <p className={styles.statLabel}>
-              {daysInMonth}일 중 {report.completedCount}일
+              {daysInMonth}일 중 {report.learnedDays}일
             </p>
           </div>
           <span className={styles.divider} aria-hidden />
@@ -98,7 +98,7 @@ export default function LearningReportTab({ report, year, month }: LearningRepor
                     개선할 점
                   </span>
                 </div>
-                <div className={styles.ratioBar}>
+                <div className={`${styles.ratioBar} ${s.good + s.improve === 0 ? styles.ratioEmpty : ''}`}>
                   <span className={styles.ratioGood} style={{ width: `${toPercent(s.good, s.good + s.improve)}%` }} />
                 </div>
               </li>
@@ -127,7 +127,8 @@ function SummaryCard({ chip, chipTone, step, meta, count, total, barTone }: Summ
       <span className={`${styles.chip} ${styles[chipTone]}`}>{chip}</span>
       <div className={styles.cardHead}>
         <h4 className={styles.cardTitle}>
-          STEP {step} {FEEDBACK_STEP_TITLES[step]}
+          {/* 한 번도 없으면 특정 STEP을 고를 수 없어요 (디자인에 없는 경우라 문구는 임시) */}
+          {count > 0 ? `STEP ${step} ${FEEDBACK_STEP_TITLES[step]}` : '아직 없어요'}
         </h4>
         <span className={styles.meta}>
           {meta}

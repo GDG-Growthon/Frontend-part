@@ -16,7 +16,12 @@ export function summarizeLearning(steps: LearningStepStat[], completedCount: num
   return {
     improve: { step: mostImprove.step, count: mostImprove.improve, total: completedCount },
     good: { step: mostGood.step, count: mostGood.good, total: completedCount },
-    converted: { step: mostConverted.step, count: mostConverted.improveToGood, total: mostConverted.improve },
+    // 지난달에 학습한 문장을 이번 달에 테스트하면 전환 횟수가 이번 달 '개선할 점'보다 많을 수 있어요
+    converted: {
+      step: mostConverted.step,
+      count: mostConverted.improveToGood,
+      total: Math.max(mostConverted.improve, mostConverted.improveToGood),
+    },
   };
 }
 

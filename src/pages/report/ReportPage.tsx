@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { mockFetchMonthlyReport } from '../../api/mocks/report';
+import { fetchMonthlyReport } from '../../api/report';
 import NoticeModal from '../../components/common/NoticeModal';
 import Skeleton from '../../components/common/Skeleton';
 import CircleBackground from '../../components/layout/CircleBackground';
@@ -23,7 +23,7 @@ export default function ReportPage() {
   const [yearMonth, setYearMonth] = useState({ year: today.getFullYear(), month: today.getMonth() + 1 });
   const [tab, setTab] = useState<ReportTab>('LEARNING');
   const { year, month } = yearMonth;
-  const { status, data, retry } = useAsyncData(() => mockFetchMonthlyReport(year, month), `${year}-${month}`);
+  const { status, data, retry } = useAsyncData(() => fetchMonthlyReport(year, month), `${year}-${month}`);
 
   const isThisMonth = year === today.getFullYear() && month === today.getMonth() + 1;
   const moveMonth = (diff: number) => {

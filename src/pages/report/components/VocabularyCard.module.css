@@ -5,7 +5,7 @@
 
 .chips {
   display: grid;
-  grid-template-columns: repeat(2, max-content);
+  grid-template-columns: repeat(2, fit-content(calc(50% - 6px))); /* 글자 길이만큼, 최대 카드의 절반 */
   gap: 6px 12px;
 }
 
@@ -13,22 +13,34 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
   padding: 3px 10px;
   border-radius: 100px;
   background-color: var(--info-background);
 }
 
 .rank {
+  flex-shrink: 0;
   font: var(--t8-600);
   color: var(--violet-normal);
 }
 
+/* 단어가 길면 말줄임(…) */
 .word {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font: var(--t8-600);
   color: var(--gray-dark);
 }
 
 .count {
+  flex-shrink: 0;
   font: var(--t9-600);
   color: var(--blue-normal);
+}
+
+.empty {
+  font: var(--t8-500);
+  color: var(--info-text);
 }

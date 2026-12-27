@@ -197,6 +197,11 @@
   overflow: hidden;
 }
 
+/* 피드백이 없는 STEP은 회색 바탕만 */
+.ratioEmpty {
+  background-color: var(--info-line);
+}
+
 .ratioGood {
   display: block;
   height: 100%;

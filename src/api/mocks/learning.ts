@@ -1,11 +1,6 @@
 import type { StepFeedback } from '../../types/learning';
 
-// 레포트 가짜 데이터(mocks/report.ts)와 컴포넌트 확인 화면(/dev)에서 쓰는 예시
-export const mockLearning = {
-  sentence: '실패는 성공의 어머니다.', // 오늘의 문장
-};
-
-// AI 피드백 예시 (STEP 2~5)
+// AI 피드백 예시 (STEP 2~5): 컴포넌트 확인 화면(/dev)에서 써요
 export const MOCK_FEEDBACK: StepFeedback[] = [
   {
     step: 2,

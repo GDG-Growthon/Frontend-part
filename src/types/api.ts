@@ -82,6 +82,17 @@ export interface RecordDetailResponse {
   previousStepResults: Record<string, FeedbackStatusResponse>; // 주간 테스트만, 그 외엔 빈 객체
 }
 
+// ---- 월간 레포트 ----
+export interface MonthlyReportResponse {
+  year: number;
+  month: number; // 1~12
+  completedCount: number; // 그 달에 완료한 오늘의 문장 학습 횟수
+  longestStreak: number; // 그 달의 최장 연속 학습일
+  topWord: string | null;
+  topWords: { word: string; count: number }[]; // 많이 쓴 순서로 최대 4개
+  steps: { step: number; good: number; needsWork: number; goodRate: number }[]; // 피드백을 받은 STEP만 와요 (STEP 1 포함)
+}
+
 // ---- 알림 ----
 export interface NotificationResponse {
   id: number;
