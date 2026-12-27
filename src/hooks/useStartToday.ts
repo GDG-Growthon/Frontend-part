@@ -27,13 +27,12 @@ export function useStartToday() {
       },
     );
 
-  const startLearning = () => startSession('LEARNING');
   const startTest = (testType: TestType) => startSession(testType === 'WEEKLY' ? 'WEEKLY_TEST' : 'MONTHLY_TEST');
 
   // 테스트 날이면 테스트, 아니면 학습
-  const start = (testType: TestType | null) => (testType ? startTest(testType) : startLearning());
+  const start = (testType: TestType | null) => (testType ? startTest(testType) : startSession('LEARNING'));
 
-  return { startLearning, start, starting, startError, clearStartError };
+  return { startSession, start, starting, startError, clearStartError };
 }
 
 // 시작 버튼 글자: 테스트 날 → 테스트 시작하기, 오늘 학습 끝냄 → 다시 학습하기, 그 외 → 학습 시작하기

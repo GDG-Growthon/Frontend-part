@@ -1,11 +1,27 @@
-import type { HomeData } from '../types/home';
-import { mockFetchHome } from './mocks/home';
-import { fetchTodaySentence } from './sentence';
+import type { HomeResponse } from '../types/api';
+import type { HomeData, SentenceCardData, TestType } from '../types/home';
+import { apiClient } from './client';
+import { mockHasUnreadNotification } from './mocks/notifications';
+import { fetchMonthlySentence, fetchTodaySentence } from './sentence';
 
-// 홈 화면 데이터: 오늘의 문장은 서버에서 받고, 나머지(통계, 테스트 날, 알림)는 아직 API가 없어서 가짜 데이터예요.
-// TODO(API 연동): 백엔드 홈 API가 생기면 mockFetchHome을 교체
-// 닉네임과 연속 학습일은 내 정보라서 여기 없어요 (hooks/useRefreshMe).
+// 홈 화면 데이터 (닉네임과 연속 학습일은 내 정보라서 여기 없어요: hooks/useRefreshMe)
 export async function fetchHome(): Promise<HomeData> {
-  const [sentence, rest] = await Promise.all([fetchTodaySentence(), mockFetchHome()]);
-  return { ...rest, todaySentence: sentence.content };
+  const { data } = await apiClient.get<HomeResponse>('/api/home');
+
+  return {
+    sentenceCard: await fetchSentenceCard(data.testType),
+    todayCompleted: data.todayCompleted,
+    testType: data.testType,
+    hasUnreadNotification: mockHasUnreadNotification(), // TODO(API 연동): 알림 API 연동 때 교체
+    stats: { topWord: data.topWord, completedCount: data.completedCount },
+  };
+}
+
+// 월간 테스트 날에는 월간 문장, 그 외에는 오늘의 문장
+// 주간 테스트 문장은 조회 API가 아직 없어서, 주간 테스트 날에도 오늘의 문장을 보여줘요.
+async function fetchSentenceCard(testType: TestType | null): Promise<SentenceCardData> {
+  if (testType === 'MONTHLY') {
+    return { mode: 'MONTHLY_TEST', sentence: (await fetchMonthlySentence()).content };
+  }
+  return { mode: 'LEARNING', sentence: (await fetchTodaySentence()).content };
 }

@@ -22,6 +22,22 @@ export interface DailySentenceResponse {
   content: string;
 }
 
+// 월간 테스트 문장 (한 달에 하나, 모든 사용자가 같아요)
+export interface MonthlySentenceResponse {
+  id: number;
+  testMonth: string; // 'YYYY-MM'
+  content: string;
+}
+
+// ---- 홈 ----
+export interface HomeResponse {
+  streak: number;
+  todayCompleted: boolean; // 오늘의 문장 학습만 세요 (주간·월간 테스트는 안 들어가요)
+  testType: 'WEEKLY' | 'MONTHLY' | null; // 날짜로만 정해져서, 테스트를 끝내도 그날은 그대로예요
+  completedCount: number;
+  topWord: string | null; // 아직 서버가 항상 null을 줘요
+}
+
 // ---- 학습 ----
 export type LearningType = 'DAILY' | 'WEEKLY' | 'MONTHLY'; // 오늘의 학습 / 주간 테스트 / 월간 테스트
 

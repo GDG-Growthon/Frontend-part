@@ -8,6 +8,7 @@ import NoticeModal from '../../components/common/NoticeModal';
 import CircleBackground from '../../components/layout/CircleBackground';
 import Header, { HeaderWordmark } from '../../components/layout/Header';
 import { useAsyncData } from '../../hooks/useAsyncData';
+import { getSentenceLabel } from '../../hooks/useLearningFlow';
 import { useRefreshMe } from '../../hooks/useRefreshMe';
 import { useStartToday } from '../../hooks/useStartToday';
 import { useAuthStore } from '../../stores/authStore';
@@ -23,7 +24,7 @@ export default function HomePage() {
   const nickname = useAuthStore((state) => state.nickname);
   const streakDays = useAuthStore((state) => state.streakDays);
   const refreshMe = useRefreshMe();
-  const { startLearning, start, starting, startError, clearStartError } = useStartToday();
+  const { startSession, start, starting, startError, clearStartError } = useStartToday();
   const { status, data, errorMessage, retry } = useAsyncData(async () => {
     const [home] = await Promise.all([fetchHome(), refreshMe()]);
     return home;
@@ -58,9 +59,10 @@ export default function HomePage() {
               <img className={styles.character} src={textiStudy} alt="" />
               <TodaySentenceCard
                 className={styles.sentenceCard}
-                sentence={data.todaySentence}
+                label={getSentenceLabel(data.sentenceCard.mode)}
+                sentence={data.sentenceCard.sentence}
                 startDisabled={starting}
-                onStart={startLearning}
+                onStart={() => startSession(data.sentenceCard.mode)}
               />
             </div>
 

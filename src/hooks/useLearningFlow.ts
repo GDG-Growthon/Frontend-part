@@ -41,6 +41,9 @@ const MODES: Record<LearningMode, LearningModeConfig> = {
   },
 };
 
+// 문장 카드 제목 ('오늘의 문장', '12월 문장' …)
+export const getSentenceLabel = (mode: LearningMode) => MODES[mode].sentenceLabel;
+
 export const getStepPath = (mode: LearningMode, step: number) => `${MODES[mode].basePath}/${step}`;
 
 // LearningLayout이 지금 어떤 흐름인지 알려줘요 (App.tsx 라우트에서 mode 지정)
