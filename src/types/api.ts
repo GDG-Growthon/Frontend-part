@@ -38,6 +38,19 @@ export interface HomeResponse {
   topWord: string | null; // 아직 서버가 항상 null을 줘요
 }
 
+// ---- 학습기록 ----
+export interface LearningRecordResponse {
+  id: number; // 학습 세션 id
+  date: string; // 'YYYY-MM-DD' (학습·테스트를 한 날)
+  type: LearningType;
+  sentence: string;
+}
+
+export interface MonthRecordsResponse {
+  records: LearningRecordResponse[]; // 완료한 기록만 와요
+  todayTestType: 'WEEKLY' | 'MONTHLY' | null;
+}
+
 // ---- 학습 ----
 export type LearningType = 'DAILY' | 'WEEKLY' | 'MONTHLY'; // 오늘의 학습 / 주간 테스트 / 월간 테스트
 

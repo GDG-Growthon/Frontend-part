@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { mockFetchMonthRecords } from '../../api/mocks/history';
+import { fetchMonthRecords } from '../../api/history';
 import ErrorModal from '../../components/common/ErrorModal';
 import NoticeModal from '../../components/common/NoticeModal';
 import StartButton from '../../components/common/StartButton';
@@ -24,7 +24,7 @@ export default function HistoryPage() {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
 
   const { status, data, retry } = useAsyncData(
-    () => mockFetchMonthRecords(view.year, view.month),
+    () => fetchMonthRecords(view.year, view.month),
     `${view.year}-${view.month}`,
   );
 

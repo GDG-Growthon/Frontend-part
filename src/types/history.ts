@@ -2,7 +2,7 @@ import type { Step2Answers, Step4Answer, Step5Answer } from '../stores/learningS
 import type { TestType } from './home';
 import type { LearningMode, StepFeedback, StepResult } from './learning';
 
-// 학습기록 캘린더 데이터 (임시 구조, 백엔드 API가 나오면 맞춰서 수정)
+// 학습기록 데이터 (기록 상세는 임시 구조, 백엔드 API가 나오면 맞춰서 수정)
 
 export type RecordType = LearningMode; // 오늘의 문장 학습 / 주간 테스트 / 월간 테스트
 
