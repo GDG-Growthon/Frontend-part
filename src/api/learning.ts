@@ -1,7 +1,5 @@
 import type {
   AiQuestionResponse,
-  FeedbackItemResponse,
-  FeedbackStatusResponse,
   FeedbackResponse,
   LearningType,
   PresentationSituationResponse,
@@ -14,8 +12,9 @@ import type {
   Step5Request,
   TranscribeResponse,
 } from '../types/api';
-import type { FeedbackResultData, FeedbackStatus, LearningMode, StepFeedback, StepResult } from '../types/learning';
+import type { FeedbackResultData, LearningMode } from '../types/learning';
 import { AI_TIMEOUT_MS, apiClient } from './client';
+import { toPreviousResults, toStepFeedbacks } from './feedbackMapper';
 
 // 오늘의 학습·주간/월간 테스트 API (학습 시작 → STEP별 저장 → 최종 제출 → AI 피드백)
 
@@ -85,29 +84,6 @@ export async function transcribeAudio(audio: Blob): Promise<string> {
 export async function submitStep5(sessionId: number, body: Step5Request): Promise<void> {
   await apiClient.post(`${sessionPath(sessionId)}/step5`, body);
 }
-
-// 화면에 카드가 있는 STEP 2~5인지
-const isFeedbackStep = (step: number): step is StepResult['step'] => step >= 2 && step <= 5;
-
-const toFeedbackStatus = (status: FeedbackStatusResponse): FeedbackStatus =>
-  status === 'GOOD' ? 'GOOD' : 'NEEDS_IMPROVEMENT';
-
-// 서버 피드백 → 화면용 피드백 (STEP 2~5만, STEP 순서대로)
-const toStepFeedbacks = (items: FeedbackItemResponse[]): StepFeedback[] =>
-  items
-    .flatMap(({ stepNo, status, comment }) =>
-      isFeedbackStep(stepNo) ? [{ step: stepNo, status: toFeedbackStatus(status), comment }] : [],
-    )
-    .sort((a, b) => a.step - b.step);
-
-// 처음 학습 결과 { step2: 'GOOD', ... } → 화면용 (주간 테스트만 있어요. 비어 있으면 비교할 게 없어서 null)
-const toPreviousResults = (results: FeedbackResponse['previousStepResults']): StepResult[] | null => {
-  const previous = Object.entries(results).flatMap(([key, status]) => {
-    const step = Number(key.replace('step', ''));
-    return isFeedbackStep(step) ? [{ step, status: toFeedbackStatus(status) }] : [];
-  });
-  return previous.length > 0 ? previous : null;
-};
 
 // AI 피드백 만들기: 부를 때마다 AI가 새로 만들고 서버에 쌓이므로 한 번만 불러야 해요.
 export async function createFeedback(sessionId: number): Promise<FeedbackResultData> {

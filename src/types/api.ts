@@ -51,6 +51,37 @@ export interface MonthRecordsResponse {
   todayTestType: 'WEEKLY' | 'MONTHLY' | null;
 }
 
+// 기록 상세의 STEP 한 개. 그 STEP에 없는 값은 null이에요
+export interface RecordStepResponse {
+  step: number;
+  answer: string | null; // STEP 1·3·5 답변 (STEP 2·4는 아래처럼 나눠서도 와요)
+  feedbackStatus: FeedbackStatusResponse | null; // STEP 1이거나 AI 피드백을 못 받았으면 null
+  feedbackComment: string | null;
+  // STEP 2
+  question1: string | null;
+  answer1: string | null;
+  question2: string | null;
+  answer2: string | null;
+  // STEP 3 (AI 질문을 저장하기 전인 2026-12-27 저녁까지의 기록은 null)
+  aiQuestion: string | null;
+  // STEP 4 (월간 테스트는 content만, 나머지는 claim·reason·example)
+  claim: string | null;
+  reason: string | null;
+  example: string | null;
+  content: string | null;
+  // STEP 5
+  mode: 'SPEAKING' | 'WRITING' | null;
+}
+
+export interface RecordDetailResponse {
+  sessionId: number;
+  date: string; // 'YYYY-MM-DD'
+  type: LearningType;
+  sentence: string;
+  steps: RecordStepResponse[]; // STEP 1~5
+  previousStepResults: Record<string, FeedbackStatusResponse>; // 주간 테스트만, 그 외엔 빈 객체
+}
+
 // ---- 알림 ----
 export interface NotificationResponse {
   id: number;

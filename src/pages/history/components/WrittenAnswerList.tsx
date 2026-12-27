@@ -35,10 +35,14 @@ export default function WrittenAnswerList({ answers }: { answers: WrittenAnswers
       </StepGroup>
 
       <StepGroup step={3} title="직접 설명해보기">
-        <Label>
-          AI가 한 <Q />
-        </Label>
-        <AnswerBox>{step3.aiQuestion}</AnswerBox>
+        {step3.aiQuestion && (
+          <>
+            <Label>
+              AI가 한 <Q />
+            </Label>
+            <AnswerBox>{step3.aiQuestion}</AnswerBox>
+          </>
+        )}
         <Label>
           <A />
         </Label>

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useLockScroll } from '../../../hooks/useLockScroll';
-import type { SystemQuestion } from '../../../api/mocks/learning';
+import type { SystemQuestion } from '../../../utils/systemQuestions';
 import styles from './QuestionBottomSheet.module.css';
 
 interface QuestionBottomSheetProps {

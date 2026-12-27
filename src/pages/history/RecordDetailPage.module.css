@@ -39,6 +39,14 @@
   gap: 12px;
 }
 
+/* AI 피드백이 없을 때 (캘린더 '학습 기록이 없어요.'와 같은 글자) */
+.empty {
+  margin-top: 40px;
+  font: var(--t6-600);
+  color: var(--gray-dark);
+  text-align: center;
+}
+
 /* 학습 기록 말풍선: '학습한 문장은 "실패는 성공의 어머니다." 였어요.' */
 .sentenceIntro {
   padding: 0 4px;

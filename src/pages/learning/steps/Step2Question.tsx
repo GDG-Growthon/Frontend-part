@@ -5,7 +5,6 @@ import SpeechBubble from '../../../components/common/SpeechBubble';
 import StepTitle from '../../../components/common/StepTitle';
 import TextArea from '../../../components/common/TextArea';
 import { createStep3Question, saveStep2 } from '../../../api/learning';
-import { SYSTEM_QUESTIONS, type SystemQuestion } from '../../../api/mocks/learning';
 import { useLearningFlow } from '../../../hooks/useLearningFlow';
 import { useStepSubmit } from '../../../hooks/useStepSubmit';
 import { useLearningStore, type Step2Answers } from '../../../stores/learningStore';
@@ -13,6 +12,7 @@ import { getVisibleMessage, validateInput } from '../../../utils/validateInput';
 import { INPUT_RULES } from '../inputRules';
 import QuestionBottomSheet from '../components/QuestionBottomSheet';
 import StepFooter from '../components/StepFooter';
+import { findSystemQuestion, SYSTEM_QUESTIONS, type SystemQuestion } from '../../../utils/systemQuestions';
 import stepStyles from './Step.module.css';
 import styles from './Step2Question.module.css';
 
@@ -22,8 +22,6 @@ type Section = 1 | 2 | 3 | 4;
 
 // 질문 2 고르기 말풍선이 나타난 뒤 바텀시트를 자동으로 띄우기까지 기다리는 시간 (말풍선 읽을 시간)
 const AUTO_OPEN_SHEET_DELAY_MS = 1000;
-
-const findSystemQuestion = (text: string) => SYSTEM_QUESTIONS.find((question) => question.text === text) ?? null;
 
 /**
  * STEP 2 스스로 질문하고 답하기

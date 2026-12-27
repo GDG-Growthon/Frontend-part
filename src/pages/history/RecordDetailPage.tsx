@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
-import { mockFetchRecordDetail } from '../../api/mocks/history';
+import { fetchRecordDetail } from '../../api/history';
 import FeedbackList from '../../components/common/FeedbackList';
 import NoticeModal from '../../components/common/NoticeModal';
 import QuoteSentenceCard from '../../components/common/QuoteSentenceCard';
@@ -39,7 +39,7 @@ export default function RecordDetailPage() {
 function RecordDetailView({ type, recordId }: { type: RecordType; recordId: number }) {
   const navigate = useNavigate();
   const [tab, setTab] = useState<DetailTab>('FEEDBACK');
-  const { status, data, retry } = useAsyncData(() => mockFetchRecordDetail(type, recordId));
+  const { status, data, retry } = useAsyncData(() => fetchRecordDetail(recordId));
 
   return (
     <div className={styles.page}>
@@ -77,7 +77,9 @@ function RecordDetailView({ type, recordId }: { type: RecordType; recordId: numb
 // - 월간 테스트: 문장 카드 + 위와 같음
 // - 주간 테스트: 문장 카드 + 처음 학습과 비교한 말풍선 + 피드백 카드 + 잘한 점 비율 말풍선
 function FeedbackTab({ record }: { record: RecordDetail }) {
-  const { type, sentence, feedbacks, previousFeedbacks } = record;
+  const { type, sentence, feedbacks } = record;
+  const hasFeedback = feedbacks.length > 0;
+  const previousFeedbacks = hasFeedback ? record.previousFeedbacks : null; // 이번 피드백이 없으면 비교할 수 없어요
   const isTest = type !== 'LEARNING';
 
   return (
@@ -100,7 +102,8 @@ function FeedbackTab({ record }: { record: RecordDetail }) {
             </>
           )}
         </TextiBubble>
-        <FeedbackList feedbacks={feedbacks} />
+        {/* AI가 피드백을 만들지 못한 학습 (디자인에 없는 경우라 문구는 임시) */}
+        {hasFeedback ? <FeedbackList feedbacks={feedbacks} /> : <p className={styles.empty}>AI 피드백이 없어요.</p>}
       </div>
 
       {previousFeedbacks && (

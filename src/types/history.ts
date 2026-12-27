@@ -2,7 +2,7 @@ import type { Step2Answers, Step4Answer, Step5Answer } from '../stores/learningS
 import type { TestType } from './home';
 import type { LearningMode, StepFeedback, StepResult } from './learning';
 
-// 학습기록 데이터 (기록 상세는 임시 구조, 백엔드 API가 나오면 맞춰서 수정)
+// 학습기록 데이터
 
 export type RecordType = LearningMode; // 오늘의 문장 학습 / 주간 테스트 / 월간 테스트
 
@@ -22,7 +22,7 @@ export interface MonthRecords {
 export interface WrittenAnswers {
   step1Thought: string;
   step2: Step2Answers;
-  step3: { aiQuestion: string; explanation: string };
+  step3: { aiQuestion: string | null; explanation: string }; // aiQuestion: 서버에 저장되지 않은 예전 기록은 null
   step4: Step4Answer;
   step5: Step5Answer;
 }
@@ -32,7 +32,7 @@ export interface RecordDetail {
   type: RecordType;
   date: string; // 'YYYY-MM-DD' (월간 테스트 카드의 'N월 문장')
   sentence: string;
-  feedbacks: StepFeedback[]; // 이번 학습(테스트)의 STEP 2~5 AI 피드백
+  feedbacks: StepFeedback[]; // 이번 학습(테스트)의 STEP 2~5 AI 피드백 (AI가 못 만들었으면 빈 배열)
   previousFeedbacks: StepResult[] | null; // 주간 테스트만: 같은 문장을 처음 학습했을 때 피드백 (비교 말풍선용)
   answers: WrittenAnswers; // 내가 작성한 내용
 }
